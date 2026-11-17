@@ -2,8 +2,22 @@ User-agent: *
 Allow: /
 Disallow: /login
 Disallow: /register
-Disallow: /app/
-Disallow: /admin/
-Disallow: /assessment/session/
+Disallow: /forgot
+Disallow: /verify
+Disallow: /profile-setup
+Disallow: /goals
+Disallow: /assessment
+Disallow: /result
+Disallow: /dashboard
+Disallow: /path
+Disallow: /practice
+Disallow: /skills
+Disallow: /review
+Disallow: /tests
+Disallow: /reports
+Disallow: /achievements
+Disallow: /profile
+Disallow: /settings
+Disallow: /admin
 
-# Add the production sitemap URL after the canonical domain is configured.
+# Sitemap will be declared after the production domain is connected.
