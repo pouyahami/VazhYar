@@ -11,7 +11,7 @@ const studentNav: Route[]=['dashboard','path','practice','skills','review','test
 const adminNav: Route[]=['admin','admin-users','admin-questions','admin-content','admin-analytics']
 const IconMap: Record<string, any> = {dashboard:LayoutDashboard,path:Compass,practice:Zap,skills:BarChart3,review:Brain,tests:ClipboardList,reports:BarChart3,achievements:Trophy,profile:User,settings:Settings,admin:LayoutDashboard,'admin-users':Users,'admin-questions':ClipboardList,'admin-content':BookOpen,'admin-analytics':BarChart3}
 const sampleQuestions = [{q:'Choose the correct sentence.',opts:['She go to school.','She goes to school.','She going school.','She gone to school.'],answer:1},{q:'What is the opposite of “early”?',opts:['Fast','Late','Soon','Quick'],answer:1},{q:'I have lived here ___ 2020.',opts:['for','during','since','from'],answer:2}]
-function readRoute(): Route { const raw=location.hash.replace(/^#\/?/,'').split('?')[0] as Route; return routes.includes(raw)?raw:'home' }
+function readRoute(): Route { const raw=location.pathname.replace(/^\\//,'').split('/')[0] as Route; return routes.includes(raw)?raw:'home' }
 export default function App(){
  const [route,setRoute]=useState<Route>(readRoute); const [locale,setLocale]=useState<Locale>('fa'); const [theme,setTheme]=useState<Theme>(()=>(localStorage.getItem('vazhyar-theme') as Theme)||'light'); const [menu,setMenu]=useState(false); const [qIndex,setQIndex]=useState(0); const [answers,setAnswers]=useState<Record<number,number>>({}); const [notice,setNotice]=useState(''); const [search,setSearch]=useState('')
  const rtl=locale==='fa'; const names=rtl?faNames:enNames
