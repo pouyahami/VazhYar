@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /register
+Disallow: /app/
+Disallow: /admin/
+Disallow: /assessment/session/
+
+# Add the production sitemap URL after the canonical domain is configured.
