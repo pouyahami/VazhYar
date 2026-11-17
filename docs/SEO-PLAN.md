@@ -1,22 +1,38 @@
-# VazhYar SEO plan
+# VazhYar SEO implementation plan
 
-## Public indexable pages
-- Home, About, Method, Features, Levels, FAQ, Contact, Privacy, Terms.
-- Persian and English localized routes with canonical URLs and hreflang alternates.
+## Implemented in the platform shell
+- Crawlable path-based public routes (not hash-only navigation).
+- Route-specific document titles and descriptions.
+- Public routes remain indexable; authentication, learner, assessment and admin routes receive a dynamic noindex directive.
+- Social sharing metadata and site favicon.
+- robots.txt blocks private route families.
+- Static-host SPA fallback for direct page refreshes.
+- Lesson placeholder pages are not created for keyword targeting.
 
-## Private noindex areas
-- Login, registration, password recovery.
-- Learner workspace, personal assessment sessions and results.
-- Admin dashboard and management routes.
+## Public pages
+- Home: /
+- About: /about
+- Method: /method
+- Features: /features
+- Levels: /levels
+- FAQ: /faq
+- Contact: /contact
+- Privacy: /privacy
+- Terms: /terms
 
-## Technical SEO checklist
-- Unique title and meta description per public route and locale.
-- Canonical URL, hreflang, XML sitemap and robots.txt.
-- Open Graph and social sharing metadata.
-- Semantic headings, descriptive internal links, image alt text and accessible navigation.
-- Organization, WebSite, BreadcrumbList and FAQ structured data only where page content supports it.
-- Core Web Vitals, optimized images, font loading, caching and compression.
-- Search Console and Bing Webmaster verification after domain ownership is configured.
-- Never expose personal names, answers, scores, dashboards or admin data to crawlers.
+## Private noindex pages
+- /login, /register, /forgot, /verify, /profile-setup, /goals
+- /assessment, /result
+- /dashboard, /path, /practice, /skills, /review, /tests, /reports, /achievements, /profile, /settings
+- /admin and all /admin-* routes
 
-Lesson content is deliberately deferred. Avoid thin placeholder lesson pages created only for keywords.
+## Before production launch
+- Confirm and connect the owned production domain, then add canonical and hreflang URLs.
+- Generate sitemap.xml with the real canonical host and declare it in robots.txt.
+- Add per-locale route metadata and alternate URLs once stable language URL strategy is finalized.
+- Add Organization/WebSite/BreadcrumbList/FAQ structured data only where the corresponding public page content supports it.
+- Verify domain ownership in Google Search Console and Bing Webmaster Tools.
+- Test rendered pages, redirects, robots directives, metadata, Core Web Vitals and mobile usability.
+
+## Content policy
+The full lesson library is deliberately deferred until platform structure and design are complete. Do not publish thin lesson pages for SEO. Never expose learner names, answers, scores, personal dashboards or admin data to crawlers.
