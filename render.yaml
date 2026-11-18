@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: VazhYar
+    runtime: static
+    repo: https://github.com/pouyahami/VazhYar
+    branch: main
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    autoDeployTrigger: commit
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
