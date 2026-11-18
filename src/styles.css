@@ -262,3 +262,31 @@ body{background:var(--bg);color:var(--text);font-feature-settings:"ss01" on}
  .panel{padding:19px}.toolbar-row{gap:12px;align-items:flex-start}.content-panel{min-height:unset}
 }
 @media(max-width:390px){.auth-links{display:grid;gap:10px}.workspace-tools .searchbox{max-width:115px}.assessment-actions{gap:8px}}
+
+
+/* Multilingual course catalogue */
+.courses-toolbar{align-items:center;margin-bottom:22px}
+.course-count{white-space:nowrap;padding:9px 13px;border-radius:10px;background:color-mix(in srgb,var(--purple) 9%,var(--surface));color:var(--purple);font-size:10px;font-weight:800}
+.language-course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.language-course-card{position:relative;min-width:0;display:flex;flex-direction:column;padding:21px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 8px 26px #211b4b07;transition:transform .22s,border-color .22s,box-shadow .22s;overflow:hidden}
+.language-course-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#9c87f6,#6245d1);opacity:0;transition:opacity .2s}
+.language-course-card:hover{transform:translateY(-4px);border-color:#b6a8f3;box-shadow:0 18px 42px #211b4b12}
+.language-course-card:hover:before{opacity:1}
+.language-course-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.language-flag{width:58px;height:54px;display:grid;place-items:center;border-radius:15px;background:var(--bg);border:1px solid var(--line);font-size:32px;line-height:1}
+.course-tag{font-size:9px;font-weight:800;color:var(--muted);padding:6px 9px;border-radius:8px;background:var(--bg)}
+.course-tag.popular{color:#7554dc;background:#eee9ff}
+.language-course-name{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.language-course-name h3{font-size:19px;margin:0;color:var(--text)}
+.language-course-name span{font-size:10px;color:var(--muted)}
+.language-course-card>p{font-size:11px;line-height:2;color:var(--muted);min-height:46px;margin:12px 0 18px}
+.language-course-bottom{margin-top:auto;padding-top:13px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.language-course-bottom>span{font-size:9px;color:var(--muted);display:grid;gap:4px}
+.language-course-bottom>span b{font-size:10px;color:var(--text)}
+.course-select-button{display:inline-flex;align-items:center;gap:7px;border:0;background:color-mix(in srgb,var(--purple) 10%,var(--surface));color:var(--purple);border-radius:9px;padding:9px 11px;font:700 10px inherit;cursor:pointer;white-space:nowrap;transition:background .2s}
+.course-select-button:hover{background:color-mix(in srgb,var(--purple) 18%,var(--surface))}
+.courses-footnote{margin-top:20px;color:var(--muted);font-size:10px;line-height:2}
+[data-theme="dark"] .language-course-card{box-shadow:0 10px 30px #0002}
+[data-theme="dark"] .course-tag.popular{background:#342b55;color:#c6b9ff}
+@media(max-width:950px){.language-course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.language-course-grid{grid-template-columns:1fr}.language-course-card{padding:18px}.language-course-card>p{min-height:unset}.courses-toolbar{align-items:flex-start}.course-count{font-size:9px}}
