@@ -290,3 +290,15 @@ body{background:var(--bg);color:var(--text);font-feature-settings:"ss01" on}
 [data-theme="dark"] .course-tag.popular{background:#342b55;color:#c6b9ff}
 @media(max-width:950px){.language-course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.language-course-grid{grid-template-columns:1fr}.language-course-card{padding:18px}.language-course-card>p{min-height:unset}.courses-toolbar{align-items:flex-start}.course-count{font-size:9px}}
+
+
+/* Secure authentication */
+.auth-divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--muted,#85899a);font-size:12px}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:var(--border,#e7e8ee)}
+.google-auth-button{width:100%;min-height:48px;border:1px solid var(--border,#dfe1e8);border-radius:12px;background:var(--surface,#fff);color:var(--text,#242638);display:flex;align-items:center;justify-content:center;gap:11px;font:inherit;font-weight:650;cursor:pointer;transition:.2s}
+.google-auth-button:hover{border-color:#9b8be9;box-shadow:0 5px 18px #30206b12}
+.google-auth-button:disabled{opacity:.55;cursor:wait}
+.auth-error{padding:11px 13px;border-radius:10px;background:#fff0f0;color:#b42318;font-size:13px;line-height:1.8}
+.resend-code{display:block;margin:12px auto 0}
+.resend-code:disabled{opacity:.5;cursor:wait}
+.auth-card input[inputmode="numeric"]{direction:ltr;text-align:center;letter-spacing:.45em;font-size:22px;font-weight:700}
