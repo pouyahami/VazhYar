@@ -17,3 +17,8 @@
 .cl-a1-feedback b{font-size:12px}
 .cl-a1-feedback p{margin:5px 0 0;font-size:12px;line-height:1.8;color:var(--muted)}
 @media(max-width:560px){.cl-a1-options{grid-template-columns:1fr}.cl-a1-options button{min-height:44px}}
+
+
+.cl-a2-selfcheck{display:grid;gap:10px;margin:14px 0 0;padding-inline-start:22px}
+.cl-a2-selfcheck li{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font-size:12px;line-height:1.85}
+.cl-a2-lesson .cl-example b{line-height:1.8}
