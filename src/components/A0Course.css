@@ -43,3 +43,5 @@
 .a0-common-error b,.a0-lesson-task b{display:block;font-size:11px;color:var(--text);margin-bottom:6px}
 .a0-common-error p,.a0-lesson-task p{margin:0;font-size:11px;line-height:1.95;color:var(--muted)}
 .a0-finish:disabled{opacity:.45;cursor:not-allowed}
+
+.a0-score small,.a0-previous-result{display:block;color:var(--muted);font-size:10px;line-height:1.8}.a0-score button{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:10px;cursor:pointer}.a0-previous-result{margin-top:9px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
