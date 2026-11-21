@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ChevronDown, Clock3, GraduationCap, Search, Sparkles, Target, X } from 'lucide-react'
+import { ArrowLeft, BookOpen, CheckCircle2, ChevronDown, Clock3, GraduationCap, Search, Sparkles, Target, X } from 'lucide-react'
 import A0Course from './A0Course'
 import { curriculumLevels, curriculumLessons, type Lesson } from '../data/curriculum'
 import './CourseLibrary.css'
