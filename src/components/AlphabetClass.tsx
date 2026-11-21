@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { CheckCircle2, Volume2, PenLine, BookOpen, Ear, ArrowLeftRight, RotateCcw } from 'lucide-react'
+import { CheckCircle2, Volume2 , BookOpen, Ear, ArrowLeftRight, RotateCcw } from 'lucide-react'
 
 type Letter = { upper:string; lower:string; name:string; ipa:string; sound:string; word:string; meaning:string; tip:string }
 const letters: Letter[] = [
