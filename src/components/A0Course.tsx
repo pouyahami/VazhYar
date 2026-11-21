@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import { Award, BookOpen, Check, CheckCircle2, ChevronLeft, ChevronRight, CirclePlay, Headphones, LockKeyhole, Mic, PenLine, RotateCcw, Sparkles, Volume2 } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Award, BookOpen, Check, CheckCircle2, ChevronLeft, ChevronRight, CirclePlay, Headphones, LockKeyhole, PenLine, Sparkles, Volume2 } from 'lucide-react'
 import './A0Course.css'
 
 type Example = { en: string; fa: string; note?: string }
@@ -50,7 +50,6 @@ export default function A0Course({rtl}:{rtl:boolean}) {
  const changeLesson=(next:number)=>{if(next<0||next>=unit.lessons.length)return;setLessonIndex(next);setTab('learn');setAnswers({});setChecked(false);window.scrollTo({top:0,behavior:'smooth'})}
  const finish=()=>{setProgress(p=>({...p,completed:p.completed.includes(id)?p.completed:[...p.completed,id]}))}
  const score=unit.questions.filter((q,i)=>answers[i]===q.answer).length
- const submitted=checked
  const lessonTitles=unit.lessons.map(x=>x[0])
  const allWords=unit.words
  return <div className="a0-shell">
