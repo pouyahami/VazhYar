@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ChevronDown, Clock3, GraduationCap, Search, Sparkles, Target, X } from 'lucide-react'
 import A0Course from './A0Course'
 import { curriculumLevels, curriculumLessons, type Lesson } from '../data/curriculum'
+import { a1LessonContent } from '../data/a1LessonContent'
 import './CourseLibrary.css'
 
 type Props = { rtl: boolean }
@@ -11,6 +12,8 @@ export default function CourseLibrary({ rtl }: Props) {
   const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null)
   const [search, setSearch] = useState('')
   const [interactiveA0, setInteractiveA0] = useState(false)
+  const [a1Choice, setA1Choice] = useState<number | null>(null)
+  const [a1Checked, setA1Checked] = useState(false)
   const t = (fa: string, en: string) => rtl ? fa : en
   const level = curriculumLevels.find(item => item.code === activeLevel) || curriculumLevels[0]
   const totalLessons = curriculumLessons.length
@@ -20,7 +23,7 @@ export default function CourseLibrary({ rtl }: Props) {
     return curriculumLessons.filter(item => [item.title,item.detail,item.unitTitle,item.level,item.levelName].join(' ').toLocaleLowerCase().includes(q))
   }, [search])
   const toggleUnit = (key: string) => setExpandedUnits(current => current.includes(key) ? current.filter(x => x !== key) : [...current,key])
-  const openLesson = (lesson: Lesson) => { setSelectedLesson(lesson); setInteractiveA0(false); window.scrollTo({top:0,behavior:'smooth'}) }
+  const openLesson = (lesson: Lesson) => { setSelectedLesson(lesson); setInteractiveA0(false); setA1Choice(null); setA1Checked(false); window.scrollTo({top:0,behavior:'smooth'}) }
 
   if (interactiveA0) return <div className="course-library"><div className="cl-back-row"><button className="cl-back" onClick={() => setInteractiveA0(false)}><ArrowRight size={16}/>{t('بازگشت به فهرست ۲۶۴ درس','Back to the 264-lesson library')}</button></div><A0Course rtl={rtl}/></div>
 
@@ -35,8 +38,12 @@ export default function CourseLibrary({ rtl }: Props) {
         <section className="cl-detail-card"><span><Target size={17}/>{t('هدف این درس','Lesson objective')}</span><p>{selectedLesson.detail}</p></section>
         <section className="cl-detail-card"><span><GraduationCap size={17}/>{t('خروجی مورد انتظار این سطح','Level outcome')}</span><p>{selectedLesson.outcome}</p></section>
       </div>
-      <section className="cl-teaching-section"><div className="cl-section-title"><BookOpen size={18}/><h2>{t('مفهوم اصلی این بخش','Core concept')}</h2></div><p>{selectedLesson.unitOverview}</p><div className="cl-example"><small>{t('نمونه آموزشی','Teaching example')}</small><b dir="ltr">{selectedLesson.example}</b></div></section>
-      <section className="cl-teaching-section cl-practice-section"><div className="cl-section-title"><Sparkles size={18}/><h2>{t('تمرین پیشنهادی','Suggested practice')}</h2></div><p>{t('پس از مطالعه توضیح، نمونه را با صدای بلند بخوان. سپس یک نمونه مشابه از زندگی خودت بساز و آن را به انگلیسی بنویس یا ضبط کن.','After studying the explanation, read the example aloud. Then create a similar example from your own life and write or record it in English.')}</p><div className="cl-practice-prompt">{t('تمرین این درس:','Lesson task:')} {selectedLesson.detail}</div></section>
+{selectedLesson.level === 'A1' && a1LessonContent[selectedLesson.id] ? (() => { const content = a1LessonContent[selectedLesson.id]; return <div className="cl-a1-lesson">
+        <section className="cl-teaching-section"><div className="cl-section-title"><BookOpen size={18}/><h2>{t('آموزش اختصاصی این درس','Lesson-specific explanation')}</h2></div>{content.explain.map((paragraph,index)=><p key={index}>{paragraph}</p>)}<div className="cl-example"><small>{t('الگوی کلیدی','Key pattern')}</small><b dir="ltr">{content.pattern}</b></div><div className="cl-a1-error"><b>{t('خطای رایج','Common mistake')}</b><p>{content.commonError}</p></div></section>
+        <section className="cl-teaching-section"><div className="cl-section-title"><Sparkles size={18}/><h2>{t('مثال و تمرین فعال','Example and active practice')}</h2></div><div className="cl-example"><small>{t('مثال انگلیسی','English example')}</small><b dir="ltr">{content.example}</b><p>{content.translation}</p></div><div className="cl-practice-prompt">{t('وظیفه تو:','Your task:')} {content.task}</div></section>
+        <section className="cl-teaching-section cl-a1-check"><div className="cl-section-title"><Target size={18}/><h2>{t('سنجش یادگیری','Check your understanding')}</h2></div><p>{content.question}</p><div className="cl-a1-options">{content.options.map((option,index)=><button key={index} className={a1Choice===index?'selected':''} onClick={()=>{setA1Choice(index);setA1Checked(false)}} disabled={a1Checked}>{option}</button>)}</div><button className="cl-a1-submit" disabled={a1Choice===null} onClick={()=>setA1Checked(true)}>{t('بررسی پاسخ','Check answer')}</button>{a1Checked && <div className={a1Choice===content.answer?'cl-a1-feedback correct':'cl-a1-feedback incorrect'}><b>{a1Choice===content.answer?t('پاسخ درست است','Correct answer'):t('این پاسخ درست نیست','Not quite')}</b><p>{content.feedback}</p></div>}</section>
+      </div> })() : <><section className="cl-teaching-section"><div className="cl-section-title"><BookOpen size={18}/><h2>{t('مفهوم اصلی این بخش','Core concept')}</h2></div><p>{selectedLesson.unitOverview}</p><div className="cl-example"><small>{t('نمونه آموزشی','Teaching example')}</small><b dir="ltr">{selectedLesson.example}</b></div></section>
+      <section className="cl-teaching-section cl-practice-section"><div className="cl-section-title"><Sparkles size={18}/><h2>{t('تمرین پیشنهادی','Suggested practice')}</h2></div><p>{t('پس از مطالعه توضیح، نمونه را با صدای بلند بخوان. سپس یک نمونه مشابه از زندگی خودت بساز و آن را به انگلیسی بنویس یا ضبط کن.','After studying the explanation, read the example aloud. Then create a similar example from your own life and write or record it in English.')}</p><div className="cl-practice-prompt">{t('تمرین این درس:','Lesson task:')} {selectedLesson.detail}</div></section></>}
       {selectedLesson.level === 'A0' && <div className="cl-a0-legacy"><div><b>{t('تمرین تعاملی A0','Interactive A0 practice')}</b><p>{t('برای تمرین‌های تعاملی، شنیداری، گفتاری و مرور واژگان وارد محیط آموزشی A0 شو.','Open the existing A0 learning workspace for interactive practice, listening, speaking and vocabulary review.')}</p></div><button onClick={() => {setSelectedLesson(null);setInteractiveA0(true)}}>{t('ورود به محیط A0','Open A0 practice')}<ArrowLeft size={15}/></button></div>}
       <div className="cl-detail-footer"><span><Clock3 size={15}/>{t('زمان پیشنهادی: ۱۵ تا ۲۵ دقیقه','Suggested time: 15–25 minutes')}</span><button onClick={() => {const current=curriculumLessons.findIndex(x=>x.id===selectedLesson.id);setSelectedLesson(curriculumLessons[Math.min(current+1,curriculumLessons.length-1)])}} disabled={curriculumLessons.findIndex(x=>x.id===selectedLesson.id)===curriculumLessons.length-1}>{t('درس بعدی','Next lesson')}<ArrowLeft size={15}/></button></div>
     </article>
