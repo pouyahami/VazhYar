@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react'
-
 export type Lesson = { id: string; title: string; detail: string; unitTitle: string; unitGoal: string; unitOverview: string; example: string; level: string; levelName: string; levelDescription: string; outcome: string }
 type UnitSeed = { title: string; overview: string; goal: string; example: string; lessons: string[] }
 type LevelSeed = { code: string; name: string; description: string; entry: string; outcome: string; units: UnitSeed[] }
