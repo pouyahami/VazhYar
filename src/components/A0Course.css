@@ -119,3 +119,7 @@
 .a0-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px!important;margin-block:12px!important}
 .a0-tabs button{min-width:0;justify-content:center;white-space:normal;line-height:1.5}
 @media(max-width:620px){.a0-learning-guide>b{font-size:9px;gap:5px}.a0-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}.a0-tabs button{min-height:43px;padding:8px 5px;font-size:10px}}
+
+
+.a0-units-toggle{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;background:transparent;color:var(--purple);font:700 10px inherit;cursor:pointer}
+.a0-units-toggle svg{transform:rotate(-90deg)}
