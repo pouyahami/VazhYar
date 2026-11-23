@@ -957,6 +957,418 @@ export const authoredSampleLessons:Record<string,AuthoredSampleLesson> = {
       "a0-03-02",
       "a0-04-01"
     ]
+  },
+"a0-04-01":{
+    "id": "a0-04-01",
+    "level": "A0",
+    "title": "سلام و خداحافظی",
+    "objective": "در پایان درس می‌توانی با توجه به زمان روز و میزان صمیمیت، سلام و خداحافظی مناسب را انتخاب و در گفت‌وگوی کوتاه استفاده کنی.",
+    "explanation": [
+      "برای شروع مکالمه در موقعیت‌های مختلف می‌توانی از Hello یا Hi استفاده کنی. Hi دوستانه‌تر و غیررسمی‌تر است؛ Hello در موقعیت‌های رسمی و روزمره کاربرد دارد.",
+      "برای سلام‌کردن در زمان‌های مختلف از Good morning، Good afternoon و Good evening استفاده می‌کنیم. این عبارت‌ها برای شروع ملاقات‌اند.",
+      "برای پایان مکالمه از Goodbye، Bye یا See you استفاده کن. Good night معمولاً هنگام خداحافظی در شب یا پیش از خواب گفته می‌شود، نه برای سلام‌کردن."
+    ],
+    "pattern": "Hello / Hi → Good morning / afternoon / evening → Bye / See you / Good night",
+    "commonError": "Good night را برای سلام‌کردن به کسی که تازه می‌بینی به کار نبر؛ برای سلام عصرگاهی از Good evening استفاده کن.",
+    "examples": [
+      {
+        "en": "Good morning, Sara.",
+        "fa": "صبح بخیر، سارا."
+      },
+      {
+        "en": "Hi, Ali! How are you?",
+        "fa": "سلام علی! حالت چطور است؟"
+      },
+      {
+        "en": "See you tomorrow. Good night!",
+        "fa": "فردا می‌بینمت. شب بخیر!"
+      }
+    ],
+    "situation": "صبح وارد کلاس می‌شوی، به معلم سلام می‌کنی و پس از پایان کلاس با دوستت خداحافظی می‌کنی.",
+    "dialogue": [
+      {
+        "speaker": "Mina",
+        "en": "Good morning, Reza.",
+        "fa": "صبح بخیر، رضا."
+      },
+      {
+        "speaker": "Reza",
+        "en": "Good morning, Mina.",
+        "fa": "صبح بخیر، مینا."
+      },
+      {
+        "speaker": "Mina",
+        "en": "See you after class.",
+        "fa": "بعد از کلاس می‌بینمت."
+      },
+      {
+        "speaker": "Reza",
+        "en": "See you. Bye!",
+        "fa": "می‌بینمت. خداحافظ!"
+      }
+    ],
+    "reading": {
+      "title": "یک روز در کلاس",
+      "text": "Good morning! Sara is at school. She says hello to her teacher. After class, she says, “Goodbye. See you tomorrow.” At night, she says good night to her family."
+    },
+    "listening": {
+      "title": "سلام مناسب را انتخاب کن",
+      "script": "Good morning, teacher. Hello, Ali. Good evening, Sara. Goodbye. See you tomorrow. Good night.",
+      "instruction": "عبارت‌ها را گوش کن و مشخص کن هرکدام برای شروع مکالمه‌اند یا پایان آن."
+    },
+    "questions": [
+      {
+        "skill": "reading",
+        "prompt": "What does Sara say after class?",
+        "options": [
+          "Good night",
+          "Goodbye. See you tomorrow.",
+          "Good morning"
+        ],
+        "answer": 1,
+        "feedback": "پس از کلاس می‌گوید Goodbye. See you tomorrow؛ یعنی خداحافظ، فردا می‌بینمت."
+      },
+      {
+        "skill": "language",
+        "prompt": "برای سلام‌کردن در یک ملاقات عصرگاهی کدام عبارت مناسب است؟",
+        "options": [
+          "Good night",
+          "Good evening",
+          "Goodbye"
+        ],
+        "answer": 1,
+        "feedback": "Good evening برای سلام‌کردن در عصر یا اوایل شب به کار می‌رود."
+      }
+    ],
+    "production": {
+      "title": "سه موقعیت، سه عبارت",
+      "prompt": "برای شروع کلاس در صبح، دیدار با دوست و پایان یک ملاقات شبانه، عبارت مناسب بنویس.",
+      "scaffold": "Morning greeting: ____\nFriendly greeting: ____\nNight farewell: ____",
+      "model": "Good morning, teacher. Hi, Ali! Good night. See you tomorrow."
+    },
+    "speaking": {
+      "prompt": "یک بار سلام صبحگاهی، یک سلام دوستانه و یک خداحافظی شبانه را با آهنگ طبیعی صدا تمرین کن.",
+      "model": "Good morning! Hi, Sara! Goodbye. See you tomorrow. Good night."
+    },
+    "mastery": [
+      "می‌توانم سلام و خداحافظی را از هم تشخیص بدهم.",
+      "می‌توانم Good evening را برای سلام عصرگاهی به کار ببرم.",
+      "می‌دانم Good night معمولاً عبارت خداحافظی شبانه است."
+    ],
+    "review": [
+      "a0-01-01",
+      "a0-04-02",
+      "a0-04-03"
+    ]
+  },
+"a0-04-02":{
+    "id": "a0-04-02",
+    "level": "A0",
+    "title": "احوال‌پرسی و پاسخ طبیعی",
+    "objective": "در پایان درس می‌توانی حال یک نفر را بپرسی، با چند پاسخ طبیعی جواب بدهی و با یک سؤال متقابل مکالمه را ادامه بدهی.",
+    "explanation": [
+      "پرسش How are you? برای پرسیدن حال فرد است. پاسخ‌های رایج عبارت‌اند از I’m fine, thanks، I’m good و Not bad.",
+      "برای پاسخ کامل از فعل be استفاده می‌کنیم: I am fine یا شکل کوتاه آن I’m fine. در مکالمه روزمره شکل کوتاه بسیار رایج است.",
+      "برای ادامه مکالمه می‌توانی پس از پاسخ بپرسی And you? یا How about you? تا طرف مقابل هم فرصت پاسخ داشته باشد."
+    ],
+    "pattern": "How are you? — I’m fine, thanks. And you?",
+    "commonError": "برای پاسخ به How are you? از I’m fine استفاده کن؛ My name is… پاسخ این پرسش نیست.",
+    "examples": [
+      {
+        "en": "How are you?",
+        "fa": "حالت چطور است؟"
+      },
+      {
+        "en": "I’m fine, thank you.",
+        "fa": "خوبم، ممنون."
+      },
+      {
+        "en": "Not bad. And you?",
+        "fa": "بد نیستم. تو چطور؟"
+      }
+    ],
+    "situation": "پیش از شروع کلاس، هم‌کلاسی‌ات حالت را می‌پرسد و تو پاسخ می‌دهی و حال او را هم می‌پرسی.",
+    "dialogue": [
+      {
+        "speaker": "Neda",
+        "en": "Hi, Amir. How are you?",
+        "fa": "سلام امیر. حالت چطور است؟"
+      },
+      {
+        "speaker": "Amir",
+        "en": "I’m good, thanks. And you?",
+        "fa": "خوبم، ممنون. تو چطور؟"
+      },
+      {
+        "speaker": "Neda",
+        "en": "I’m fine, thank you.",
+        "fa": "من خوبم، ممنون."
+      },
+      {
+        "speaker": "Amir",
+        "en": "Great!",
+        "fa": "عالی!"
+      }
+    ],
+    "reading": {
+      "title": "دیدار دو دوست",
+      "text": "Neda meets Amir at school. She says, “Hi! How are you?” Amir is fine. He says, “I’m good, thanks. And you?” Neda is fine, too."
+    },
+    "listening": {
+      "title": "پاسخ‌های کوتاه",
+      "script": "How are you? I’m fine, thanks. How about you? I’m good. Not bad, thank you.",
+      "instruction": "پرسش را گوش کن و پس از هر مکث یکی از پاسخ‌های طبیعی را با صدای بلند تکرار کن."
+    },
+    "questions": [
+      {
+        "skill": "reading",
+        "prompt": "How does Amir feel in the text?",
+        "options": [
+          "He is fine.",
+          "He is angry.",
+          "He is tired."
+        ],
+        "answer": 0,
+        "feedback": "Amir می‌گوید I’m good, thanks؛ یعنی حالش خوب است."
+      },
+      {
+        "skill": "language",
+        "prompt": "کدام پاسخ برای How are you? طبیعی است؟",
+        "options": [
+          "I’m fine, thanks.",
+          "I’m from Iran.",
+          "My name is Neda."
+        ],
+        "answer": 0,
+        "feedback": "I’m fine, thanks یک پاسخ طبیعی به پرسش درباره حال است."
+      }
+    ],
+    "production": {
+      "title": "گفت‌وگوی چهارخطی",
+      "prompt": "یک گفت‌وگوی کوتاه بنویس که در آن دو نفر به هم سلام کنند، حال هم را بپرسند و پاسخ دهند.",
+      "scaffold": "A: Hi! ____\nB: I’m ____, thanks. And you?\nA: I’m ____.\nB: Great!",
+      "model": "A: Hi! How are you? B: I’m fine, thanks. And you? A: I’m good. B: Great!"
+    },
+    "speaking": {
+      "prompt": "نقش هر دو نفر را اجرا کن. پرسش How are you? را با آهنگ پرسشی و پاسخ I’m fine را با آهنگ طبیعی بگو.",
+      "model": "Hi! How are you? I’m fine, thanks. And you? I’m good, thank you."
+    },
+    "mastery": [
+      "می‌توانم How are you? را درست بپرسم.",
+      "می‌توانم دست‌کم دو پاسخ طبیعی به آن بدهم.",
+      "می‌توانم با And you? مکالمه را ادامه بدهم."
+    ],
+    "review": [
+      "a0-04-01",
+      "a0-05-01",
+      "a0-06-01"
+    ]
+  },
+"a0-04-03":{
+    "id": "a0-04-03",
+    "level": "A0",
+    "title": "تشکر و عذرخواهی",
+    "objective": "در پایان درس می‌توانی برای درخواست مؤدبانه، تشکر، عذرخواهی و جلب توجه عبارت مناسب را در موقعیت واقعی انتخاب کنی.",
+    "explanation": [
+      "Please درخواست را مؤدبانه‌تر می‌کند: A glass of water, please. برای تشکر از Thank you یا شکل کوتاه Thanks استفاده می‌کنیم.",
+      "در پاسخ به تشکر می‌توانی بگویی You’re welcome یا No problem. برای عذرخواهی از Sorry استفاده می‌کنیم.",
+      "Excuse me معمولاً برای جلب توجه، شروع پرسش از فرد غریبه یا عبور مؤدبانه به کار می‌رود. کاربرد آن همیشه با Sorry یکسان نیست."
+    ],
+    "pattern": "Please = درخواست مؤدبانه · Thank you = تشکر · Sorry = عذرخواهی · Excuse me = جلب توجه",
+    "commonError": "برای جلب توجه پیش از پرسیدن آدرس، Excuse me طبیعی‌تر است؛ Sorry بیشتر برای عذرخواهی بابت یک اشتباه یا مزاحمت به کار می‌رود.",
+    "examples": [
+      {
+        "en": "A coffee, please.",
+        "fa": "لطفاً یک قهوه."
+      },
+      {
+        "en": "Thank you for your help.",
+        "fa": "از کمکت ممنونم."
+      },
+      {
+        "en": "Excuse me, where is the bus stop?",
+        "fa": "ببخشید، ایستگاه اتوبوس کجاست؟"
+      }
+    ],
+    "situation": "در یک کافه سفارش می‌دهی، از فروشنده تشکر می‌کنی و وقتی ناخواسته به کسی برخورد می‌کنی عذرخواهی می‌کنی.",
+    "dialogue": [
+      {
+        "speaker": "Customer",
+        "en": "A tea, please.",
+        "fa": "لطفاً یک چای."
+      },
+      {
+        "speaker": "Server",
+        "en": "Here you are.",
+        "fa": "بفرمایید."
+      },
+      {
+        "speaker": "Customer",
+        "en": "Thank you.",
+        "fa": "ممنونم."
+      },
+      {
+        "speaker": "Server",
+        "en": "You’re welcome.",
+        "fa": "خواهش می‌کنم."
+      }
+    ],
+    "reading": {
+      "title": "در کافه",
+      "text": "Ali is in a café. He says, “A tea, please.” The server gives him tea. Ali says, “Thank you.” Later, he bumps into a person and says, “Sorry.”"
+    },
+    "listening": {
+      "title": "عبارت مناسب را بشنو",
+      "script": "Please. Thank you. You’re welcome. Excuse me. Sorry. No problem.",
+      "instruction": "هر عبارت را گوش کن و کنار آن بنویس: درخواست، تشکر، پاسخ تشکر، جلب توجه یا عذرخواهی."
+    },
+    "questions": [
+      {
+        "skill": "reading",
+        "prompt": "What does Ali say when the server gives him tea?",
+        "options": [
+          "Thank you.",
+          "Good night.",
+          "I’m from Iran."
+        ],
+        "answer": 0,
+        "feedback": "Ali پس از دریافت چای می‌گوید Thank you."
+      },
+      {
+        "skill": "language",
+        "prompt": "برای جلب توجه مؤدبانه یک فرد غریبه کدام عبارت مناسب است؟",
+        "options": [
+          "Excuse me.",
+          "You’re welcome.",
+          "Good night."
+        ],
+        "answer": 0,
+        "feedback": "Excuse me برای جلب توجه و شروع یک پرسش مؤدبانه مناسب است."
+      }
+    ],
+    "production": {
+      "title": "عبارت مناسب در موقعیت",
+      "prompt": "برای هر موقعیت یک عبارت انگلیسی بنویس: درخواست آب، تشکر از کمک، برخورد ناخواسته و جلب توجه برای پرسیدن سؤال.",
+      "scaffold": "Request: ____\nThanks: ____\nApology: ____\nGet attention: ____",
+      "model": "Water, please. / Thank you for your help. / Sorry. / Excuse me."
+    },
+    "speaking": {
+      "prompt": "چهار موقعیت را با صدای بلند اجرا کن و عبارت درست را با لحن مؤدبانه بگو.",
+      "model": "A glass of water, please. Thank you. You’re welcome. Excuse me. Sorry."
+    },
+    "mastery": [
+      "می‌توانم درخواست را با please مؤدبانه کنم.",
+      "می‌توانم Thank you و You’re welcome را در جای درست به کار ببرم.",
+      "می‌توانم تفاوت کاربرد Excuse me و Sorry را تشخیص بدهم."
+    ],
+    "review": [
+      "a0-04-01",
+      "a0-04-02",
+      "a0-04-04"
+    ]
+  },
+"a0-04-04":{
+    "id": "a0-04-04",
+    "level": "A0",
+    "title": "درخواست تکرار و کمک",
+    "objective": "در پایان درس می‌توانی وقتی چیزی را نمی‌شنوی یا نمی‌فهمی، مؤدبانه درخواست تکرار، آهسته‌تر صحبت‌کردن یا کمک کنی.",
+    "explanation": [
+      "در مکالمه طبیعی ممکن است واژه‌ای را نشنوی. به جای سکوت یا حدس‌زدن، بگو Could you repeat that, please? یعنی «ممکن است لطفاً تکرار کنید؟»",
+      "اگر سرعت صحبت زیاد است از Could you speak more slowly, please? استفاده کن. برای درخواست کمک هم می‌توانی بگویی Can you help me, please?",
+      "بعد از could از شکل پایه فعل استفاده می‌کنیم: Could you repeat…? و نه Could you repeats…? واژه please لحن درخواست را مؤدبانه‌تر می‌کند."
+    ],
+    "pattern": "Could you + base verb …, please? | Can you help me, please?",
+    "commonError": "بعد از could فعل را به شکل پایه بیاور: Could you repeat that? نه Could you repeats that?",
+    "examples": [
+      {
+        "en": "Could you repeat that, please?",
+        "fa": "ممکن است لطفاً آن را تکرار کنید؟"
+      },
+      {
+        "en": "Could you speak more slowly?",
+        "fa": "ممکن است آهسته‌تر صحبت کنید؟"
+      },
+      {
+        "en": "Can you help me, please?",
+        "fa": "می‌توانی لطفاً به من کمک کنی؟"
+      }
+    ],
+    "situation": "در ایستگاه، مسئول با سرعت زیاد آدرس را می‌گوید. تو از او می‌خواهی آهسته‌تر صحبت کند و نام خیابان را تکرار کند.",
+    "dialogue": [
+      {
+        "speaker": "Visitor",
+        "en": "Excuse me. Where is the station?",
+        "fa": "ببخشید. ایستگاه کجاست؟"
+      },
+      {
+        "speaker": "Local",
+        "en": "Go straight and turn left.",
+        "fa": "مستقیم برو و به چپ بپیچ."
+      },
+      {
+        "speaker": "Visitor",
+        "en": "Could you repeat that, please?",
+        "fa": "ممکن است لطفاً تکرار کنید؟"
+      },
+      {
+        "speaker": "Local",
+        "en": "Go straight. Then turn left.",
+        "fa": "مستقیم برو. سپس به چپ بپیچ."
+      }
+    ],
+    "reading": {
+      "title": "وقتی متوجه نمی‌شوی",
+      "text": "Mina is in an English class. The teacher speaks quickly. Mina says, “Could you speak more slowly, please?” The teacher repeats the sentence. Mina understands and says, “Thank you.”"
+    },
+    "listening": {
+      "title": "عبارت‌های نجات‌بخش",
+      "script": "Could you repeat that, please? Could you speak more slowly? Can you help me, please? I don’t understand.",
+      "instruction": "هر جمله را گوش کن و آن را با صدای بلند تکرار کن. سپس موقعیت مناسب استفاده از آن را بگو."
+    },
+    "questions": [
+      {
+        "skill": "reading",
+        "prompt": "Why does Mina ask the teacher to speak more slowly?",
+        "options": [
+          "The teacher speaks quickly.",
+          "She wants to leave.",
+          "She is asking the time."
+        ],
+        "answer": 0,
+        "feedback": "معلم سریع صحبت می‌کند؛ بنابراین Mina درخواست می‌کند آهسته‌تر صحبت کند."
+      },
+      {
+        "skill": "language",
+        "prompt": "کدام جمله از نظر ساختار بعد از could درست است؟",
+        "options": [
+          "Could you repeats that?",
+          "Could you repeat that?",
+          "Could you repeating that?"
+        ],
+        "answer": 1,
+        "feedback": "بعد از could شکل پایه فعل می‌آید: repeat."
+      }
+    ],
+    "production": {
+      "title": "عبارت مناسب را کامل کن",
+      "prompt": "برای سه مشکل زیر درخواست مناسب بساز: نشنیدن واژه، سریع‌بودن صحبت و نیاز به کمک.",
+      "scaffold": "I didn’t hear: Could you ____?\nToo fast: Could you ____?\nI need help: Can you ____?",
+      "model": "Could you repeat that, please? Could you speak more slowly? Can you help me, please?"
+    },
+    "speaking": {
+      "prompt": "فرض کن در کلاس چیزی را متوجه نشده‌ای. درخواست تکرار و آهسته‌تر صحبت‌کردن را با لحن مؤدبانه اجرا کن.",
+      "model": "Sorry, I don’t understand. Could you repeat that, please? Could you speak more slowly?"
+    },
+    "mastery": [
+      "می‌توانم درخواست تکرار را بیان کنم.",
+      "می‌توانم از طرف مقابل بخواهم آهسته‌تر صحبت کند.",
+      "می‌توانم بعد از could فعل را به شکل پایه به کار ببرم."
+    ],
+    "review": [
+      "a0-04-02",
+      "a0-04-03",
+      "a0-05-01"
+    ]
   }
 }
 export const authoredSampleLessonCount=Object.keys(authoredSampleLessons).length
