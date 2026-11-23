@@ -545,6 +545,418 @@ export const authoredSampleLessons:Record<string,AuthoredSampleLesson> = {
       "a0-02-03",
       "a0-03-01"
     ]
+  },
+"a0-03-01":{
+    "id": "a0-03-01",
+    "level": "A0",
+    "title": "الگوی CVC و خواندن واژه‌های کوتاه",
+    "objective": "در پایان درس می‌توانی الگوی همخوان-واکه-همخوان را در واژه‌های کوتاه تشخیص بدهی و صداهای آن را به یک واژه قابل‌فهم تبدیل کنی.",
+    "explanation": [
+      "CVC کوتاه‌شده سه واژه است: Consonant، Vowel، Consonant؛ یعنی یک همخوان، یک واکه و یک همخوان. واژه cat نمونه‌ای از این الگوست.",
+      "در بسیاری از واژه‌های ساده CVC، هر حرف یک صدای کوتاه دارد: /k/ + /æ/ + /t/ می‌شود cat. نمونه‌های دیگر pen، map و sun هستند.",
+      "این الگو برای شروع خواندن مفید است، اما همه واژه‌های انگلیسی CVC نیستند؛ واژه‌هایی مانند tree یا play ساختار دیگری دارند."
+    ],
+    "pattern": "C + V + C → /k/ + /æ/ + /t/ → cat",
+    "commonError": "CVC نام سه صدای دلخواه نیست؛ جایگاه همخوان، واکه و همخوان را نشان می‌دهد. واژه tree الگوی CVC ندارد.",
+    "examples": [
+      {
+        "en": "The cat is on the bed.",
+        "fa": "گربه روی تخت است."
+      },
+      {
+        "en": "I have a red pen.",
+        "fa": "من یک خودکار قرمز دارم."
+      },
+      {
+        "en": "The sun is hot.",
+        "fa": "خورشید داغ است."
+      }
+    ],
+    "situation": "در کلاس خواندن، کارت‌های سه‌حرفی می‌بینی. باید صدای هر حرف را بگویی و آن‌ها را به یک واژه تبدیل کنی.",
+    "dialogue": [
+      {
+        "speaker": "Teacher",
+        "en": "What word is this: /m/ /æ/ /p/?",
+        "fa": "این صداها چه واژه‌ای می‌سازند؟"
+      },
+      {
+        "speaker": "Learner",
+        "en": "Map.",
+        "fa": "map."
+      },
+      {
+        "speaker": "Teacher",
+        "en": "How many sounds do you hear?",
+        "fa": "چند صدا می‌شنوی؟"
+      },
+      {
+        "speaker": "Learner",
+        "en": "Three sounds.",
+        "fa": "سه صدا."
+      }
+    ],
+    "reading": {
+      "title": "کارت‌های واژه",
+      "text": "A cat is on a bed. A dog has a red hat. The sun is hot. Sam has a pen and a map."
+    },
+    "listening": {
+      "title": "سه صدا، یک واژه",
+      "script": "/k/ /æ/ /t/ — cat. /p/ /e/ /n/ — pen. /m/ /æ/ /p/ — map. /s/ /ʌ/ /n/ — sun.",
+      "instruction": "ابتدا صداها را بدون دیدن واژه گوش کن و حدس بزن؛ سپس واژه کامل را تکرار کن."
+    },
+    "questions": [
+      {
+        "skill": "language",
+        "prompt": "Which word has the CVC pattern?",
+        "options": [
+          "cat",
+          "tree",
+          "school"
+        ],
+        "answer": 0,
+        "feedback": "cat سه حرف با الگوی همخوان، واکه و همخوان دارد."
+      },
+      {
+        "skill": "reading",
+        "prompt": "در واژه pen، کدام حرف واکه است؟",
+        "options": [
+          "p",
+          "e",
+          "n"
+        ],
+        "answer": 1,
+        "feedback": "حرف e واکه میانی واژه pen است."
+      }
+    ],
+    "production": {
+      "title": "ساخت سه واژه",
+      "prompt": "سه واژه CVC بنویس. زیر هر حرف، صدای آن را ثبت کن و در پایان واژه را در یک جمله کوتاه به کار ببر.",
+      "scaffold": "Word: ____\nSounds: /__/ + /__/ + /__/\nSentence: ____",
+      "model": "cat → /k/ + /æ/ + /t/ → The cat is big. pen → /p/ + /e/ + /n/ → I have a pen."
+    },
+    "speaking": {
+      "prompt": "واژه‌های cat، pen و sun را ابتدا با صداهای جدا و سپس پیوسته بخوان.",
+      "model": "/k/ /æ/ /t/ — cat. /p/ /e/ /n/ — pen. /s/ /ʌ/ /n/ — sun."
+    },
+    "mastery": [
+      "می‌توانم جایگاه همخوان و واکه را در CVC تشخیص بدهم.",
+      "می‌توانم سه صدای ساده را به یک واژه وصل کنم.",
+      "می‌توانم واژه CVC را در جمله کوتاه بخوانم."
+    ],
+    "review": [
+      "a0-02-04",
+      "a0-03-02",
+      "a0-03-03"
+    ]
+  },
+"a0-03-02":{
+    "id": "a0-03-02",
+    "level": "A0",
+    "title": "کلمات پرتکرار و استثناها",
+    "objective": "در پایان درس می‌توانی چند واژه پرتکرار را در جمله تشخیص بدهی و بدانی که بعضی واژه‌ها از الگوی ساده صداخوانی پیروی نمی‌کنند.",
+    "explanation": [
+      "در متن‌های ساده، واژه‌هایی مانند I، the، is، are، one و two بارها دیده می‌شوند. شناخت سریع این واژه‌ها خواندن جمله را آسان‌تر می‌کند.",
+      "بعضی واژه‌ها املایی دارند که از روی صدا به‌راحتی حدس زده نمی‌شود؛ برای نمونه one و two را باید با دیدن، شنیدن و استفاده در جمله یاد گرفت.",
+      "واژه پرتکرار را تنها به‌صورت فهرست حفظ نکن. آن را در یک عبارت یا جمله بخوان تا هم شکل نوشتاری و هم کاربردش در ذهنت بماند."
+    ],
+    "pattern": "I · the · is · are · one · two",
+    "commonError": "the را با یک تلفظ ثابت در همه موقعیت‌ها حفظ نکن؛ صدای آن ممکن است با توجه به واژه بعدی و لهجه کمی تغییر کند.",
+    "examples": [
+      {
+        "en": "I see the sun.",
+        "fa": "من خورشید را می‌بینم."
+      },
+      {
+        "en": "It is one book.",
+        "fa": "این یک کتاب است."
+      },
+      {
+        "en": "Two cats are here.",
+        "fa": "دو گربه اینجا هستند."
+      }
+    ],
+    "situation": "هنگام خواندن یک کتاب تصویری، واژه‌های کوتاه و پرتکرار را سریع تشخیص می‌دهی تا بتوانی روی معنی جمله تمرکز کنی.",
+    "dialogue": [
+      {
+        "speaker": "Teacher",
+        "en": "Read this: I see the cat.",
+        "fa": "این را بخوان: I see the cat."
+      },
+      {
+        "speaker": "Learner",
+        "en": "I see the cat.",
+        "fa": "من گربه را می‌بینم."
+      },
+      {
+        "speaker": "Teacher",
+        "en": "How many cats?",
+        "fa": "چند گربه؟"
+      },
+      {
+        "speaker": "Learner",
+        "en": "Two cats.",
+        "fa": "دو گربه."
+      }
+    ],
+    "reading": {
+      "title": "در اتاق",
+      "text": "I am in the room. I see one book and two pens. The book is red. The pens are blue."
+    },
+    "listening": {
+      "title": "واژه را در جمله پیدا کن",
+      "script": "I see the sun. It is hot. I have one pen and two books. The books are on the desk.",
+      "instruction": "جمله‌ها را گوش کن و هر بار که I، the، is، are، one یا two را شنیدی، آن را یادداشت کن."
+    },
+    "questions": [
+      {
+        "skill": "reading",
+        "prompt": "How many pens are in the text?",
+        "options": [
+          "One",
+          "Two",
+          "Three"
+        ],
+        "answer": 1,
+        "feedback": "در متن گفته شده است: two pens؛ یعنی دو خودکار."
+      },
+      {
+        "skill": "language",
+        "prompt": "کدام گزینه یک واژه پرتکرار دستوری است؟",
+        "options": [
+          "the",
+          "elephant",
+          "beautifully"
+        ],
+        "answer": 0,
+        "feedback": "the حرف تعریف بسیار پرتکراری است که در متن‌های ساده زیاد دیده می‌شود."
+      }
+    ],
+    "production": {
+      "title": "جمله با واژه‌های پرتکرار",
+      "prompt": "با دست‌کم چهار واژه از فهرست درس، سه جمله کوتاه بساز.",
+      "scaffold": "Sentence 1: I ____ the ____.\nSentence 2: It is ____.\nSentence 3: I have one ____ and two ____.",
+      "model": "I see the sun. It is hot. I have one pen and two books."
+    },
+    "speaking": {
+      "prompt": "متن کوتاه را با صدای بلند بخوان و واژه‌های I، the، is، are، one و two را واضح ادا کن.",
+      "model": "I am in the room. I see one book and two pens. The book is red."
+    },
+    "mastery": [
+      "می‌توانم واژه‌های I، the، is و are را در جمله تشخیص بدهم.",
+      "می‌توانم one و two را درست بخوانم و به کار ببرم.",
+      "می‌توانم واژه‌های پرتکرار را در متن کوتاه سریع‌تر تشخیص بدهم."
+    ],
+    "review": [
+      "a0-03-01",
+      "a0-03-03",
+      "a0-03-04"
+    ]
+  },
+"a0-03-03":{
+    "id": "a0-03-03",
+    "level": "A0",
+    "title": "هجی‌کردن و دیکته",
+    "objective": "در پایان درس می‌توانی واژه‌های آشنای کوتاه را از روی شنیدن بنویسی، املای آن‌ها را بررسی کنی و اشتباه را اصلاح کنی.",
+    "explanation": [
+      "دیکته یعنی واژه را می‌شنوی و شکل نوشتاری آن را ثبت می‌کنی. ابتدا به کل واژه گوش بده، سپس صداهای آن را جدا کن و حروف مناسب را بنویس.",
+      "پس از نوشتن، املای خود را با نمونه درست مقایسه کن. ترتیب حروف مهم است؛ جابه‌جایی دو حرف می‌تواند واژه دیگری بسازد یا واژه را ناخوانا کند.",
+      "همه واژه‌های انگلیسی دقیقاً همان‌طور که شنیده می‌شوند نوشته نمی‌شوند؛ در سطح آغازین با واژه‌های آشنا شروع کن و شکل نوشتاری آن‌ها را بارها در متن ببین."
+    ],
+    "pattern": "Listen → Segment → Write → Check",
+    "commonError": "برای نوشتن dog، حروف D-O-G را به ترتیب ثبت کن؛ صدای واژه را با حروف فارسی جایگزین نکن.",
+    "examples": [
+      {
+        "en": "Please spell “cat”.",
+        "fa": "لطفاً cat را هجی کن."
+      },
+      {
+        "en": "I have a pen.",
+        "fa": "من یک خودکار دارم."
+      },
+      {
+        "en": "The dog is big.",
+        "fa": "سگ بزرگ است."
+      }
+    ],
+    "situation": "معلم سه واژه آشنا را می‌خواند. تو آن‌ها را بدون نگاه‌کردن می‌نویسی و سپس با کارت پاسخ مقایسه می‌کنی.",
+    "dialogue": [
+      {
+        "speaker": "Teacher",
+        "en": "Listen and write: dog.",
+        "fa": "گوش کن و بنویس: dog."
+      },
+      {
+        "speaker": "Learner",
+        "en": "D-O-G.",
+        "fa": "D-O-G."
+      },
+      {
+        "speaker": "Teacher",
+        "en": "Check the letters.",
+        "fa": "حروف را بررسی کن."
+      },
+      {
+        "speaker": "Learner",
+        "en": "The spelling is correct.",
+        "fa": "املای آن درست است."
+      }
+    ],
+    "reading": {
+      "title": "فهرست خرید کوتاه",
+      "text": "Please buy a pen, a map and a red bag. Write the words on your list. Check each word before you go."
+    },
+    "listening": {
+      "title": "دیکته سه واژه",
+      "script": "Cat. Pen. Dog. Cat. Pen. Dog.",
+      "instruction": "بدون دیدن متن، سه واژه را بنویس. سپس متن شنیداری را دوباره پخش کن و ترتیب حروف را بررسی کن."
+    },
+    "questions": [
+      {
+        "skill": "listening",
+        "prompt": "Which spelling is correct for the word you hear: “pen”?",
+        "options": [
+          "P-E-N",
+          "P-A-N",
+          "P-N-E"
+        ],
+        "answer": 0,
+        "feedback": "املای درست pen برابر P-E-N است."
+      },
+      {
+        "skill": "language",
+        "prompt": "پس از نوشتن واژه از روی شنیدن، چه کاری انجام می‌دهی؟",
+        "options": [
+          "ترتیب حروف را بررسی می‌کنم",
+          "یک حرف تصادفی اضافه می‌کنم",
+          "واژه را به فارسی می‌نویسم"
+        ],
+        "answer": 0,
+        "feedback": "در مرحله Check املای نوشته‌شده را با نمونه درست مقایسه می‌کنی."
+      }
+    ],
+    "production": {
+      "title": "دفترچه دیکته",
+      "prompt": "از یک نفر بخواه cat، pen و dog را بخواند. آن‌ها را بنویس، سپس املایت را بررسی و هر خطا را اصلاح کن.",
+      "scaffold": "1. ____ → corrected: ____\n2. ____ → corrected: ____\n3. ____ → corrected: ____",
+      "model": "cat → C-A-T; pen → P-E-N; dog → D-O-G."
+    },
+    "speaking": {
+      "prompt": "هر سه واژه را هجی کن و سپس خود واژه را یک‌بار روان بخوان.",
+      "model": "C-A-T, cat. P-E-N, pen. D-O-G, dog."
+    },
+    "mastery": [
+      "می‌توانم واژه آشنا را از روی شنیدن بنویسم.",
+      "می‌توانم ترتیب حروف را با نمونه درست مقایسه کنم.",
+      "می‌توانم خطای املایی را پیدا و اصلاح کنم."
+    ],
+    "review": [
+      "a0-01-03",
+      "a0-03-02",
+      "a0-03-04"
+    ]
+  },
+"a0-03-04":{
+    "id": "a0-03-04",
+    "level": "A0",
+    "title": "خواندن عبارت و جمله",
+    "objective": "در پایان درس می‌توانی واژه‌های آموخته‌شده را در عبارت و جمله کوتاه کنار هم بخوانی و معنی کلی جمله را درک کنی.",
+    "explanation": [
+      "پس از شناخت حرف و واژه، باید کلمات را در یک عبارت یا جمله بخوانی. جمله انگلیسی معمولاً از چپ به راست خوانده می‌شود و کلمات با فاصله از هم جدا هستند.",
+      "در جمله ساده، ترتیب پایه اغلب فاعل + فعل + ادامه جمله است: The cat is big. ابتدا مشخص کن جمله درباره چه کسی یا چه چیزی است.",
+      "برای فهم معنی، فقط واژه‌ها را جداگانه ترجمه نکن؛ رابطه آن‌ها را هم ببین. در عبارت a red pen، صفت red پیش از اسم pen می‌آید."
+    ],
+    "pattern": "Subject + Verb + Complement | a + adjective + noun",
+    "commonError": "در انگلیسی صفت معمولاً پیش از اسم می‌آید: a red pen، نه a pen red.",
+    "examples": [
+      {
+        "en": "The cat is big.",
+        "fa": "گربه بزرگ است."
+      },
+      {
+        "en": "I see a red pen.",
+        "fa": "من یک خودکار قرمز می‌بینم."
+      },
+      {
+        "en": "A dog is on the bed.",
+        "fa": "یک سگ روی تخت است."
+      }
+    ],
+    "situation": "در کتاب تصویری، یک تصویر و زیر آن جمله‌ای کوتاه می‌بینی. باید جمله را بخوانی و تصویر درست را انتخاب کنی.",
+    "dialogue": [
+      {
+        "speaker": "Teacher",
+        "en": "What can you see?",
+        "fa": "چه چیزی می‌بینی؟"
+      },
+      {
+        "speaker": "Learner",
+        "en": "I see a red bag.",
+        "fa": "یک کیف قرمز می‌بینم."
+      },
+      {
+        "speaker": "Teacher",
+        "en": "Where is the bag?",
+        "fa": "کیف کجاست؟"
+      },
+      {
+        "speaker": "Learner",
+        "en": "It is on the bed.",
+        "fa": "روی تخت است."
+      }
+    ],
+    "reading": {
+      "title": "یک اتاق ساده",
+      "text": "This is my room. I have a red bag and a blue pen. The bag is on the bed. The pen is on the desk. I see a small cat."
+    },
+    "listening": {
+      "title": "جمله را بشنو و دنبال کن",
+      "script": "This is my room. I have a red bag. The bag is on the bed. I see a small cat.",
+      "instruction": "هنگام شنیدن، متن را با چشم دنبال کن. بعد هر جمله را جداگانه تکرار کن و شیء یا مکان آن را مشخص کن."
+    },
+    "questions": [
+      {
+        "skill": "reading",
+        "prompt": "Where is the red bag?",
+        "options": [
+          "On the bed",
+          "On the desk",
+          "Under the chair"
+        ],
+        "answer": 0,
+        "feedback": "در متن آمده است: The bag is on the bed."
+      },
+      {
+        "skill": "language",
+        "prompt": "کدام عبارت ترتیب طبیعی صفت و اسم را دارد؟",
+        "options": [
+          "a pen red",
+          "a red pen",
+          "red a pen"
+        ],
+        "answer": 1,
+        "feedback": "صفت در انگلیسی معمولاً پیش از اسم می‌آید: a red pen."
+      }
+    ],
+    "production": {
+      "title": "توصیف تصویر یا اتاق",
+      "prompt": "سه جمله درباره اتاق یا وسایل اطرافت بنویس. در دست‌کم یک جمله از صفت رنگ استفاده کن.",
+      "scaffold": "This is my ____.\nI have a ____ ____.\nThe ____ is on the ____.",
+      "model": "This is my room. I have a blue bag. The bag is on the bed."
+    },
+    "speaking": {
+      "prompt": "متن کوتاه را با صدای بلند بخوان و سپس سه جمله تازه درباره وسایل اطرافت بساز.",
+      "model": "This is my room. I have a red bag. The bag is on the bed."
+    },
+    "mastery": [
+      "می‌توانم عبارت کوتاه را از چپ به راست بخوانم.",
+      "می‌توانم فاعل و فعل را در یک جمله ساده پیدا کنم.",
+      "می‌توانم معنی کلی جمله را با توجه به ترتیب واژه‌ها بفهمم."
+    ],
+    "review": [
+      "a0-03-01",
+      "a0-03-02",
+      "a0-04-01"
+    ]
   }
 }
 export const authoredSampleLessonCount=Object.keys(authoredSampleLessons).length
