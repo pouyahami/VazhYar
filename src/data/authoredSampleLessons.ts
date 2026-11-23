@@ -30,6 +30,521 @@ export const authoredSampleLessons:Record<string,AuthoredSampleLesson> = {
 "b2-17-01":{id:"b2-17-01",level:"B2",title:"مقاله استدلالی",objective:"موضع قابل‌دفاع بسازی، شواهد را تحلیل کنی و به دیدگاه مخالف پاسخ بدهی.",explanation:["مقاله استدلالی باید thesis روشن داشته باشد؛ ادعای مرکزی که در متن از آن دفاع می‌کنی.","هر پاراگراف یک ایده اصلی دارد: ادعا، دلیل یا شاهد، و تحلیل اینکه چرا شاهد از ادعا پشتیبانی می‌کند.","دیدگاه مخالف را منصفانه بازگو و پاسخ بده. نتیجه‌گیری باید مسیر شواهد تا پاسخ نهایی را نشان دهد."],pattern:"Thesis → Claim + evidence + analysis → Counterargument → Conclusion",commonError:"فهرست‌کردن دلایل بدون توضیح رابطه شاهد و ادعا، استدلال قوی نمی‌سازد.",examples:[{en:"Online learning should complement classroom interaction.",fa:"آموزش آنلاین باید مکمل تعامل کلاسی باشد."},{en:"Direct discussion helps clarify complex ideas.",fa:"بحث مستقیم ایده‌های پیچیده را روشن می‌کند."},{en:"A blended model may be more effective.",fa:"مدل ترکیبی ممکن است مؤثرتر باشد."}],situation:"برای مجله آموزشی پاسخ می‌نویسی: آیا آموزش آنلاین باید جایگزین کلاس حضوری شود؟",dialogue:[{speaker:"Editor",en:"What is your main argument?",fa:"استدلال اصلی تو چیست؟"},{speaker:"Writer",en:"Online learning should expand access, but not replace classroom teaching.",fa:"آموزش آنلاین باید دسترسی را گسترش دهد، نه جایگزین کلاس شود."},{speaker:"Editor",en:"How will you support that?",fa:"چطور حمایت می‌کنی؟"}],reading:{title:"طرح استدلال",text:"Online education can make learning more accessible. However, access alone does not guarantee effective learning. Classroom interaction can provide immediate feedback and collaborative problem-solving. A blended model may combine online flexibility with direct interaction."},listening:{title:"ارائه یک موضع",script:"Online courses reduce geographical barriers. Nevertheless, some subjects require practical demonstration and immediate feedback. Institutions should select a model based on learning outcomes and student needs.",instruction:"موضع سخنران و دو مزیت یا محدودیت را یادداشت کن."},questions:[{skill:"reading",prompt:"What is the central recommendation?",options:["Use a blended model","Close centres","Replace teachers"],answer:0,feedback:"متن از ترکیب انعطاف آنلاین و تعامل حضوری حمایت می‌کند."},{skill:"language",prompt:"کدام thesis متوازن‌تر است؟",options:["Online learning is perfect.","It should expand access but not replace every classroom.","Classrooms are useless."],answer:1,feedback:"این موضع روشن است اما مطلق نیست."}],production:{title:"طرح مقاله ۲۵۰ کلمه‌ای",prompt:"مقاله‌ای ۲۲۰ تا ۲۵۰ کلمه‌ای درباره آموزش آنلاین بنویس؛ thesis، دو استدلال، دیدگاه مخالف و نتیجه داشته باش.",scaffold:"Thesis: ____\nReason + evidence: ____\nCounterargument: ____\nResponse: ____\nConclusion: ____",model:"A balanced position is that online learning should widen access while classroom interaction remains available where it adds value. The choice should depend on the subject and learner needs."},speaking:{prompt:"در دو دقیقه thesis خود را معرفی کن، دو دلیل بیاور و به دیدگاه مخالف پاسخ بده.",model:"My position is that online learning should complement classroom teaching. One reason is… A possible objection is… However…"},mastery:["می‌توانم thesis روشن بنویسم.","می‌توانم شاهد را تحلیل کنم.","می‌توانم به دیدگاه مخالف پاسخ بدهم."],review:["b2-10-02","b2-15-02"]},
 "c1-05-02":{id:"c1-05-02",level:"C1",title:"نشانگرهای تعامل و اصلاح",objective:"در بحث پیشرفته ابهام را روشن کنی، گفته را اصلاح کنی و به موضوع اصلی بازگردی.",explanation:["نشانگرهای گفتمانی نشان می‌دهند گوینده در حال اصلاح، محدودکردن یا بازگشت به موضوع است. What I mean is و to put it another way برای بازبیان‌اند.","برای اصلاح گفته از or rather و more precisely استفاده کن. برای بازگشت به موضوع coming back to the point مناسب است.","انتخاب نشانگر به register و رابطه اجتماعی بستگی دارد. در بحث رسمی on reflection ممکن است مناسب‌تر از anyway باشد."],pattern:"Reformulate: what I mean is | Refine: more precisely | Return: coming back to the point",commonError:"انباشت however و nevertheless بدون تفاوت معنایی متن را سنگین می‌کند؛ هر نشانگر باید کارکرد مشخص داشته باشد.",examples:[{en:"More precisely, the proposal requires a staffing change.",fa:"دقیق‌تر بگویم، پیشنهاد به تغییر نیروی انسانی نیاز دارد."},{en:"What I mean is that the policy needs clearer criteria.",fa:"منظورم این است که سیاست به معیار روشن‌تری نیاز دارد."},{en:"Coming back to the original question, evidence is inconclusive.",fa:"اگر به پرسش اصلی برگردیم، شواهد قطعی نیستند."}],situation:"در میزگرد دانشگاهی ادعایی بیش از حد کلی مطرح شده؛ باید آن را دقیق کنی و بحث را برگردانی.",dialogue:[{speaker:"Chair",en:"Does the evidence prove the policy works everywhere?",fa:"آیا شواهد ثابت می‌کنند سیاست همه‌جا کار می‌کند؟"},{speaker:"Researcher",en:"More precisely, evidence supports it in the settings studied.",fa:"دقیق‌تر بگویم، شواهد در محیط‌های بررسی‌شده از آن حمایت می‌کنند."},{speaker:"Participant",en:"So it may not apply to every context?",fa:"پس در هر زمینه‌ای کاربرد ندارد؟"}],reading:{title:"بازنگری در ادعا",text:"The report initially describes the intervention as successful. On closer inspection, evidence is limited: the strongest results were observed in two settings. More precisely, the intervention appears promising under certain conditions, although wider applicability remains uncertain."},listening:{title:"بحث تخصصی",script:"The findings are encouraging. That said, I would avoid describing the intervention as universally effective. More precisely, it appears to work in the contexts examined. Coming back to the main issue, we need to identify which conditions matter.",instruction:"تعدیل ادعا، دقیق‌سازی و بازگشت به موضوع اصلی را تشخیص بده."},questions:[{skill:"reading",prompt:"What limitation is identified?",options:["Results from two settings","Never tested","No question"],answer:0,feedback:"نتایج قوی‌تر فقط در دو محیط مشاهده شده‌اند."},{skill:"language",prompt:"برای دقیق‌کردن ادعا کدام مناسب است؟",options:["More precisely","Anyway","By the way"],answer:0,feedback:"More precisely گفته را دقیق‌تر می‌کند."}],production:{title:"ویرایش متن تحلیلی",prompt:"متن را در ۱۲۰ تا ۱۵۰ کلمه بازنویسی کن و سه نشانگر با کارکرد متفاوت به کار ببر.",scaffold:"Position: ____\nQualification: ____\nReformulation: ____\nReturn to issue: ____",model:"The plan appears promising. More precisely, it has produced positive results in several settings, although evidence remains limited. Coming back to the central question, further comparative evidence is needed."},speaking:{prompt:"در دو دقیقه ادعایی را مطرح کن، دقیق‌تر و محدودتر کن و به پرسش اصلی برگرد.",model:"I would qualify that statement. More precisely… Coming back to the central question…"},mastery:["می‌توانم نشانگر را بر اساس کارکرد انتخاب کنم.","می‌توانم ادعای کلی را دقیق کنم.","می‌توانم بحث را به موضوع اصلی بازگردانم."],review:["c1-05-01","c1-06-01"]},
 "c1-07-02":{id:"c1-07-02",level:"C1",title:"بازنویسی میان سبک‌ها",objective:"یک پیام را برای مخاطب دوستانه، حرفه‌ای و دانشگاهی بازنویسی کنی و معنا را حفظ کنی.",explanation:["Register فقط انتخاب واژه دشوار نیست؛ رابطه با مخاطب، هدف و فاصله اجتماعی تعیین می‌کنند چه ساختاری طبیعی است.","در بازنویسی محتوای ثابت را مشخص کن: چه اتفاقی افتاده، چه چیزی لازم است و مخاطب چه کاری باید انجام دهد؛ سپس لحن را تغییر بده.","سبک رسمی الزاماً طولانی نیست. پیام حرفه‌ای می‌تواند کوتاه و روشن باشد؛ مهم هماهنگی با مخاطب است."],pattern:"Same purpose + audience-aware vocabulary, tone and structure",commonError:"جایگزین‌کردن واژه‌های ساده با واژه‌های پیچیده متن را مصنوعی می‌کند؛ تغییر register باید هدفمند باشد.",examples:[{en:"Can you send me the file today?",fa:"می‌توانی امروز فایل را بفرستی؟"},{en:"Could you send me the file by the end of the day?",fa:"ممکن است فایل را تا پایان امروز ارسال کنید؟"},{en:"I would be grateful if you could share the document by close of business.",fa:"سپاسگزار می‌شوم سند را تا پایان وقت اداری ارسال کنید."}],situation:"گزارش را دیر دریافت کرده‌ای و باید برای دوست، همکار و استاد پیام بفرستی.",dialogue:[{speaker:"Colleague",en:"We need the final report today.",fa:"امروز به گزارش نهایی نیاز داریم."},{speaker:"You",en:"I’ll ask the team to send it before 5 p.m.",fa:"از تیم می‌خواهم پیش از پنج ارسال کند."},{speaker:"Colleague",en:"Would you use the same wording with the professor?",fa:"با استاد همین عبارت را به کار می‌بری؟"}],reading:{title:"سه نسخه از یک درخواست",text:"Informal: Send me the final draft when you can. Professional: Could you please share the final draft by 5 p.m.? Formal: I would appreciate it if you could provide the final draft by 5 p.m., if possible. All request the same document but differ in tone."},listening:{title:"انتخاب لحن",script:"For a close colleague, say: Can you send me the draft today? For a client: Could you please send me the draft by the end of the day? In a formal academic context: I would be grateful if you could share the draft at your earliest convenience.",instruction:"سه نسخه را به دوست، مشتری و موقعیت دانشگاهی نسبت بده."},questions:[{skill:"reading",prompt:"What remains the same?",options:["The communicative purpose","The formality","The length"],answer:0,feedback:"هر سه نسخه یک سند را درخواست می‌کنند."},{skill:"language",prompt:"اصل مهم در بازنویسی چیست؟",options:["Use harder words","Preserve purpose and adapt tone","Make sentences longer"],answer:1,feedback:"هدف ثابت می‌ماند و لحن با مخاطب هماهنگ می‌شود."}],production:{title:"سه بازنویسی",prompt:"این پیام را برای دوست، همکار و استاد بازنویسی کن: «فایل را بفرست؛ باید امروز بررسی‌اش کنم.»",scaffold:"Informal: ____\nProfessional: ____\nFormal academic: ____",model:"Informal: Can you send me the file? I need to check it today. Professional: Could you send the file today? I need to review it. Formal: I would appreciate it if you could share the file today."},speaking:{prompt:"یک درخواست واحد را سه بار با سه register اجرا کن و تفاوت را توضیح بده.",model:"Could you send me the report? / Would you mind sharing the report? / I would be grateful if you could provide the report."},mastery:["می‌توانم مخاطب و هدف را مشخص کنم.","می‌توانم لحن را تغییر بدهم و معنا را حفظ کنم.","می‌توانم تناسب هر نسخه را توضیح بدهم."],review:["c1-07-01","c1-08-02"]},
-"c1-17-02":{id:"c1-17-02",level:"C1",title:"حل اختلاف و مصالحه",objective:"مواضع را از منافع اصلی جدا کنی، گزینه جایگزین بسازی و توافقی قابل اجرا تنظیم کنی.",explanation:["موضع اعلام‌شده با منفعت واقعی یکسان نیست. اصرار بر زمان تحویل ممکن است در اصل نگرانی درباره ریسک عملیاتی باشد.","به‌جای دفاع فوری از موضع خود، گزینه‌های چندگانه بساز: اجرای مرحله‌ای، دوره آزمایشی، تقسیم مسئولیت یا تاریخ بازبینی.","توافق را دقیق جمع‌بندی کن: چه کسی، چه کاری، تا چه زمانی و با چه معیار موفقیتی؟ موارد حل‌نشده را هم ثبت کن."],pattern:"Positions → Interests → Options → Criteria → Explicit agreement",commonError:"توافق مبهم مانند We will try to improve things قابل پیگیری نیست؛ مسئول، موعد، خروجی و معیار را مشخص کن.",examples:[{en:"Could you clarify which operational risk concerns you most?",fa:"کدام ریسک عملیاتی نگران‌تان می‌کند؟"},{en:"One option is to introduce the change in two phases.",fa:"یک گزینه اجرای تغییر در دو مرحله است."},{en:"We will review the pilot against agreed targets on 30 June.",fa:"۳۰ ژوئن اجرای آزمایشی را بررسی می‌کنیم."}],situation:"تأمین‌کننده زمان بیشتر می‌خواهد؛ شرکت تو تحویل سریع می‌خواهد اما کیفیت نباید کاهش یابد.",dialogue:[{speaker:"Client",en:"We need the full delivery by the end of May.",fa:"کل محموله را تا پایان مه می‌خواهیم."},{speaker:"Supplier",en:"The schedule creates an inspection risk.",fa:"زمان‌بندی ریسک بازرسی دارد."},{speaker:"Client",en:"Would phased delivery address that concern?",fa:"آیا تحویل مرحله‌ای کمک می‌کند؟"},{speaker:"Supplier",en:"We could deliver critical items first and inspect the rest in June.",fa:"اقلام حیاتی را ابتدا تحویل می‌دهیم و بقیه را ژوئن بازرسی می‌کنیم."}],reading:{title:"خلاصه مذاکره",text:"The client required early delivery, while the supplier warned that the schedule could compromise inspection quality. Both parties considered phased delivery: critical items would arrive first and the remaining batch would be inspected in June. The agreement specified quality criteria, contacts and a review meeting."},listening:{title:"مذاکره درباره تحویل",script:"We need the materials before May ends. The main risk is rushed inspection. Could we prioritise essential items? Yes, provided we agree on inspection standards and a review date. Please send the revised schedule in writing.",instruction:"منافع هر طرف، گزینه مصالحه و شرط نهایی را استخراج کن."},questions:[{skill:"reading",prompt:"What was the supplier's concern?",options:["Inspection quality","Office location","Product colour"],answer:0,feedback:"نگرانی کیفیت بازرسی بود."},{skill:"language",prompt:"کدام توافق دقیق‌تر است؟",options:["We will try soon.","Deliver critical items by 25 May and inspect the rest by 10 June.","Everyone is happy."],answer:1,feedback:"گزینه دوم مسئولیت و موعد روشن دارد."}],production:{title:"صورت‌جلسه رسمی",prompt:"صورت‌جلسه ۱۵۰ تا ۱۸۰ کلمه‌ای بنویس: منفعت هر طرف، مصالحه، مسئولیت، تاریخ و معیار بازبینی.",scaffold:"Issue: ____\nParty A interest: ____\nParty B interest: ____\nAgreed option: ____\nResponsibilities/deadlines: ____\nReview date: ____",model:"The parties agreed to phased delivery: critical items by 25 May and the remaining batch after inspection by 10 June. The supplier will provide inspection records; the client will confirm priorities by 15 May. Both parties will review performance on 15 June."},speaking:{prompt:"در نقش میانجی از هر طرف درباره منفعت اصلی سؤال کن، گزینه پیشنهاد بده و توافق را جمع‌بندی کن.",model:"Could you clarify your main concern? One option would be… To summarise, the supplier will… by…"},mastery:["می‌توانم موضع را از منفعت جدا کنم.","می‌توانم گزینه مصالحه‌ای قابل سنجش پیشنهاد کنم.","می‌توانم توافق را با مسئول و موعد روشن جمع‌بندی کنم."],review:["c1-05-02","c1-16-02"]}
+"c1-17-02":{id:"c1-17-02",level:"C1",title:"حل اختلاف و مصالحه",objective:"مواضع را از منافع اصلی جدا کنی، گزینه جایگزین بسازی و توافقی قابل اجرا تنظیم کنی.",explanation:["موضع اعلام‌شده با منفعت واقعی یکسان نیست. اصرار بر زمان تحویل ممکن است در اصل نگرانی درباره ریسک عملیاتی باشد.","به‌جای دفاع فوری از موضع خود، گزینه‌های چندگانه بساز: اجرای مرحله‌ای، دوره آزمایشی، تقسیم مسئولیت یا تاریخ بازبینی.","توافق را دقیق جمع‌بندی کن: چه کسی، چه کاری، تا چه زمانی و با چه معیار موفقیتی؟ موارد حل‌نشده را هم ثبت کن."],pattern:"Positions → Interests → Options → Criteria → Explicit agreement",commonError:"توافق مبهم مانند We will try to improve things قابل پیگیری نیست؛ مسئول، موعد، خروجی و معیار را مشخص کن.",examples:[{en:"Could you clarify which operational risk concerns you most?",fa:"کدام ریسک عملیاتی نگران‌تان می‌کند؟"},{en:"One option is to introduce the change in two phases.",fa:"یک گزینه اجرای تغییر در دو مرحله است."},{en:"We will review the pilot against agreed targets on 30 June.",fa:"۳۰ ژوئن اجرای آزمایشی را بررسی می‌کنیم."}],situation:"تأمین‌کننده زمان بیشتر می‌خواهد؛ شرکت تو تحویل سریع می‌خواهد اما کیفیت نباید کاهش یابد.",dialogue:[{speaker:"Client",en:"We need the full delivery by the end of May.",fa:"کل محموله را تا پایان مه می‌خواهیم."},{speaker:"Supplier",en:"The schedule creates an inspection risk.",fa:"زمان‌بندی ریسک بازرسی دارد."},{speaker:"Client",en:"Would phased delivery address that concern?",fa:"آیا تحویل مرحله‌ای کمک می‌کند؟"},{speaker:"Supplier",en:"We could deliver critical items first and inspect the rest in June.",fa:"اقلام حیاتی را ابتدا تحویل می‌دهیم و بقیه را ژوئن بازرسی می‌کنیم."}],reading:{title:"خلاصه مذاکره",text:"The client required early delivery, while the supplier warned that the schedule could compromise inspection quality. Both parties considered phased delivery: critical items would arrive first and the remaining batch would be inspected in June. The agreement specified quality criteria, contacts and a review meeting."},listening:{title:"مذاکره درباره تحویل",script:"We need the materials before May ends. The main risk is rushed inspection. Could we prioritise essential items? Yes, provided we agree on inspection standards and a review date. Please send the revised schedule in writing.",instruction:"منافع هر طرف، گزینه مصالحه و شرط نهایی را استخراج کن."},questions:[{skill:"reading",prompt:"What was the supplier's concern?",options:["Inspection quality","Office location","Product colour"],answer:0,feedback:"نگرانی کیفیت بازرسی بود."},{skill:"language",prompt:"کدام توافق دقیق‌تر است؟",options:["We will try soon.","Deliver critical items by 25 May and inspect the rest by 10 June.","Everyone is happy."],answer:1,feedback:"گزینه دوم مسئولیت و موعد روشن دارد."}],production:{title:"صورت‌جلسه رسمی",prompt:"صورت‌جلسه ۱۵۰ تا ۱۸۰ کلمه‌ای بنویس: منفعت هر طرف، مصالحه، مسئولیت، تاریخ و معیار بازبینی.",scaffold:"Issue: ____\nParty A interest: ____\nParty B interest: ____\nAgreed option: ____\nResponsibilities/deadlines: ____\nReview date: ____",model:"The parties agreed to phased delivery: critical items by 25 May and the remaining batch after inspection by 10 June. The supplier will provide inspection records; the client will confirm priorities by 15 May. Both parties will review performance on 15 June."},speaking:{prompt:"در نقش میانجی از هر طرف درباره منفعت اصلی سؤال کن، گزینه پیشنهاد بده و توافق را جمع‌بندی کن.",model:"Could you clarify your main concern? One option would be… To summarise, the supplier will… by…"},mastery:["می‌توانم موضع را از منفعت جدا کنم.","می‌توانم گزینه مصالحه‌ای قابل سنجش پیشنهاد کنم.","می‌توانم توافق را با مسئول و موعد روشن جمع‌بندی کنم."],review:["c1-05-02","c1-16-02"]},
+"a0-01-03":{
+    "id": "a0-01-03",
+    "level": "A0",
+    "title": "نام حروف و هجی‌کردن",
+    "objective": "در پایان درس می‌توانی نام حروف را هنگام هجی‌کردن درست بگویی و نام کوتاه یا واژه آشنا را حرف‌به‌حرف بیان کنی.",
+    "explanation": [
+      "هر حرف انگلیسی یک نام دارد؛ برای نمونه نام A «اِی»، نام M «اِم» و نام T «تی» است. هنگام هجی‌کردن، نام حروف را جداگانه و به ترتیب می‌گوییم.",
+      "برای پرسیدن املای یک واژه از عبارت How do you spell it? استفاده می‌کنیم. برای پاسخ، حروف را با مکث کوتاه می‌خوانیم: M–I–N–A.",
+      "نام حرف را با صدای آن در واژه اشتباه نگیر. وقتی CAT را هجی می‌کنی، می‌گویی C–A–T؛ اما وقتی خود واژه را می‌خوانی، صداها را به هم وصل می‌کنی."
+    ],
+    "pattern": "How do you spell …? — M – I – N – A.",
+    "commonError": "برای هجی‌کردن cat، نام حروف C-A-T را بگو؛ صدای /kæt/ را به‌جای نام حروف نگو.",
+    "examples": [
+      {
+        "en": "How do you spell your name?",
+        "fa": "اسمت را چطور هجی می‌کنی؟"
+      },
+      {
+        "en": "My name is Mina: M-I-N-A.",
+        "fa": "اسم من میناست: اِم، آی، اِن، اِی."
+      },
+      {
+        "en": "Can you spell “book”?",
+        "fa": "می‌توانی book را هجی کنی؟"
+      }
+    ],
+    "situation": "در کلاس زبان، هم‌کلاسی‌ات نامت را درست نشنیده و از تو می‌خواهد آن را هجی کنی.",
+    "dialogue": [
+      {
+        "speaker": "Nora",
+        "en": "What’s your name?",
+        "fa": "اسمت چیست؟"
+      },
+      {
+        "speaker": "Reza",
+        "en": "I’m Reza.",
+        "fa": "من رضا هستم."
+      },
+      {
+        "speaker": "Nora",
+        "en": "How do you spell it?",
+        "fa": "آن را چطور هجی می‌کنی؟"
+      },
+      {
+        "speaker": "Reza",
+        "en": "R-E-Z-A.",
+        "fa": "آر، ای، زِد، اِی."
+      }
+    ],
+    "reading": {
+      "title": "نامی روی برگه",
+      "text": "Hello. My name is Sara. S-A-R-A. This is my name card. My friend is Ali. A-L-I."
+    },
+    "listening": {
+      "title": "گوش کن و حروف را مرتب کن",
+      "script": "M. I. N. A. / A. L. I. / S. A. R. A.",
+      "instruction": "هر نام را بشنو، حروف را به ترتیب روی کاغذ بنویس و سپس با متن نمونه مقایسه کن."
+    },
+    "questions": [
+      {
+        "skill": "listening",
+        "prompt": "Which letters spell ALI?",
+        "options": [
+          "A-L-I",
+          "A-I-L",
+          "E-L-A"
+        ],
+        "answer": 0,
+        "feedback": "ترتیب درست نام Ali برابر A سپس L و بعد I است."
+      },
+      {
+        "skill": "language",
+        "prompt": "برای پرسیدن املای یک نام کدام عبارت درست است؟",
+        "options": [
+          "How old is it?",
+          "How do you spell it?",
+          "Where do you spell?"
+        ],
+        "answer": 1,
+        "feedback": "How do you spell it? یعنی «آن را چطور هجی می‌کنی؟»"
+      }
+    ],
+    "production": {
+      "title": "کارت نام شخصی",
+      "prompt": "نام خودت را با حروف انگلیسی بنویس. سپس آن را حرف‌به‌حرف هجی کن و برای یک دوست هم همین سؤال را بپرس.",
+      "scaffold": "My name: ____\nSpelling: __ – __ – __ – __\nQuestion: How do you spell your name?\nFriend’s spelling: ____",
+      "model": "My name is Sara. S-A-R-A. My friend is Ali. A-L-I."
+    },
+    "speaking": {
+      "prompt": "ابتدا سؤال How do you spell your name? را بپرس؛ سپس نام خودت را آهسته و واضح هجی کن.",
+      "model": "How do you spell your name? My name is Reza: R-E-Z-A."
+    },
+    "mastery": [
+      "می‌توانم نام حرف را هنگام هجی‌کردن بگویم.",
+      "می‌توانم یک نام کوتاه را بدون جابه‌جایی حروف هجی کنم.",
+      "می‌توانم سؤال How do you spell it? را در مکالمه به کار ببرم."
+    ],
+    "review": [
+      "a0-01-01",
+      "a0-01-02",
+      "a0-01-04"
+    ]
+  },
+"a0-01-04":{
+    "id": "a0-01-04",
+    "level": "A0",
+    "title": "نوشتن و تشخیص حروف",
+    "objective": "در پایان درس می‌توانی حروف شبیه را از هم تشخیص بدهی، آن‌ها را با جهت درست بنویسی و نام‌ها و جمله‌های کوتاه را با حروف بزرگ‌گذاری مناسب ثبت کنی.",
+    "explanation": [
+      "برخی حروف کوچک از نظر شکل به هم شبیه‌اند؛ مانند b و d یا p و q. برای تشخیص، به سمت خط عمودی و جهت حلقه دقت کن.",
+      "در b خط عمودی در سمت چپ حلقه است؛ در d خط عمودی سمت راست حلقه قرار می‌گیرد. در p و q نیز جهت خط و حلقه را با دقت بررسی کن.",
+      "هنگام نوشتن جمله، از چپ به راست پیش برو، بین کلمات فاصله بگذار و در پایان جمله نقطه بگذار. ابتدای جمله و نام اشخاص و مکان‌ها با حرف بزرگ نوشته می‌شوند."
+    ],
+    "pattern": "b ≠ d · p ≠ q | Capital letter + sentence + full stop",
+    "commonError": "حروف b و d را وارونه ننویس و نام‌هایی مانند Ali و مکان‌هایی مانند Iran را با حرف کوچک شروع نکن.",
+    "examples": [
+      {
+        "en": "This is a big bag.",
+        "fa": "این یک کیف بزرگ است."
+      },
+      {
+        "en": "Dad has a red pen.",
+        "fa": "بابا یک خودکار قرمز دارد."
+      },
+      {
+        "en": "I live in Iran.",
+        "fa": "من در ایران زندگی می‌کنم."
+      }
+    ],
+    "situation": "در کلاس، معلم چند کارت حروف و یک فرم ساده به تو می‌دهد. باید حروف شبیه را تشخیص بدهی و نام و شهر را درست بنویسی.",
+    "dialogue": [
+      {
+        "speaker": "Teacher",
+        "en": "Is this b or d?",
+        "fa": "این b است یا d؟"
+      },
+      {
+        "speaker": "Learner",
+        "en": "It is b.",
+        "fa": "این b است."
+      },
+      {
+        "speaker": "Teacher",
+        "en": "Write your city, please.",
+        "fa": "لطفاً نام شهرت را بنویس."
+      },
+      {
+        "speaker": "Learner",
+        "en": "Nahavand.",
+        "fa": "نهاوند."
+      }
+    ],
+    "reading": {
+      "title": "فرم کلاس",
+      "text": "Name: Ali. City: Tabriz. Country: Iran. Ali has a blue bag and a red pen. He is in an English class."
+    },
+    "listening": {
+      "title": "شنیدن و انتخاب حرف",
+      "script": "B, D, P, Q. Big. Dog. Pen. Queen. B, D, P, Q.",
+      "instruction": "نام حروف را گوش کن. سپس شکل بزرگ و کوچک هر حرف را بنویس و واژه نمونه را با صدای بلند تکرار کن."
+    },
+    "questions": [
+      {
+        "skill": "reading",
+        "prompt": "Which word is a person’s name and needs a capital letter?",
+        "options": [
+          "teacher",
+          "sara",
+          "book"
+        ],
+        "answer": 1,
+        "feedback": "Sara نام شخص است؛ حرف اول نام خاص باید بزرگ باشد: Sara."
+      },
+      {
+        "skill": "language",
+        "prompt": "در حرف کوچک b، خط عمودی کجاست؟",
+        "options": [
+          "سمت چپ حلقه",
+          "سمت راست حلقه",
+          "زیر حلقه"
+        ],
+        "answer": 0,
+        "feedback": "در b خط عمودی سمت چپ حلقه قرار دارد؛ در d سمت راست آن است."
+      }
+    ],
+    "production": {
+      "title": "فرم را کامل و اصلاح کن",
+      "prompt": "این فرم را با اطلاعات فرضی کامل کن و حروف بزرگ، فاصله‌ها و نقطه‌ها را بررسی کن.",
+      "scaffold": "name: ali\ncity: nahavand\ncountry: iran\nsentence: i have a pen",
+      "model": "Name: Ali\nCity: Nahavand\nCountry: Iran\nI have a pen."
+    },
+    "speaking": {
+      "prompt": "چهار جفت b/B، d/D، p/P و q/Q را نام ببر؛ سپس جمله I live in Iran را با صدای بلند بخوان.",
+      "model": "B and b. D and d. P and p. Q and q. I live in Iran."
+    },
+    "mastery": [
+      "می‌توانم b و d و p و q را از نظر شکل تشخیص بدهم.",
+      "می‌توانم ابتدای جمله و نام خاص را با حرف بزرگ بنویسم.",
+      "می‌توانم بین کلمات فاصله بگذارم و نقطه پایانی قرار بدهم."
+    ],
+    "review": [
+      "a0-01-02",
+      "a0-01-03",
+      "a0-02-01"
+    ]
+  },
+"a0-02-02":{
+    "id": "a0-02-02",
+    "level": "A0",
+    "title": "واکه‌های کوتاه و بلند",
+    "objective": "در پایان درس می‌توانی تفاوت صدای کوتاه و بلند واکه‌ها را در واژه‌های آشنا بشنوی و چند جفت واژه را با تلفظ قابل‌فهم بخوانی.",
+    "explanation": [
+      "واکه‌ها در انگلیسی فقط یک صدا ندارند. برای نمونه a در cat صدای کوتاه /æ/ دارد؛ اما در name معمولاً صدای بلند /eɪ/ شنیده می‌شود.",
+      "در الگوی رایج واکه + همخوان + e پایانی، e معمولاً خوانده نمی‌شود و صدای واکه قبلی را تغییر می‌دهد: cap → cape و kit → kite.",
+      "این الگو یک راهنمای پرکاربرد است، نه قانونی بدون استثنا. بهترین روش، مقایسه شنیداری واژه‌ها و تمرین آن‌ها در جمله است."
+    ],
+    "pattern": "cap → cape · kit → kite · hop → hope",
+    "commonError": "e پایانی در name معمولاً صدای جداگانه ندارد؛ آن را به‌صورت یک هجای اضافی نخوان.",
+    "examples": [
+      {
+        "en": "The cap is red.",
+        "fa": "کلاه قرمز است."
+      },
+      {
+        "en": "The cape is blue.",
+        "fa": "شنل آبی است."
+      },
+      {
+        "en": "I ride a bike.",
+        "fa": "من دوچرخه‌سواری می‌کنم."
+      }
+    ],
+    "situation": "در تمرین شنیداری کلاس، دو واژه نزدیک به هم را می‌شنوی و باید تشخیص بدهی واکه کوتاه است یا بلند.",
+    "dialogue": [
+      {
+        "speaker": "Teacher",
+        "en": "Listen: cap, cape.",
+        "fa": "گوش کن: cap و cape."
+      },
+      {
+        "speaker": "Learner",
+        "en": "The first vowel is short.",
+        "fa": "واکه اول کوتاه است."
+      },
+      {
+        "speaker": "Teacher",
+        "en": "And in cape?",
+        "fa": "و در cape؟"
+      },
+      {
+        "speaker": "Learner",
+        "en": "It is long: /eɪ/.",
+        "fa": "بلند است: /eɪ/."
+      }
+    ],
+    "reading": {
+      "title": "دو کارت واژه",
+      "text": "Sam has a cap. The cap is red. Kate has a cape. The cape is blue. Sam rides a bike."
+    },
+    "listening": {
+      "title": "مقایسه واژه‌ها",
+      "script": "cap, cape. hat, hate. kit, kite. hop, hope. cut, cute.",
+      "instruction": "هر جفت را گوش کن. واژه اول را با واکه کوتاه و واژه دوم را با واکه بلند تکرار کن."
+    },
+    "questions": [
+      {
+        "skill": "listening",
+        "prompt": "Which word usually has the long A sound /eɪ/?",
+        "options": [
+          "hat",
+          "cap",
+          "name"
+        ],
+        "answer": 2,
+        "feedback": "در name الگوی a_e معمولاً صدای بلند /eɪ/ می‌دهد."
+      },
+      {
+        "skill": "language",
+        "prompt": "در کدام جفت، واژه دوم با الگوی واکه بلند ساخته شده است؟",
+        "options": [
+          "cap → cape",
+          "bed → bag",
+          "sit → sun"
+        ],
+        "answer": 0,
+        "feedback": "در cape، e پایانی معمولاً صدای a را به /eɪ/ تغییر می‌دهد."
+      }
+    ],
+    "production": {
+      "title": "جفت‌های کوتاه و بلند",
+      "prompt": "دو جفت واژه از الگوهای درس انتخاب کن. آن‌ها را بنویس و تفاوت صدای واکه را با فارسی توضیح بده.",
+      "scaffold": "Short vowel: ____\nLong vowel: ____\nShort vowel: ____\nLong vowel: ____",
+      "model": "cap / cape — در cape صدای a بلندتر و شبیه /eɪ/ است. kit / kite — در kite صدای i به /aɪ/ تغییر می‌کند."
+    },
+    "speaking": {
+      "prompt": "جفت‌های cap/cape و kit/kite را با مکث کوتاه بخوان و تفاوت صدای واکه را واضح نشان بده.",
+      "model": "cap, cape. kit, kite. The cap is red. I ride a bike."
+    },
+    "mastery": [
+      "می‌توانم صدای کوتاه و بلند را در چند واژه آشنا مقایسه کنم.",
+      "می‌دانم الگوی a_e و i_e می‌تواند صدای واکه را تغییر دهد.",
+      "می‌توانم واژه‌ها را در جمله کوتاه بخوانم."
+    ],
+    "review": [
+      "a0-02-01",
+      "a0-02-03",
+      "a0-03-01"
+    ]
+  },
+"a0-02-03":{
+    "id": "a0-02-03",
+    "level": "A0",
+    "title": "ترکیب‌های sh، ch و th",
+    "objective": "در پایان درس می‌توانی ترکیب‌های sh و ch و دو صدای رایج th را در ابتدای واژه تشخیص بدهی و نمونه‌های ساده را واضح تکرار کنی.",
+    "explanation": [
+      "ترکیب sh معمولاً صدای /ʃ/ مانند «ش» می‌دهد: ship. ترکیب ch معمولاً صدای /tʃ/ مانند «چ» می‌دهد: chair.",
+      "ترکیب th دو صدای رایج دارد. در think صدای بی‌واک /θ/ و در this صدای واک‌دار /ð/ شنیده می‌شود. برای تولید هر دو، نوک زبان را کمی بین دندان‌ها قرار بده.",
+      "به جای حفظ‌کردن فقط شکل دو حرف، به صدای کل ترکیب گوش بده و آن را در چند واژه و جمله تمرین کن."
+    ],
+    "pattern": "sh → ship · ch → chair · th → think / this",
+    "commonError": "صدای th در think و this یکسان نیست؛ در think بی‌واک و در this واک‌دار است.",
+    "examples": [
+      {
+        "en": "The ship is big.",
+        "fa": "کشتی بزرگ است."
+      },
+      {
+        "en": "This is my chair.",
+        "fa": "این صندلی من است."
+      },
+      {
+        "en": "I think this is good.",
+        "fa": "فکر می‌کنم این خوب است."
+      }
+    ],
+    "situation": "در کلاس تلفظ، معلم سه کارت ship، chair و this را نشان می‌دهد و از تو می‌خواهد صدای آغازین هر کلمه را مشخص کنی.",
+    "dialogue": [
+      {
+        "speaker": "Teacher",
+        "en": "What is the first sound in ship?",
+        "fa": "صدای اول ship چیست؟"
+      },
+      {
+        "speaker": "Learner",
+        "en": "/ʃ/ — sh.",
+        "fa": "صدای /ʃ/، یعنی sh."
+      },
+      {
+        "speaker": "Teacher",
+        "en": "And in chair?",
+        "fa": "و در chair؟"
+      },
+      {
+        "speaker": "Learner",
+        "en": "/tʃ/ — ch.",
+        "fa": "صدای /tʃ/، یعنی ch."
+      }
+    ],
+    "reading": {
+      "title": "در کلاس تلفظ",
+      "text": "This is a ship. The ship is near the shore. A child has a chair. I think the chair is nice."
+    },
+    "listening": {
+      "title": "تشخیص صدای آغازین",
+      "script": "ship, shop, chair, cheese, think, three, this, mother.",
+      "instruction": "واژه‌ها را گوش کن و آن‌ها را در سه گروه sh، ch و th قرار بده. سپس دو صدای th را مقایسه کن."
+    },
+    "questions": [
+      {
+        "skill": "listening",
+        "prompt": "Which word begins with /ʃ/?",
+        "options": [
+          "chair",
+          "ship",
+          "this"
+        ],
+        "answer": 1,
+        "feedback": "ship با ترکیب sh و صدای /ʃ/ شروع می‌شود."
+      },
+      {
+        "skill": "language",
+        "prompt": "کدام واژه صدای واک‌دار /ð/ دارد؟",
+        "options": [
+          "think",
+          "three",
+          "this"
+        ],
+        "answer": 2,
+        "feedback": "this با صدای واک‌دار /ð/ شروع می‌شود؛ think و three صدای بی‌واک /θ/ دارند."
+      }
+    ],
+    "production": {
+      "title": "جدول سه صدایی",
+      "prompt": "برای هر ترکیب دو واژه بنویس و یک جمله با یکی از آن‌ها بساز.",
+      "scaffold": "sh: ____ / ____\nch: ____ / ____\nth /θ/: ____ / ____\nth /ð/: ____ / ____\nMy sentence: ____",
+      "model": "sh: ship, shop. ch: chair, cheese. th /θ/: think, three. th /ð/: this, mother. My sentence: This is my chair."
+    },
+    "speaking": {
+      "prompt": "ship، chair، think و this را آهسته بخوان. هنگام th نوک زبان را کمی بین دندان‌ها قرار بده.",
+      "model": "ship — chair — think — this. I think this is good."
+    },
+    "mastery": [
+      "می‌توانم sh و ch را از نظر صدا تشخیص بدهم.",
+      "می‌توانم تفاوت دو صدای th را در think و this توضیح بدهم.",
+      "می‌توانم واژه‌های نمونه را در جمله کوتاه بخوانم."
+    ],
+    "review": [
+      "a0-02-01",
+      "a0-02-02",
+      "a0-02-04"
+    ]
+  },
+"a0-02-04":{
+    "id": "a0-02-04",
+    "level": "A0",
+    "title": "بخش‌بندی و ترکیب صداها",
+    "objective": "در پایان درس می‌توانی صدای واژه‌های کوتاه را به اجزای سازنده تقسیم کنی و با ترکیب دوباره صداها، واژه را بخوانی.",
+    "explanation": [
+      "برای خواندن واژه، صداهای آن را از چپ به راست به هم وصل می‌کنیم. این کار blending نام دارد؛ برای مثال /s/ + /ʌ/ + /n/ به sun تبدیل می‌شود.",
+      "در بخش‌بندی یا segmenting، مسیر برعکس است: واژه را می‌شنوی و صداهای سازنده آن را جدا می‌کنی. برای sun سه صدای /s/، /ʌ/ و /n/ را می‌شنوی.",
+      "نام حروف را پشت سر هم نگو؛ در خواندن، صدای هر حرف را ترکیب کن. بعضی ترکیب‌ها مانند sh یک صدای واحد دارند و نباید آن‌ها را دو صدای جدا حساب کنی."
+    ],
+    "pattern": "/s/ + /ʌ/ + /n/ → sun | /p/ + /e/ + /n/ → pen",
+    "commonError": "هنگام ترکیب صداها، نام حروف S-U-N را نگو؛ صداهای /s/، /ʌ/ و /n/ را پیوسته کن.",
+    "examples": [
+      {
+        "en": "The sun is hot.",
+        "fa": "خورشید داغ است."
+      },
+      {
+        "en": "I have a red pen.",
+        "fa": "من یک خودکار قرمز دارم."
+      },
+      {
+        "en": "A cat can sit.",
+        "fa": "یک گربه می‌تواند بنشیند."
+      }
+    ],
+    "situation": "در تمرین خواندن، معلم سه صدای جداگانه را می‌گوید و تو باید آن‌ها را به یک واژه تبدیل کنی.",
+    "dialogue": [
+      {
+        "speaker": "Teacher",
+        "en": "Listen: /p/ — /e/ — /n/.",
+        "fa": "گوش کن: /p/، /e/، /n/."
+      },
+      {
+        "speaker": "Learner",
+        "en": "Pen!",
+        "fa": "pen!"
+      },
+      {
+        "speaker": "Teacher",
+        "en": "Good. Now say the sounds in cat.",
+        "fa": "خوب است. حالا صداهای cat را بگو."
+      },
+      {
+        "speaker": "Learner",
+        "en": "/k/ — /æ/ — /t/.",
+        "fa": "/k/، /æ/، /t/."
+      }
+    ],
+    "reading": {
+      "title": "از صدا تا واژه",
+      "text": "Sam has a pen. The pen is red. A cat is on the bed. The sun is hot. Sam can see the cat."
+    },
+    "listening": {
+      "title": "صداها را ترکیب کن",
+      "script": "/m/ /æ/ /p/ — map. /p/ /e/ /n/ — pen. /s/ /ʌ/ /n/ — sun. /d/ /ɒ/ /g/ — dog.",
+      "instruction": "ابتدا فقط صداها را گوش کن و حدس بزن چه واژه‌ای می‌سازند؛ سپس پاسخ کامل را تکرار کن."
+    },
+    "questions": [
+      {
+        "skill": "listening",
+        "prompt": "What word do these sounds make: /p/ + /e/ + /n/?",
+        "options": [
+          "pan",
+          "pen",
+          "pin"
+        ],
+        "answer": 1,
+        "feedback": "ترکیب /p/ + /e/ + /n/ واژه pen را می‌سازد."
+      },
+      {
+        "skill": "language",
+        "prompt": "Blending یعنی چه؟",
+        "options": [
+          "جداکردن واژه به صداها",
+          "ترکیب صداها برای ساخت واژه",
+          "نوشتن نام حروف با حروف بزرگ"
+        ],
+        "answer": 1,
+        "feedback": "Blending یعنی صداهای جدا را به هم وصل کنیم تا واژه ساخته شود."
+      }
+    ],
+    "production": {
+      "title": "آزمایش صداها",
+      "prompt": "سه واژه کوتاه انتخاب کن. برای هرکدام صداها را جدا بنویس و سپس آن‌ها را به هم وصل کن.",
+      "scaffold": "Word 1: ____ → /__/ + /__/ + /__/\nWord 2: ____ → /__/ + /__/ + /__/\nWord 3: ____ → /__/ + /__/ + /__/",
+      "model": "sun → /s/ + /ʌ/ + /n/; pen → /p/ + /e/ + /n/; map → /m/ + /æ/ + /p/."
+    },
+    "speaking": {
+      "prompt": "واژه‌های sun، pen و map را یک بار بخش‌بندی و یک بار روان و پیوسته بخوان.",
+      "model": "/s/ /ʌ/ /n/ — sun. /p/ /e/ /n/ — pen. /m/ /æ/ /p/ — map."
+    },
+    "mastery": [
+      "می‌توانم صدای واژه کوتاه را به اجزای آن تقسیم کنم.",
+      "می‌توانم صداها را بدون گفتن نام حروف به هم وصل کنم.",
+      "می‌توانم واژه ساخته‌شده را در یک جمله ساده بخوانم."
+    ],
+    "review": [
+      "a0-02-02",
+      "a0-02-03",
+      "a0-03-01"
+    ]
+  }
 }
 export const authoredSampleLessonCount=Object.keys(authoredSampleLessons).length
