@@ -1559,7 +1559,7 @@ export const authoredSampleLessons:Record<string,AuthoredSampleLesson> = {
       "title": "اطلاعات سنی",
       "prompt": "سن خودت و سن یک نفر از اعضای خانواده را با جمله کامل بنویس.",
       "scaffold": "I’m ____ years old.\nMy ____ is ____ years old.",
-      "model": "I’m 29 years old. My brother is 25 years old."
+      "model": "I’m 20 years old. My brother is 25 years old."
     },
     "speaking": {
       "prompt": "سن خودت را بگو و از یک نفر دیگر با How old are you? سؤال کن. عددها را واضح تلفظ کن.",
@@ -1583,7 +1583,7 @@ export const authoredSampleLessons:Record<string,AuthoredSampleLesson> = {
     "objective": "در پایان درس می‌توانی درباره کشور مبدأ، شهر محل زندگی و ملیت خود با from و live in جمله بسازی.",
     "explanation": [
       "برای گفتن اینکه اهل کجا هستی از I’m from + country استفاده می‌کنیم: I’m from Iran. نام کشور با حرف بزرگ شروع می‌شود.",
-      "برای بیان محل زندگی از I live in + city/country استفاده می‌کنیم: I live in Nahavand. حرف اضافه in پیش از نام شهر یا کشور می‌آید.",
+      "برای بیان محل زندگی از I live in + city/country استفاده می‌کنیم: I live in Shiraz. حرف اضافه in پیش از نام شهر یا کشور می‌آید.",
       "نام کشور و ملیت یکی نیستند: Iran نام کشور و Iranian نام ملیت است. می‌توانی بگویی I’m Iranian یا I’m from Iran."
     ],
     "pattern": "I’m from + country. | I live in + city. | I’m + nationality.",
@@ -1594,7 +1594,7 @@ export const authoredSampleLessons:Record<string,AuthoredSampleLesson> = {
         "fa": "من اهل ایران هستم."
       },
       {
-        "en": "I live in Nahavand.",
+        "en": "I live in Shiraz.",
         "fa": "من در نهاوند زندگی می‌کنم."
       },
       {
@@ -1662,11 +1662,11 @@ export const authoredSampleLessons:Record<string,AuthoredSampleLesson> = {
       "title": "کارت کشور و شهر",
       "prompt": "کشور، شهر و ملیت خودت را در سه جمله بنویس.",
       "scaffold": "I’m from ____.\nI live in ____.\nI’m ____.",
-      "model": "I’m from Iran. I live in Nahavand. I’m Iranian."
+      "model": "I’m from Iran. I live in Shiraz. I’m Iranian."
     },
     "speaking": {
       "prompt": "خودت را معرفی کن و سپس از شنونده بپرس اهل کجاست و کجا زندگی می‌کند.",
-      "model": "I’m from Iran. I live in Nahavand. I’m Iranian. Where are you from? Where do you live?"
+      "model": "I’m from Iran. I live in Shiraz. I’m Iranian. Where are you from? Where do you live?"
     },
     "mastery": [
       "می‌توانم از I’m from برای بیان کشور مبدأ استفاده کنم.",
@@ -1765,11 +1765,11 @@ export const authoredSampleLessons:Record<string,AuthoredSampleLesson> = {
       "title": "معرفی ۵ جمله‌ای",
       "prompt": "خودت را در ۴ تا ۶ جمله معرفی کن. از نام، کشور، شهر، سن و یک علاقه یا شغل استفاده کن.",
       "scaffold": "1. My name is ____.\n2. I’m from ____.\n3. I live in ____.\n4. I’m ____ years old.\n5. I like ____.",
-      "model": "My name is Reza. I’m from Iran. I live in Nahavand. I’m 29 years old. I like football."
+      "model": "My name is Reza. I’m from Iran. I live in Shiraz. I’m 20 years old. I like music."
     },
     "speaking": {
       "prompt": "یک معرفی ۳۰ تا ۴۵ ثانیه‌ای انجام بده. بعد از معرفی، به دو پرسش What’s your name? و Where do you live? پاسخ بده.",
-      "model": "Hello! My name is Reza. I’m from Iran. I live in Nahavand. I’m 29 years old. I like football."
+      "model": "Hello! My name is Reza. I’m from Iran. I live in Shiraz. I’m 20 years old. I like music."
     },
     "mastery": [
       "می‌توانم اطلاعات شخصی را در جمله‌های کامل بیان کنم.",
