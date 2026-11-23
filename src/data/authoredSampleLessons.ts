@@ -1369,6 +1369,419 @@ export const authoredSampleLessons:Record<string,AuthoredSampleLesson> = {
       "a0-04-03",
       "a0-05-01"
     ]
+  },
+"a0-05-01":{
+    "id": "a0-05-01",
+    "level": "A0",
+    "title": "پرسیدن و گفتن نام",
+    "objective": "در پایان درس می‌توانی نام خودت را با دو ساختار رایج معرفی کنی و نام فرد دیگری را با پرسش مناسب بپرسی.",
+    "explanation": [
+      "برای معرفی نام می‌توانی بگویی My name is Sara یا I’m Sara. عبارت دوم کوتاه‌تر و در مکالمه روزمره بسیار رایج است.",
+      "برای پرسیدن نام از What is your name? یا شکل کوتاه What’s your name? استفاده می‌کنیم. در پاسخ می‌توانی فقط نامت را بگویی یا جمله کامل بسازی.",
+      "در انگلیسی جمله به فعل نیاز دارد؛ بنابراین I’m Sara درست است، اما I Sara جمله کامل نیست. هنگام معرفی، نام شخص را با حرف بزرگ آغاز کن."
+    ],
+    "pattern": "What’s your name? — My name is … / I’m …",
+    "commonError": "نگو I Ali؛ فعل be را فراموش نکن: I am Ali یا I’m Ali.",
+    "examples": [
+      {
+        "en": "What is your name?",
+        "fa": "نام تو چیست؟"
+      },
+      {
+        "en": "My name is Neda.",
+        "fa": "نام من ندا است."
+      },
+      {
+        "en": "I’m Reza.",
+        "fa": "من رضا هستم."
+      }
+    ],
+    "situation": "در روز اول کلاس، هم‌کلاسی جدیدت را می‌بینی و نام یکدیگر را می‌پرسید.",
+    "dialogue": [
+      {
+        "speaker": "Mina",
+        "en": "Hello! What’s your name?",
+        "fa": "سلام! اسمت چیست؟"
+      },
+      {
+        "speaker": "Ali",
+        "en": "I’m Ali. And you?",
+        "fa": "من علی هستم. تو چطور؟"
+      },
+      {
+        "speaker": "Mina",
+        "en": "My name is Mina.",
+        "fa": "نام من میناست."
+      },
+      {
+        "speaker": "Ali",
+        "en": "Nice to meet you, Mina.",
+        "fa": "از آشنایی با تو خوشحالم، مینا."
+      }
+    ],
+    "reading": {
+      "title": "دو هم‌کلاسی جدید",
+      "text": "Hello. My name is Mina. I am in English class. This is Ali. His name is Ali. We are classmates."
+    },
+    "listening": {
+      "title": "نام را بشنو",
+      "script": "What is your name? My name is Sara. I’m Reza. What’s your name? I’m Mina.",
+      "instruction": "پرسش‌ها و پاسخ‌ها را گوش کن. سپس نام‌هایی را که شنیدی یادداشت کن و جمله‌ها را تکرار کن."
+    },
+    "questions": [
+      {
+        "skill": "reading",
+        "prompt": "What is the girl’s name in the text?",
+        "options": [
+          "Mina",
+          "Ali",
+          "Sara"
+        ],
+        "answer": 0,
+        "feedback": "در متن آمده است: My name is Mina."
+      },
+      {
+        "skill": "language",
+        "prompt": "کدام جمله برای معرفی نام درست است؟",
+        "options": [
+          "I name Ali.",
+          "I’m Ali.",
+          "I is Ali."
+        ],
+        "answer": 1,
+        "feedback": "I’m شکل کوتاه I am است و برای معرفی نام درست به کار می‌رود."
+      }
+    ],
+    "production": {
+      "title": "معرفی نام",
+      "prompt": "نام خودت را با My name is و I’m معرفی کن. سپس یک سؤال برای پرسیدن نام دوستت بنویس.",
+      "scaffold": "My name is ____.\nI’m ____.\nQuestion: ____",
+      "model": "My name is Sara. I’m Sara. What’s your name?"
+    },
+    "speaking": {
+      "prompt": "نقش دو زبان‌آموز را اجرا کن؛ نام بپرس، خودت را معرفی کن و با Nice to meet you مکالمه را ادامه بده.",
+      "model": "Hello! What’s your name? I’m Reza. Nice to meet you."
+    },
+    "mastery": [
+      "می‌توانم نام خودم را با My name is معرفی کنم.",
+      "می‌توانم از I’m برای معرفی کوتاه استفاده کنم.",
+      "می‌توانم نام فرد دیگر را با What’s your name? بپرسم."
+    ],
+    "review": [
+      "a0-04-02",
+      "a0-05-02",
+      "a0-05-04"
+    ]
+  },
+"a0-05-02":{
+    "id": "a0-05-02",
+    "level": "A0",
+    "title": "سن و اعداد شخصی",
+    "objective": "در پایان درس می‌توانی سن خود و دیگران را با فعل be بیان کنی و سن را با پرسش How old are you? بپرسی.",
+    "explanation": [
+      "برای گفتن سن در انگلیسی از فعل be استفاده می‌کنیم: I am 20 years old یا شکل کوتاه I’m 20. برخلاف فارسی، در این ساختار از have استفاده نمی‌کنیم.",
+      "برای پرسیدن سن می‌گوییم How old are you? پاسخ می‌تواند I’m 20 یا I’m 20 years old باشد.",
+      "اعداد را با تلفظ و نوشتار تمرین کن. به تفاوت اعداد نزدیک مانند thirteen و thirty توجه ویژه داشته باش."
+    ],
+    "pattern": "How old are you? — I’m + number (+ years old).",
+    "commonError": "برای گفتن سن نگو I have 20 years؛ در انگلیسی از be استفاده کن: I’m 20 years old.",
+    "examples": [
+      {
+        "en": "How old are you?",
+        "fa": "چند سال داری؟"
+      },
+      {
+        "en": "I’m 20 years old.",
+        "fa": "من ۲۰ سال دارم."
+      },
+      {
+        "en": "She is 18.",
+        "fa": "او ۱۸ سال دارد."
+      }
+    ],
+    "situation": "در فرم ثبت‌نام کلاس، سن خودت را می‌نویسی و مسئول ثبت‌نام برای تأیید آن را می‌پرسد.",
+    "dialogue": [
+      {
+        "speaker": "Staff",
+        "en": "How old are you?",
+        "fa": "چند سال داری؟"
+      },
+      {
+        "speaker": "Student",
+        "en": "I’m 19 years old.",
+        "fa": "من ۱۹ سال دارم."
+      },
+      {
+        "speaker": "Staff",
+        "en": "Thank you.",
+        "fa": "ممنون."
+      },
+      {
+        "speaker": "Student",
+        "en": "You’re welcome.",
+        "fa": "خواهش می‌کنم."
+      }
+    ],
+    "reading": {
+      "title": "فرم ثبت‌نام",
+      "text": "Name: Amir. Age: 19. Amir is nineteen years old. His sister is 16. She is sixteen years old."
+    },
+    "listening": {
+      "title": "سن‌ها را تشخیص بده",
+      "script": "I’m thirteen. She is thirty. He is fifteen. My brother is twenty.",
+      "instruction": "عددهای شنیده‌شده را یادداشت کن. به تفاوت پایان -teen و -ty دقت کن."
+    },
+    "questions": [
+      {
+        "skill": "reading",
+        "prompt": "How old is Amir?",
+        "options": [
+          "Sixteen",
+          "Nineteen",
+          "Thirty"
+        ],
+        "answer": 1,
+        "feedback": "در فرم سن Amir برابر 19 است؛ یعنی nineteen."
+      },
+      {
+        "skill": "language",
+        "prompt": "کدام جمله سن را درست بیان می‌کند؟",
+        "options": [
+          "I have 20 years.",
+          "I am 20 years old.",
+          "I am have 20."
+        ],
+        "answer": 1,
+        "feedback": "ساختار درست برای بیان سن I am … years old است."
+      }
+    ],
+    "production": {
+      "title": "اطلاعات سنی",
+      "prompt": "سن خودت و سن یک نفر از اعضای خانواده را با جمله کامل بنویس.",
+      "scaffold": "I’m ____ years old.\nMy ____ is ____ years old.",
+      "model": "I’m 29 years old. My brother is 25 years old."
+    },
+    "speaking": {
+      "prompt": "سن خودت را بگو و از یک نفر دیگر با How old are you? سؤال کن. عددها را واضح تلفظ کن.",
+      "model": "How old are you? I’m twenty-nine years old."
+    },
+    "mastery": [
+      "می‌توانم How old are you? را بپرسم.",
+      "می‌توانم سن را با am/is بیان کنم.",
+      "می‌دانم برای بیان سن از have استفاده نمی‌کنیم."
+    ],
+    "review": [
+      "a0-05-01",
+      "a0-05-03",
+      "a0-06-01"
+    ]
+  },
+"a0-05-03":{
+    "id": "a0-05-03",
+    "level": "A0",
+    "title": "کشور، شهر و ملیت",
+    "objective": "در پایان درس می‌توانی درباره کشور مبدأ، شهر محل زندگی و ملیت خود با from و live in جمله بسازی.",
+    "explanation": [
+      "برای گفتن اینکه اهل کجا هستی از I’m from + country استفاده می‌کنیم: I’m from Iran. نام کشور با حرف بزرگ شروع می‌شود.",
+      "برای بیان محل زندگی از I live in + city/country استفاده می‌کنیم: I live in Nahavand. حرف اضافه in پیش از نام شهر یا کشور می‌آید.",
+      "نام کشور و ملیت یکی نیستند: Iran نام کشور و Iranian نام ملیت است. می‌توانی بگویی I’m Iranian یا I’m from Iran."
+    ],
+    "pattern": "I’m from + country. | I live in + city. | I’m + nationality.",
+    "commonError": "پس از I’m from نام کشور می‌آید: Iran؛ برای ملیت می‌گوییم Iranian، نه I’m Iran.",
+    "examples": [
+      {
+        "en": "I’m from Iran.",
+        "fa": "من اهل ایران هستم."
+      },
+      {
+        "en": "I live in Nahavand.",
+        "fa": "من در نهاوند زندگی می‌کنم."
+      },
+      {
+        "en": "I’m Iranian.",
+        "fa": "من ایرانی هستم."
+      }
+    ],
+    "situation": "در یک کلاس آنلاین، زبان‌آموزان از کشورهای مختلف خودشان را معرفی می‌کنند و درباره شهر محل زندگی سؤال می‌پرسند.",
+    "dialogue": [
+      {
+        "speaker": "Alex",
+        "en": "Where are you from?",
+        "fa": "اهل کجا هستی؟"
+      },
+      {
+        "speaker": "Neda",
+        "en": "I’m from Iran.",
+        "fa": "من اهل ایران هستم."
+      },
+      {
+        "speaker": "Alex",
+        "en": "Where do you live?",
+        "fa": "کجا زندگی می‌کنی؟"
+      },
+      {
+        "speaker": "Neda",
+        "en": "I live in Tabriz. I’m Iranian.",
+        "fa": "در تبریز زندگی می‌کنم. ایرانی هستم."
+      }
+    ],
+    "reading": {
+      "title": "زبان‌آموزان کلاس",
+      "text": "Neda is from Iran. She lives in Tabriz. She is Iranian. Tom is from Canada. He lives in Toronto. He is Canadian."
+    },
+    "listening": {
+      "title": "کشور و شهر را بشنو",
+      "script": "I’m from Iran. I live in Tehran. She is from Canada. She lives in Toronto. He is Turkish.",
+      "instruction": "برای هر نفر کشور، شهر و ملیت را که شنیدی یادداشت کن؛ اگر شهر گفته نشد، آن را خالی بگذار."
+    },
+    "questions": [
+      {
+        "skill": "reading",
+        "prompt": "Where does Neda live?",
+        "options": [
+          "Toronto",
+          "Tabriz",
+          "Tehran"
+        ],
+        "answer": 1,
+        "feedback": "در متن آمده است: She lives in Tabriz."
+      },
+      {
+        "skill": "language",
+        "prompt": "کدام عبارت برای گفتن «من اهل ایران هستم» درست است؟",
+        "options": [
+          "I’m from Iran.",
+          "I’m from Iranian.",
+          "I live from Iran."
+        ],
+        "answer": 0,
+        "feedback": "پس از from نام کشور می‌آید: I’m from Iran."
+      }
+    ],
+    "production": {
+      "title": "کارت کشور و شهر",
+      "prompt": "کشور، شهر و ملیت خودت را در سه جمله بنویس.",
+      "scaffold": "I’m from ____.\nI live in ____.\nI’m ____.",
+      "model": "I’m from Iran. I live in Nahavand. I’m Iranian."
+    },
+    "speaking": {
+      "prompt": "خودت را معرفی کن و سپس از شنونده بپرس اهل کجاست و کجا زندگی می‌کند.",
+      "model": "I’m from Iran. I live in Nahavand. I’m Iranian. Where are you from? Where do you live?"
+    },
+    "mastery": [
+      "می‌توانم از I’m from برای بیان کشور مبدأ استفاده کنم.",
+      "می‌توانم محل زندگی را با I live in بیان کنم.",
+      "می‌توانم تفاوت نام کشور و ملیت را تشخیص بدهم."
+    ],
+    "review": [
+      "a0-05-01",
+      "a0-05-02",
+      "a0-05-04"
+    ]
+  },
+"a0-05-04":{
+    "id": "a0-05-04",
+    "level": "A0",
+    "title": "معرفی کوتاه کامل",
+    "objective": "در پایان درس می‌توانی نام، سن، کشور، شهر و یک اطلاعات ساده دیگر را در یک معرفی منسجم بیان کنی و به پرسش‌های پایه پاسخ بدهی.",
+    "explanation": [
+      "برای معرفی کامل، اطلاعات را به ترتیب ساده بیان کن: نام، کشور یا شهر، سن و یک نکته درباره خودت. هر اطلاعات را در جمله کامل قرار بده.",
+      "از ساختارهای آموخته‌شده استفاده کن: My name is…، I’m from…، I live in… و I’m … years old. برای افزودن علاقه یا شغل، از I like… یا I’m a… استفاده کن.",
+      "معرفی خوب لازم نیست طولانی باشد. جمله‌ها را کوتاه، درست و مرتبط نگه دار و برای هر جمله از فعل مناسب استفاده کن."
+    ],
+    "pattern": "My name is … · I’m from … · I live in … · I’m … years old.",
+    "commonError": "اطلاعات را به شکل فهرست واژه‌ها ننویس؛ هر بخش را به جمله کامل با فاعل و فعل تبدیل کن.",
+    "examples": [
+      {
+        "en": "My name is Mina.",
+        "fa": "نام من میناست."
+      },
+      {
+        "en": "I’m from Iran and I live in Shiraz.",
+        "fa": "اهل ایران هستم و در شیراز زندگی می‌کنم."
+      },
+      {
+        "en": "I’m 22 years old. I like music.",
+        "fa": "۲۲ سال دارم. موسیقی دوست دارم."
+      }
+    ],
+    "situation": "در اولین جلسه یک دوره زبان، مدرس از تو می‌خواهد خودت را معرفی کنی و به چند پرسش ساده پاسخ بدهی.",
+    "dialogue": [
+      {
+        "speaker": "Teacher",
+        "en": "Can you introduce yourself?",
+        "fa": "می‌توانی خودت را معرفی کنی؟"
+      },
+      {
+        "speaker": "Learner",
+        "en": "My name is Sara. I’m from Iran.",
+        "fa": "نام من سارا است. اهل ایران هستم."
+      },
+      {
+        "speaker": "Teacher",
+        "en": "Where do you live?",
+        "fa": "کجا زندگی می‌کنی؟"
+      },
+      {
+        "speaker": "Learner",
+        "en": "I live in Shiraz. I’m 22 years old.",
+        "fa": "در شیراز زندگی می‌کنم. ۲۲ سال دارم."
+      }
+    ],
+    "reading": {
+      "title": "معرفی یک زبان‌آموز",
+      "text": "Hello! My name is Sara. I’m from Iran and I live in Shiraz. I’m 22 years old. I’m a student. I like music and English."
+    },
+    "listening": {
+      "title": "به معرفی گوش کن",
+      "script": "Hello. My name is Amir. I’m from Iran. I live in Mashhad. I’m twenty-five years old. I’m a student.",
+      "instruction": "پس از شنیدن، نام، کشور، شهر، سن و شغل گوینده را یادداشت کن."
+    },
+    "questions": [
+      {
+        "skill": "reading",
+        "prompt": "How old is Sara?",
+        "options": [
+          "Twenty",
+          "Twenty-two",
+          "Twenty-five"
+        ],
+        "answer": 1,
+        "feedback": "Sara می‌گوید I’m 22 years old."
+      },
+      {
+        "skill": "language",
+        "prompt": "کدام گزینه یک معرفی منسجم و درست است؟",
+        "options": [
+          "Name Sara, from Iran, live Shiraz.",
+          "My name is Sara. I’m from Iran. I live in Shiraz.",
+          "I Sara. Iran from. Shiraz live."
+        ],
+        "answer": 1,
+        "feedback": "گزینه دوم جمله‌های کامل با فاعل و فعل مناسب دارد."
+      }
+    ],
+    "production": {
+      "title": "معرفی ۵ جمله‌ای",
+      "prompt": "خودت را در ۴ تا ۶ جمله معرفی کن. از نام، کشور، شهر، سن و یک علاقه یا شغل استفاده کن.",
+      "scaffold": "1. My name is ____.\n2. I’m from ____.\n3. I live in ____.\n4. I’m ____ years old.\n5. I like ____.",
+      "model": "My name is Reza. I’m from Iran. I live in Nahavand. I’m 29 years old. I like football."
+    },
+    "speaking": {
+      "prompt": "یک معرفی ۳۰ تا ۴۵ ثانیه‌ای انجام بده. بعد از معرفی، به دو پرسش What’s your name? و Where do you live? پاسخ بده.",
+      "model": "Hello! My name is Reza. I’m from Iran. I live in Nahavand. I’m 29 years old. I like football."
+    },
+    "mastery": [
+      "می‌توانم اطلاعات شخصی را در جمله‌های کامل بیان کنم.",
+      "می‌توانم دست‌کم چهار جمله مرتبط را به ترتیب بگویم.",
+      "می‌توانم به پرسش‌های پایه درباره نام، کشور و شهر پاسخ بدهم."
+    ],
+    "review": [
+      "a0-05-01",
+      "a0-05-02",
+      "a0-05-03",
+      "a0-06-01"
+    ]
   }
 }
 export const authoredSampleLessonCount=Object.keys(authoredSampleLessons).length
