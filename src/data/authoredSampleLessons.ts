@@ -1782,6 +1782,419 @@ export const authoredSampleLessons:Record<string,AuthoredSampleLesson> = {
       "a0-05-03",
       "a0-06-01"
     ]
+  },
+"a0-06-01":{
+    "id": "a0-06-01",
+    "level": "A0",
+    "title": "am، is و are",
+    "objective": "در پایان درس می‌توانی با توجه به فاعل، شکل درست فعل be را در جمله خبری ساده انتخاب کنی.",
+    "explanation": [
+      "فعل be در زمان حال سه شکل اصلی دارد: am، is و are. با I از am، با he/she/it و اسم مفرد از is و با you/we/they و اسم جمع از are استفاده می‌کنیم.",
+      "پس از فاعل، فعل be می‌آید و سپس اطلاعاتی مانند نام، شغل، حالت یا مکان قرار می‌گیرد: She is happy. They are students.",
+      "شکل کوتاه در گفتار رایج است: I am → I’m، he is → he’s و we are → we’re. ابتدا شکل کامل را یاد بگیر و سپس شکل کوتاه را تمرین کن."
+    ],
+    "pattern": "I am · He/She/It is · You/We/They are",
+    "commonError": "با I از is استفاده نکن؛ شکل درست I am است. با they نیز are می‌آید، نه is.",
+    "examples": [
+      {
+        "en": "I am a student.",
+        "fa": "من دانش‌آموز هستم."
+      },
+      {
+        "en": "She is happy.",
+        "fa": "او خوشحال است."
+      },
+      {
+        "en": "They are friends.",
+        "fa": "آن‌ها دوست هستند."
+      }
+    ],
+    "situation": "در کلاس، مدرس از زبان‌آموزان می‌خواهد خود و دوستانشان را با یک جمله کوتاه معرفی کنند.",
+    "dialogue": [
+      {
+        "speaker": "Teacher",
+        "en": "Are you a student?",
+        "fa": "آیا دانش‌آموز هستی؟"
+      },
+      {
+        "speaker": "Ali",
+        "en": "Yes, I am.",
+        "fa": "بله."
+      },
+      {
+        "speaker": "Teacher",
+        "en": "Is Sara a student?",
+        "fa": "آیا سارا دانش‌آموز است؟"
+      },
+      {
+        "speaker": "Ali",
+        "en": "Yes, she is.",
+        "fa": "بله، او هست."
+      }
+    ],
+    "reading": {
+      "title": "اعضای یک کلاس",
+      "text": "I am Ali. Sara is my friend. We are students. Our teacher is kind. The students are happy."
+    },
+    "listening": {
+      "title": "فاعل را بشنو و be را انتخاب کن",
+      "script": "I am Ali. She is Sara. They are students. We are friends. It is a book.",
+      "instruction": "پس از شنیدن هر جمله، فاعل را مشخص کن و بگو چرا am، is یا are به کار رفته است."
+    },
+    "questions": [
+      {
+        "skill": "reading",
+        "prompt": "Who is kind in the text?",
+        "options": [
+          "The teacher",
+          "Ali",
+          "The students"
+        ],
+        "answer": 0,
+        "feedback": "در متن آمده است: Our teacher is kind."
+      },
+      {
+        "skill": "language",
+        "prompt": "کدام گزینه درست است؟",
+        "options": [
+          "I is ready.",
+          "They are friends.",
+          "She am happy."
+        ],
+        "answer": 1,
+        "feedback": "با they از are استفاده می‌کنیم: They are friends."
+      }
+    ],
+    "production": {
+      "title": "سه جمله با سه شکل be",
+      "prompt": "یک جمله با I am، یک جمله با he/she is و یک جمله با we/they are بنویس.",
+      "scaffold": "I am ____.\nHe/She is ____.\nWe/They are ____.",
+      "model": "I am Reza. She is my sister. They are students."
+    },
+    "speaking": {
+      "prompt": "خودت، یک نفر دیگر و یک گروه را با شکل مناسب فعل be معرفی کن.",
+      "model": "I am Reza. She is my friend. We are students."
+    },
+    "mastery": [
+      "می‌توانم am را با I به کار ببرم.",
+      "می‌توانم is را با he/she/it و اسم مفرد به کار ببرم.",
+      "می‌توانم are را با you/we/they و اسم جمع به کار ببرم."
+    ],
+    "review": [
+      "a0-05-04",
+      "a0-06-02",
+      "a0-06-03"
+    ]
+  },
+"a0-06-02":{
+    "id": "a0-06-02",
+    "level": "A0",
+    "title": "جمله منفی با To Be",
+    "objective": "در پایان درس می‌توانی با افزودن not جمله‌های دارای am، is و are را منفی کنی و شکل‌های کوتاه رایج را تشخیص بدهی.",
+    "explanation": [
+      "برای منفی‌کردن جمله‌ای که فعل be دارد، not را پس از am، is یا are قرار می‌دهیم: I am not tired.",
+      "برای is و are شکل کوتاه منفی هم رایج است: is not → isn’t و are not → aren’t. شکل I am not معمولاً به صورت I’m not کوتاه می‌شود.",
+      "در جمله منفی با be به فعل کمکی do یا does نیاز نداریم. فقط not را پس از خود be قرار بده."
+    ],
+    "pattern": "Subject + am/is/are + not + complement",
+    "commonError": "برای منفی‌کردن She is happy نگو She doesn’t is happy؛ درست آن She isn’t happy است.",
+    "examples": [
+      {
+        "en": "I am not tired.",
+        "fa": "من خسته نیستم."
+      },
+      {
+        "en": "He isn’t a teacher.",
+        "fa": "او معلم نیست."
+      },
+      {
+        "en": "We aren’t late.",
+        "fa": "ما دیر نکرده‌ایم / دیر نیستیم."
+      }
+    ],
+    "situation": "دوستت درباره وضعیت کلاس سؤال می‌کند و تو توضیح می‌دهی چه کسی حاضر یا آماده نیست.",
+    "dialogue": [
+      {
+        "speaker": "Mina",
+        "en": "Is Ali at school?",
+        "fa": "آیا علی در مدرسه است؟"
+      },
+      {
+        "speaker": "Sara",
+        "en": "No, he isn’t.",
+        "fa": "نه، نیست."
+      },
+      {
+        "speaker": "Mina",
+        "en": "Are you tired?",
+        "fa": "آیا خسته‌ای؟"
+      },
+      {
+        "speaker": "Sara",
+        "en": "No, I’m not.",
+        "fa": "نه، خسته نیستم."
+      }
+    ],
+    "reading": {
+      "title": "صبح در خانه",
+      "text": "It is Monday. Ali is not at school. He is sick. His parents are not angry. They are at home with him."
+    },
+    "listening": {
+      "title": "جمله مثبت یا منفی",
+      "script": "I am not ready. She isn’t at home. They aren’t late. He is happy. We are not tired.",
+      "instruction": "جمله‌ها را گوش کن و مشخص کن کدام منفی‌اند. سپس شکل کوتاه را با شکل کامل مقایسه کن."
+    },
+    "questions": [
+      {
+        "skill": "reading",
+        "prompt": "Why is Ali not at school?",
+        "options": [
+          "He is sick.",
+          "He is late.",
+          "He is happy."
+        ],
+        "answer": 0,
+        "feedback": "متن می‌گوید He is sick؛ او بیمار است."
+      },
+      {
+        "skill": "language",
+        "prompt": "شکل منفی درست They are کدام است؟",
+        "options": [
+          "They not are",
+          "They aren’t",
+          "They doesn’t are"
+        ],
+        "answer": 1,
+        "feedback": "شکل منفی are برابر are not یا aren’t است."
+      }
+    ],
+    "production": {
+      "title": "جمله‌ها را منفی کن",
+      "prompt": "سه جمله مثبت بساز و آن‌ها را با not به جمله منفی تبدیل کن.",
+      "scaffold": "I am ____ → I am not ____.\nShe is ____ → She isn’t ____.\nThey are ____ → They aren’t ____.",
+      "model": "I am ready → I am not ready. She is tired → She isn’t tired. They are late → They aren’t late."
+    },
+    "speaking": {
+      "prompt": "سه جمله منفی درباره خودت یا موقعیت فرضی بساز و شکل کوتاه isn’t و aren’t را تمرین کن.",
+      "model": "I’m not tired. My brother isn’t at home. We aren’t late."
+    },
+    "mastery": [
+      "می‌توانم not را پس از فعل be قرار بدهم.",
+      "می‌توانم isn’t و aren’t را تشخیص بدهم.",
+      "می‌دانم برای منفی‌کردن be از don’t/doesn’t استفاده نمی‌کنم."
+    ],
+    "review": [
+      "a0-06-01",
+      "a0-06-03",
+      "a0-06-04"
+    ]
+  },
+"a0-06-03":{
+    "id": "a0-06-03",
+    "level": "A0",
+    "title": "سؤال و پاسخ کوتاه با To Be",
+    "objective": "در پایان درس می‌توانی با جابه‌جایی am/is/are سؤال بله یا خیر بسازی و با پاسخ کوتاه درست جواب بدهی.",
+    "explanation": [
+      "برای ساخت سؤال بله/خیر با be، فعل را پیش از فاعل می‌آوریم: You are ready → Are you ready?",
+      "در پاسخ کوتاه، از همان فعل be استفاده می‌کنیم: Yes, I am یا No, I’m not. با he/she از is و با they/we از are استفاده کن.",
+      "در پاسخ مثبت کوتاه معمولاً شکل کامل فعل را می‌آوریم: Yes, she is. در پاسخ منفی می‌توانیم از شکل کوتاه استفاده کنیم: No, she isn’t."
+    ],
+    "pattern": "Am/Is/Are + subject + …? — Yes, … / No, … not.",
+    "commonError": "برای سؤال با be از do استفاده نکن؛ Are you ready? درست است، نه Do you are ready?",
+    "examples": [
+      {
+        "en": "Are you a student? — Yes, I am.",
+        "fa": "آیا دانش‌آموز هستی؟ — بله."
+      },
+      {
+        "en": "Is she at home? — No, she isn’t.",
+        "fa": "آیا او خانه است؟ — نه."
+      },
+      {
+        "en": "Are they friends? — Yes, they are.",
+        "fa": "آیا آن‌ها دوست هستند؟ — بله."
+      }
+    ],
+    "situation": "در یک گفت‌وگوی کوتاه، درباره شغل، مکان و حال دوستت سؤال می‌کنی و پاسخ کوتاه می‌دهی.",
+    "dialogue": [
+      {
+        "speaker": "Amir",
+        "en": "Are you ready?",
+        "fa": "آماده‌ای؟"
+      },
+      {
+        "speaker": "Neda",
+        "en": "Yes, I am.",
+        "fa": "بله."
+      },
+      {
+        "speaker": "Amir",
+        "en": "Is Sara here?",
+        "fa": "سارا اینجاست؟"
+      },
+      {
+        "speaker": "Neda",
+        "en": "No, she isn’t.",
+        "fa": "نه، نیست."
+      }
+    ],
+    "reading": {
+      "title": "پرسش‌های کلاس",
+      "text": "The teacher asks, “Are you ready?” The students say, “Yes, we are.” The teacher asks, “Is Ali here?” The students say, “No, he isn’t.”"
+    },
+    "listening": {
+      "title": "سؤال و پاسخ کوتاه",
+      "script": "Are you ready? Yes, I am. Is she a teacher? No, she isn’t. Are they at home? Yes, they are.",
+      "instruction": "پس از شنیدن هر سؤال، پاسخ کوتاه را تکرار کن و فاعل و فعل را با هم هماهنگ نگه دار."
+    },
+    "questions": [
+      {
+        "skill": "reading",
+        "prompt": "Are the students ready?",
+        "options": [
+          "Yes, they are.",
+          "No, they aren’t.",
+          "Yes, he is."
+        ],
+        "answer": 0,
+        "feedback": "دانش‌آموزان پاسخ می‌دهند: Yes, we are؛ یعنی بله، آماده‌ایم."
+      },
+      {
+        "skill": "language",
+        "prompt": "کدام سؤال با be درست ساخته شده است؟",
+        "options": [
+          "Do you are happy?",
+          "Are you happy?",
+          "You are happy?"
+        ],
+        "answer": 1,
+        "feedback": "در سؤال بله/خیر با be، فعل پیش از فاعل می‌آید: Are you happy?"
+      }
+    ],
+    "production": {
+      "title": "چهار سؤال و پاسخ",
+      "prompt": "دو سؤال با is و دو سؤال با are بساز و برای هرکدام یک پاسخ کوتاه مثبت یا منفی بنویس.",
+      "scaffold": "Is ____? — Yes, ____.\nIs ____? — No, ____.\nAre ____? — Yes, ____.\nAre ____? — No, ____.",
+      "model": "Is Sara at home? — Yes, she is. Is Ali tired? — No, he isn’t. Are they friends? — Yes, they are. Are you late? — No, I’m not."
+    },
+    "speaking": {
+      "prompt": "نقش پرسشگر و پاسخ‌دهنده را اجرا کن. فعل be را در ابتدای سؤال بیاور و پاسخ کوتاه هماهنگ بده.",
+      "model": "Are you ready? Yes, I am. Is he a student? Yes, he is. Are they here? No, they aren’t."
+    },
+    "mastery": [
+      "می‌توانم am/is/are را برای ساخت سؤال به ابتدای جمله بیاورم.",
+      "می‌توانم پاسخ کوتاه مثبت و منفی بسازم.",
+      "می‌توانم فعل پاسخ کوتاه را با فاعل هماهنگ کنم."
+    ],
+    "review": [
+      "a0-06-01",
+      "a0-06-02",
+      "a0-06-04"
+    ]
+  },
+"a0-06-04":{
+    "id": "a0-06-04",
+    "level": "A0",
+    "title": "کاربردهای To Be در توصیف",
+    "objective": "در پایان درس می‌توانی با am/is/are هویت، شغل، مکان و حالت افراد را توصیف کنی و جمله مثبت، منفی و پرسشی را از هم تشخیص بدهی.",
+    "explanation": [
+      "فعل be برای معرفی هویت و شغل به کار می‌رود: I am a student. برای بیان حالت یا ویژگی نیز استفاده می‌شود: She is happy.",
+      "برای بیان مکان، be را با عبارت مکانی می‌آوریم: They are at home. برای شغل مفرد معمولاً a یا an پیش از نام شغل لازم است.",
+      "در هر جمله ابتدا فاعل را پیدا کن و سپس am، is یا are را انتخاب کن. برای سؤال، be را جلو بیاور؛ برای منفی، not را پس از آن قرار بده."
+    ],
+    "pattern": "Subject + be + identity / job / adjective / place",
+    "commonError": "پیش از شغل مفرد معمولاً a/an لازم است: He is a teacher، نه He is teacher.",
+    "examples": [
+      {
+        "en": "I am a student.",
+        "fa": "من دانش‌آموز هستم."
+      },
+      {
+        "en": "She is happy.",
+        "fa": "او خوشحال است."
+      },
+      {
+        "en": "They are at home.",
+        "fa": "آن‌ها در خانه هستند."
+      }
+    ],
+    "situation": "در یک فرم کلاس، شغل و محل حضور افراد را می‌پرسی و درباره حالت آن‌ها توضیح می‌دهی.",
+    "dialogue": [
+      {
+        "speaker": "Teacher",
+        "en": "Is Reza a student?",
+        "fa": "آیا رضا دانش‌آموز است؟"
+      },
+      {
+        "speaker": "Mina",
+        "en": "Yes, he is.",
+        "fa": "بله."
+      },
+      {
+        "speaker": "Teacher",
+        "en": "Is he at home now?",
+        "fa": "آیا او اکنون خانه است؟"
+      },
+      {
+        "speaker": "Mina",
+        "en": "No, he is at school.",
+        "fa": "نه، او در مدرسه است."
+      }
+    ],
+    "reading": {
+      "title": "اعضای یک خانواده",
+      "text": "My father is a driver. My mother is a teacher. They are at work. My sister is a student. She is at school. I am at home."
+    },
+    "listening": {
+      "title": "هویت، حالت یا مکان",
+      "script": "I am a student. She is happy. They are at home. He is a doctor. We are ready.",
+      "instruction": "هر جمله را گوش کن و مشخص کن درباره هویت یا شغل، حالت یا مکان صحبت می‌کند."
+    },
+    "questions": [
+      {
+        "skill": "reading",
+        "prompt": "Where is the sister?",
+        "options": [
+          "At home",
+          "At school",
+          "At work"
+        ],
+        "answer": 1,
+        "feedback": "در متن آمده است: She is at school."
+      },
+      {
+        "skill": "language",
+        "prompt": "کدام جمله شغل را درست بیان می‌کند؟",
+        "options": [
+          "He is teacher.",
+          "He are a teacher.",
+          "He is a teacher."
+        ],
+        "answer": 2,
+        "feedback": "برای شغل مفرد، a/an و شکل درست be لازم است: He is a teacher."
+      }
+    ],
+    "production": {
+      "title": "توصیف سه نفر",
+      "prompt": "درباره خودت و دو نفر دیگر، شغل یا نقش، حالت یا مکان را با be بنویس.",
+      "scaffold": "I am ____.\nMy ____ is a/an ____.\nThey are ____.",
+      "model": "I am a student. My father is a driver. My parents are at work."
+    },
+    "speaking": {
+      "prompt": "یک معرفی کوتاه از خودت و دو نفر از خانواده‌ات انجام بده. دست‌کم یک شغل، یک حالت و یک مکان را با be بیان کن.",
+      "model": "I am Reza. I am a student. My mother is a teacher. She is at school. We are happy."
+    },
+    "mastery": [
+      "می‌توانم be را برای هویت و شغل به کار ببرم.",
+      "می‌توانم حالت و مکان را با be بیان کنم.",
+      "می‌توانم در جمله‌های مثبت، منفی و پرسشی شکل درست be را انتخاب کنم."
+    ],
+    "review": [
+      "a0-06-01",
+      "a0-06-02",
+      "a0-06-03",
+      "a0-07-01"
+    ]
   }
 }
 export const authoredSampleLessonCount=Object.keys(authoredSampleLessons).length
