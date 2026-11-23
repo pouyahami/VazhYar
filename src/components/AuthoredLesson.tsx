@@ -23,17 +23,20 @@ export default function AuthoredLesson({lesson,rtl,onBack}:Props) {
   const [listening,setListening]=useState(false)
   const [voiceError,setVoiceError]=useState("")
   const [recognition,setRecognition]=useState<Recognition|null>(null)
+  const [hydrated,setHydrated]=useState(false)
 
   useEffect(()=>{
     try {
       const saved=JSON.parse(localStorage.getItem(storageKey)||"{}") as {draft?:string;checks?:boolean[];answers?:Record<number,number>;checked?:Record<number,boolean>}
       setDraft(saved.draft||"");setChecks(saved.checks||[false,false,false]);setAnswers(saved.answers||{});setChecked(saved.checked||{})
     } catch {setDraft("");setChecks([false,false,false]);setAnswers({});setChecked({})}
+    setHydrated(true)
   },[storageKey])
 
   useEffect(()=>{
+    if(!hydrated)return
     try {localStorage.setItem(storageKey,JSON.stringify({draft,checks,answers,checked}))} catch {/* Storage may be unavailable. */}
-  },[storageKey,draft,checks,answers,checked])
+  },[storageKey,draft,checks,answers,checked,hydrated])
 
   useEffect(()=>()=>{try{recognition?.stop()}catch{/* Already stopped. */};if("speechSynthesis" in window)window.speechSynthesis.cancel()},[recognition])
 
@@ -73,7 +76,7 @@ export default function AuthoredLesson({lesson,rtl,onBack}:Props) {
       <div className="authored-section-heading"><BookOpen/><div><small>{t("مرجع دیداری","Visual reference")}</small><h2>{t("الفبای کامل انگلیسی","The English alphabet")}</h2></div></div>
       <p>{t("هر کارت را بررسی کن. حرف بزرگ و کوچک یک حرف هستند. برای شنیدن نام حرف و واژه نمونه روی پخش بزن.","Review each card. Uppercase and lowercase are the same letter. Press play to hear its name and sample word.")}</p>
       <div className="authored-alphabet-grid">{lesson.alphabet.map(item=><div className="authored-letter" key={item.upper}>
-        <div className="authored-letter-pair"><b>{item.upper}</b><span>{item.lower}</span></div><strong>{item.name}</strong><b dir="ltr">{item.word}</b><small>{item.meaning}</small>
+        <div className="authored-letter-pair"><b>{item.upper}</b><span>{item.lower}</span></div><strong>{item.name}</strong><small>{item.sound}</small><b dir="ltr">{item.word}</b><small>{item.meaning}</small>
         <button onClick={()=>speak(item.name+". "+item.word)} aria-label={"Play "+item.upper}><Volume2 size={15}/></button>
       </div>)}</div>
     </section>}
