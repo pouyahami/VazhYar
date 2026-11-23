@@ -1,6 +1,8 @@
 import { useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ChevronDown, Clock3, GraduationCap, Search, Sparkles, Target, X, Volume2, Mic, MicOff, RotateCcw } from 'lucide-react'
 import A0Course from './A0Course'
+import AuthoredLesson from './AuthoredLesson'
+import { authoredSampleLessons } from '../data/authoredSampleLessons'
 import { curriculumLevels, curriculumLessons, type Lesson } from '../data/curriculum'
 import { a1LessonContent } from '../data/a1LessonContent'
 import { a2LessonContent } from '../data/a2LessonContent'
@@ -61,6 +63,8 @@ export default function CourseLibrary({ rtl }: Props) {
   const checkA2Answer = (lessonId: string, answer: number, choice: number | null) => { if (choice === null) return; const previous = a2QuizHistory[lessonId]; const next = {...a2QuizHistory,[lessonId]:{choice,correct:choice===answer,attempts:(previous?.attempts || 0)+1}}; setA2QuizHistory(next); try { window.localStorage.setItem('vazhyar-a2-quiz',JSON.stringify(next)) } catch { /* local storage may be unavailable */ } setA2Checked(true) }
 
   if (interactiveA0) return <div className="course-library"><div className="cl-back-row"><button className="cl-back" onClick={() => setInteractiveA0(false)}><ArrowRight size={16}/>{t('بازگشت به مسیر یادگیری','Back to learning path')}</button><span className="cl-breadcrumb">A0 · {t('شروع از صفر','Start from zero')}</span></div><A0Course rtl={rtl}/></div>
+
+  if (selectedLesson && authoredSampleLessons[selectedLesson.id]) return <AuthoredLesson lesson={authoredSampleLessons[selectedLesson.id]} rtl={rtl} onBack={() => setSelectedLesson(null)} />
 
   if (selectedLesson) return <div className="course-library">
     <div className="cl-back-row"><button className="cl-back" onClick={() => setSelectedLesson(null)}><ArrowRight size={16}/>{t('بازگشت به فهرست درس‌ها','Back to all lessons')}</button><span className="cl-breadcrumb">{selectedLesson.level} / {selectedLesson.unitTitle}</span></div>
