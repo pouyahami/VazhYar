@@ -33,9 +33,9 @@ const lessonKey = 'vazhyar-a0-progress-v1'
 type Progress = { completed: string[]; best: Record<string,number>; attempts?: Record<string,number>; lastCorrect?: Record<string,boolean> }
 type ReviewEntry = { next: number; interval: number; rating: number }
 const reviewKey = 'vazhyar-a0-review-v1'
-export default function A0Course({rtl}:{rtl:boolean}) {
- const [unitIndex,setUnitIndex]=useState(0)
- const [lessonIndex,setLessonIndex]=useState(0)
+export default function A0Course({rtl,initialUnitIndex=0,initialLessonIndex=0}:{rtl:boolean;initialUnitIndex?:number;initialLessonIndex?:number}) {
+ const [unitIndex,setUnitIndex]=useState(Math.min(Math.max(initialUnitIndex,0),curriculum.length-1))
+ const [lessonIndex,setLessonIndex]=useState(Math.min(Math.max(initialLessonIndex,0),3))
  const [showAllUnits,setShowAllUnits]=useState(false)
  const [tab,setTab]=useState<'learn'|'words'|'listen'|'speak'|'read'|'practice'|'review'>('learn')
  const [answers,setAnswers]=useState<Record<number,number>>({})
