@@ -24,6 +24,7 @@ export default function AuthoredLesson({lesson,rtl,onBack}:Props) {
   const [voiceError,setVoiceError]=useState("")
   const [recognition,setRecognition]=useState<Recognition|null>(null)
   const [hydrated,setHydrated]=useState(false)
+  const [activeStage,setActiveStage]=useState("learn")
 
   useEffect(()=>{
     try {
@@ -63,16 +64,34 @@ export default function AuthoredLesson({lesson,rtl,onBack}:Props) {
   const score=lesson.questions.reduce((sum,q,i)=>sum+(checked[i]&&answers[i]===q.answer?1:0),0)
   const checkedCount=Object.values(checked).filter(Boolean).length
   const completedChecks=checks.filter(Boolean).length
+  const stages=[
+    {key:"learn",title:t("یادگیری","Learn"),hint:t("آموزش و مثال‌ها","Explanation & examples")},
+    ...(lesson.alphabet?[{key:"alphabet",title:t("الفبا","Alphabet"),hint:t("۲۶ حرف انگلیسی","The 26 letters")}]:[]),
+    {key:"context",title:t("مکالمه","Dialogue"),hint:t("موقعیت واقعی","Real-life context")},
+    {key:"reading",title:t("خواندن","Reading"),hint:t("درک متن","Read & understand")},
+    {key:"listening",title:t("شنیدن","Listening"),hint:t("تمرین شنیداری","Listening practice")},
+    {key:"quiz",title:t("آزمون","Practice"),hint:t("سنجش یادگیری","Check understanding")},
+    {key:"writing",title:t("نوشتن","Writing"),hint:t("تولید جمله","Produce language")},
+    {key:"speaking",title:t("گفتار","Speaking"),hint:t("تمرین با صدای بلند","Speak aloud")},
+    {key:"mastery",title:t("پایان درس","Finish"),hint:t("خودارزیابی و مرور","Mastery & review")}
+  ]
+  const activeIndex=Math.max(0,stages.findIndex(stage=>stage.key===activeStage))
+  const goStage=(index:number)=>setActiveStage(stages[Math.max(0,Math.min(index,stages.length-1))].key)
 
-  return <div className="authored-lesson" dir={rtl?"rtl":"ltr"}>
+  return <div className="authored-lesson authored-lesson-redesigned" dir={rtl?"rtl":"ltr"}>
     <div className="authored-back-row"><button className="authored-back" onClick={onBack}><ArrowRight size={17}/>{t("بازگشت به فهرست درس‌ها","Back to lessons")}</button><span>{lesson.level} · {t("درس نمونه استاندارد","Authored sample lesson")}</span></div>
     <header className="authored-hero">
       <div className="authored-kicker">{lesson.level} · {t("درس کامل نمونه","Complete sample lesson")}</div>
       <h1>{lesson.title}</h1><p>{lesson.objective}</p>
       <div className="authored-progress"><span>{t("پرسش‌های بررسی‌شده","Questions checked")}</span><b>{checkedCount}/{lesson.questions.length}</b><div><i style={{width:(lesson.questions.length?checkedCount/lesson.questions.length*100:0)+"%"}}/></div></div>
     </header>
+    <nav className="authored-stepper" aria-label={t("مراحل درس","Lesson steps")}>
+      <div className="authored-stepper-top"><div><small>{t("مرحله","STEP")} {activeIndex+1} {t("از","OF")} {stages.length}</small><strong>{stages[activeIndex].title}</strong><span>{stages[activeIndex].hint}</span></div><b>{Math.round((activeIndex+1)/stages.length*100)}%</b></div>
+      <div className="authored-step-track"><i style={{width:((activeIndex+1)/stages.length*100)+"%"}}/></div>
+      <div className="authored-step-list">{stages.map((stage,index)=><button type="button" key={stage.key} className={index===activeIndex?"active":index<activeIndex?"done":""} onClick={()=>goStage(index)}><span>{index<activeIndex?"✓":index+1}</span><b>{stage.title}</b></button>)}</div>
+    </nav>
 
-    {lesson.alphabet&&<section className="authored-section">
+    {lesson.alphabet&&activeStage==="alphabet"&&<section className="authored-section authored-stage-panel">
       <div className="authored-section-heading"><BookOpen/><div><small>{t("مرجع دیداری","Visual reference")}</small><h2>{t("الفبای کامل انگلیسی","The English alphabet")}</h2></div></div>
       <p>{t("هر کارت را بررسی کن. حرف بزرگ و کوچک یک حرف هستند. برای شنیدن نام حرف و واژه نمونه روی پخش بزن.","Review each card. Uppercase and lowercase are the same letter. Press play to hear its name and sample word.")}</p>
       <div className="authored-alphabet-grid">{lesson.alphabet.map(item=><div className="authored-letter" key={item.upper}>
@@ -81,32 +100,32 @@ export default function AuthoredLesson({lesson,rtl,onBack}:Props) {
       </div>)}</div>
     </section>}
 
-    <section className="authored-section">
+    {activeStage==="learn"&&<section className="authored-section">
       <div className="authored-section-heading"><BookOpen/><div><small>01 · {t("یادگیری","Learn")}</small><h2>{t("آموزش مفهومی","Understand the lesson")}</h2></div></div>
       {lesson.explanation.map((p,i)=><p key={i}>{p}</p>)}
       <div className="authored-pattern"><small>{t("الگوی کلیدی","Key pattern")}</small><strong dir="ltr">{lesson.pattern}</strong></div>
       <div className="authored-error"><b>{t("خطای رایج فارسی‌زبان‌ها","Common Persian-speaker error")}</b><p>{lesson.commonError}</p></div>
       <div className="authored-examples">{lesson.examples.map((x,i)=><div key={i}><strong dir="ltr">{x.en}</strong><span>{x.fa}</span><button onClick={()=>speak(x.en)} aria-label={t("شنیدن مثال","Play example")}><Volume2 size={15}/></button></div>)}</div>
-    </section>
+    </section>}
 
-    <section className="authored-section">
+    {activeStage==="context"&&<section className="authored-section">
       <div className="authored-section-heading"><Headphones/><div><small>02 · {t("موقعیت واقعی","Real-life context")}</small><h2>{lesson.situation}</h2></div></div>
       <div className="authored-dialogue">{lesson.dialogue.map((line,i)=><div className="authored-dialogue-line" key={i}><b>{line.speaker}</b><div><strong dir="ltr">{line.en}</strong><span>{line.fa}</span></div><button onClick={()=>speak(line.en)} aria-label={t("شنیدن جمله","Play line")}><Volume2 size={15}/></button></div>)}</div>
-    </section>
+    </section>}
 
-    <section className="authored-section">
+    {activeStage==="reading"&&<section className="authored-section">
       <div className="authored-section-heading"><BookOpen/><div><small>03 · {t("درک مطلب","Reading")}</small><h2>{lesson.reading.title}</h2></div></div>
       <p className="authored-reading" dir="ltr">{lesson.reading.text}</p>
       <div className="authored-inline-action"><button onClick={()=>speak(lesson.reading.text)}><Volume2 size={16}/>{t("شنیدن متن با صدای مصنوعی","Listen with synthetic voice")}</button></div>
-    </section>
+    </section>}
 
-    <section className="authored-section">
+    {activeStage==="listening"&&<section className="authored-section">
       <div className="authored-section-heading"><Headphones/><div><small>04 · {t("درک شنیداری","Listening")}</small><h2>{lesson.listening.title}</h2></div></div>
       <p>{lesson.listening.instruction}</p><div className="authored-listening-script" dir="ltr">{lesson.listening.script}</div>
       <div className="authored-inline-action"><button onClick={()=>speak(lesson.listening.script)}><Volume2 size={16}/>{t("پخش متن شنیداری","Play listening script")}</button><span>{t("صوت با موتور گفتار مرورگر تولید می‌شود، فایل ضبط‌شده نیست.","Audio is generated by the browser, not prerecorded.")}</span></div>
-    </section>
+    </section>}
 
-    <section className="authored-section">
+    {activeStage==="quiz"&&<section className="authored-section">
       <div className="authored-section-heading"><Target/><div><small>05 · {t("سنجش درک","Check understanding")}</small><h2>{t("پرسش‌های اختصاصی این درس","Lesson-specific questions")}</h2></div></div>
       {lesson.questions.map((q,i)=><div className="authored-question" key={i}>
         <div className="authored-question-meta">{q.skill==="reading"?t("خواندن","Reading"):q.skill==="listening"?t("شنیدن","Listening"):t("زبان","Language")} · {i+1}</div>
@@ -115,30 +134,36 @@ export default function AuthoredLesson({lesson,rtl,onBack}:Props) {
         {checked[i]&&<div className={answers[i]===q.answer?"authored-feedback correct":"authored-feedback incorrect"}><b>{answers[i]===q.answer?t("پاسخ درست است.","Correct."):t("پاسخ درست: ","Correct answer: ")+q.options[q.answer]}</b><p>{q.feedback}</p></div>}
       </div>)}
       {checkedCount===lesson.questions.length&&<div className="authored-score"><strong>{score}/{lesson.questions.length}</strong><span>{t("پاسخ درست","correct answers")}</span></div>}
-    </section>
+    </section>}
 
-    <section className="authored-section">
+    {activeStage==="writing"&&<section className="authored-section">
       <div className="authored-section-heading"><PenLine/><div><small>06 · {t("تولید زبان","Produce language")}</small><h2>{lesson.production.title}</h2></div></div>
       <p>{lesson.production.prompt}</p><div className="authored-scaffold" dir="ltr">{lesson.production.scaffold}</div>
       <textarea value={draft} onChange={e=>setDraft(e.target.value)} rows={7} placeholder={t("پاسخ خودت را اینجا بنویس…","Write your response here…")}/>
       <div className="authored-inline-action"><span>{t("پیش‌نویس در همین مرورگر ذخیره می‌شود.","Your draft is saved in this browser.")}</span><button onClick={()=>setDraft(lesson.production.model)}>{t("قرار دادن پاسخ نمونه","Insert model answer")}</button></div>
       <details className="authored-model"><summary>{t("نمایش پاسخ پیشنهادی","View suggested answer")}</summary><p dir="ltr">{lesson.production.model}</p></details>
-    </section>
+    </section>}
 
-    <section className="authored-section">
+    {activeStage==="speaking"&&<section className="authored-section">
       <div className="authored-section-heading"><Mic/><div><small>07 · {t("گفتار","Speaking")}</small><h2>{t("تمرین گفتاری فعال","Active speaking task")}</h2></div></div>
       <p>{lesson.speaking.prompt}</p><div className="authored-speaking-model" dir="ltr">{lesson.speaking.model}</div>
       <div className="authored-inline-action"><button onClick={()=>speak(lesson.speaking.model)}><Volume2 size={16}/>{t("شنیدن نمونه","Listen to model")}</button><button onClick={startSpeech} disabled={listening}><Mic size={16}/>{t("شروع تمرین با میکروفون","Start microphone practice")}</button>{listening&&<button onClick={()=>{try{recognition?.stop()}catch{};setListening(false)}}><MicOff size={16}/>{t("توقف","Stop")}</button>}</div>
       {transcript&&<div className="authored-transcript"><b>{t("متن تشخیص‌داده‌شده","Recognised speech")}</b><p dir="ltr">{transcript}</p><small>{t("این متن برای بازبینی است؛ سیستم لهجه یا کیفیت تلفظ را نمره‌گذاری نمی‌کند.","This transcript is for review; accent and pronunciation are not scored.")}</small></div>}
       {voiceError&&<p className="authored-voice-error">{voiceError}</p>}
-    </section>
+    </section>}
 
-    <section className="authored-section authored-mastery">
+    {activeStage==="mastery"&&<section className="authored-section authored-mastery">
       <div className="authored-section-heading"><CheckCircle2/><div><small>08 · {t("خودارزیابی","Self-assessment")}</small><h2>{t("آیا به هدف درس رسیده‌ای؟","Have you achieved the lesson objective?")}</h2></div></div>
       <p>{t("هر مورد را فقط وقتی علامت بزن که بتوانی آن را بدون نگاه‌کردن به آموزش انجام بدهی.","Tick each item only when you can do it without looking at the explanation.")}</p>
       {lesson.mastery.map((item,i)=><label className="authored-mastery-item" key={i}><input type="checkbox" checked={!!checks[i]} onChange={e=>setChecks(c=>c.map((v,j)=>j===i?e.target.checked:v))}/><span>{item}</span></label>)}
       <div className="authored-mastery-summary">{completedChecks}/3 {t("مهارت تأییدشده","skills confirmed")}</div>
-    </section>
-    <section className="authored-section authored-next"><b>{t("مرور پیشنهادی","Suggested review")}</b><p>{t("برای تثبیت یادگیری به موضوع‌های مرتبط برگرد.","Revisit these related topics to reinforce learning.")}</p><div>{lesson.review.map(id=><span key={id}>{id.toUpperCase()}</span>)}</div></section>
+    </section>}
+    {activeStage==="mastery"&&<section className="authored-section authored-next"><b>{t("مرور پیشنهادی","Suggested review")}</b><p>{t("برای تثبیت یادگیری به موضوع‌های مرتبط برگرد.","Revisit these related topics to reinforce learning.")}</p><div>{lesson.review.map(id=><span key={id}>{id.toUpperCase()}</span>)}</div></section>}
+    <div className="authored-stage-navigation">
+      <button type="button" className="authored-stage-prev" onClick={()=>goStage(activeIndex-1)} disabled={activeIndex===0}>{t("مرحله قبل","Previous")}</button>
+      {activeIndex<stages.length-1
+        ? <button type="button" className="authored-stage-next" onClick={()=>goStage(activeIndex+1)}>{t("مرحله بعد","Continue")} <ArrowRight size={16}/></button>
+        : <button type="button" className="authored-stage-next" onClick={onBack}>{t("بازگشت به مسیر یادگیری","Back to learning path")} <CheckCircle2 size={16}/></button>}
+    </div>
   </div>
 }
