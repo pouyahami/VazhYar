@@ -24,27 +24,26 @@ function buildLesson(lesson:typeof curriculumLessons[number],index:number):Autho
     ...( /[A-Za-z].*[.!?]/.test(correct) ? [{en:correct,fa:"نمونه درست برای تمرین ساختار همین درس."}] : [])
   ])
   const readingText=[
-    "Mina is learning English and practising "+topic.toLowerCase()+".",
-    "She studies the key pattern: "+content.pattern+".",
-    "She reads this example: "+first,
-    "Then she writes her own sentences and checks the common mistake."
+    "Mina is learning English. Today, she is practising a new language pattern.",
+    "She studies the key pattern and reads this example: "+first,
+    "Then she writes two more sentences of her own and checks her work."
   ].join(" ")
   const dialogue=[
     {speaker:"Teacher",en:"What are you practising today?",fa:"امروز چه چیزی را تمرین می‌کنی؟"},
-    {speaker:"Learner",en:"I’m practising "+topic.toLowerCase()+".",fa:"دارم "+topic+" را تمرین می‌کنم."},
+    {speaker:"Learner",en:"I’m practising this language point.",fa:"دارم این نکته زبانی را تمرین می‌کنم."},
     {speaker:"Teacher",en:"Can you give me an example?",fa:"می‌توانی یک مثال بزنی؟"},
     {speaker:"Learner",en:first,fa:content.translation}
   ]
   const listeningScript=dialogue.map(line=>line.speaker+": "+line.en).join(" ")
   const questions=[
     {skill:"language",prompt:content.question,options:[...content.options],answer:content.answer,feedback:content.feedback},
-    {skill:"reading",prompt:"What is Mina practising in the reading text?",options:[topic,"A different subject","A new language"],answer:0,feedback:"در متن گفته شده Mina is practising "+topic.toLowerCase()+"؛ بنابراین گزینه اول درست است."}
+    {skill:"reading",prompt:"What does Mina do after reading the example?",options:["She writes two sentences of her own.","She leaves the class.","She changes the subject."],answer:0,feedback:"در متن آمده است: Then she writes two more sentences of her own."}
   ]
   const nextId=curriculumLessons.filter(item=>item.level==="A1")[Math.min(index+1,39)]?.id
   const previousId=curriculumLessons.filter(item=>item.level==="A1")[Math.max(index-1,0)]?.id
   return {
     id:lesson.id,level:"A1",title:topic,
-    objective:"در پایان درس می‌توانی "+lesson.detail.charAt(0).toLowerCase()+lesson.detail.slice(1),
+    objective:"هدف این درس: "+lesson.detail,
     explanation:[
       ...content.explain,
       "برای استفاده واقعی از این نکته، ابتدا فاعل و زمان یا موقعیت جمله را مشخص کن؛ سپس الگوی بالا را انتخاب و جمله را با صدای بلند بخوان. در پایان یک مثال تازه از زندگی خودت بساز."
