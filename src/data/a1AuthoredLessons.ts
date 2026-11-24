@@ -24,26 +24,27 @@ function buildLesson(lesson:typeof curriculumLessons[number],index:number):Autho
     ...( /[A-Za-z].*[.!?]/.test(correct) ? [{en:correct,fa:"نمونه درست برای تمرین ساختار همین درس."}] : [])
   ])
   const readingText=[
-    "Mina is learning English. Today, she is practising a new language pattern.",
-    "She studies the key pattern and reads this example: "+first,
-    "Then she writes two more sentences of her own and checks her work."
+    "Mina is talking about a familiar situation.",
+    first,
+    second,
+    "She reads both sentences again and notices how the language pattern helps her express the meaning clearly."
   ].join(" ")
   const dialogue=[
-    {speaker:"Teacher",en:"What are you practising today?",fa:"امروز چه چیزی را تمرین می‌کنی؟"},
-    {speaker:"Learner",en:"I’m practising this language point.",fa:"دارم این نکته زبانی را تمرین می‌کنم."},
     {speaker:"Teacher",en:"Can you give me an example?",fa:"می‌توانی یک مثال بزنی؟"},
-    {speaker:"Learner",en:first,fa:content.translation}
+    {speaker:"Learner",en:first,fa:content.translation},
+    {speaker:"Teacher",en:"Can you give me one more?",fa:"می‌توانی یک مثال دیگر هم بزنی؟"},
+    {speaker:"Learner",en:second,fa:"نمونه دوم برای نشان‌دادن همین ساختار در بافتی دیگر."}
   ]
   const listeningScript=dialogue.map(line=>line.speaker+": "+line.en).join(" ")
   const questions=[
     {skill:"language",prompt:content.question,options:[...content.options],answer:content.answer,feedback:content.feedback},
-    {skill:"reading",prompt:"What does Mina do after reading the example?",options:["She writes two sentences of her own.","She leaves the class.","She changes the subject."],answer:0,feedback:"در متن آمده است: Then she writes two more sentences of her own."}
+    {skill:"reading",prompt:"What does Mina notice when she reads the two sentences again?",options:["How the language pattern expresses meaning","The colour of the sentences","The number of pages in the book"],answer:0,feedback:"متن می‌گوید Mina notices how the language pattern helps her express the meaning clearly."}
   ]
   const nextId=curriculumLessons.filter(item=>item.level==="A1")[Math.min(index+1,39)]?.id
   const previousId=curriculumLessons.filter(item=>item.level==="A1")[Math.max(index-1,0)]?.id
   return {
     id:lesson.id,level:"A1",title:topic,
-    objective:"هدف این درس: "+lesson.detail,
+    objective:"خروجی مورد انتظار: "+lesson.detail,
     explanation:[
       ...content.explain,
       "برای استفاده واقعی از این نکته، ابتدا فاعل و زمان یا موقعیت جمله را مشخص کن؛ سپس الگوی بالا را انتخاب و جمله را با صدای بلند بخوان. در پایان یک مثال تازه از زندگی خودت بساز."
