@@ -100,3 +100,32 @@
  .authored-lesson-redesigned .authored-section>p{font-size:13px}
  .authored-lesson-redesigned .authored-stage-navigation button{min-width:0}
 }
+
+
+/* A0 alphabet is taught in small, selectable groups rather than a 26-card wall */
+.authored-alphabet-groups{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 12px}
+.authored-alphabet-groups button{padding:8px 12px;border:1px solid var(--border,#e3e6ef);border-radius:9px;background:var(--surface,#fff);color:var(--muted,#737b8e);font:700 11px Inter;cursor:pointer}
+.authored-alphabet-groups button.active{border-color:#7455e8;background:rgba(116,85,232,.09);color:#6848d8}
+.authored-lesson-redesigned .authored-alphabet-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;direction:ltr}
+.authored-lesson-redesigned .authored-letter{min-height:100px;display:grid;justify-items:center;align-content:center;gap:6px;padding:12px;border:1px solid var(--border,#e3e6ef);border-radius:14px;cursor:pointer;color:var(--text,#1c2333)}
+.authored-lesson-redesigned .authored-letter.selected{border:2px solid #7455e8;background:rgba(116,85,232,.08)}
+.authored-lesson-redesigned .authored-letter-pair{display:flex;direction:ltr;align-items:baseline;gap:9px;line-height:1}
+.authored-lesson-redesigned .authored-letter-pair b{font:900 31px Inter}
+.authored-lesson-redesigned .authored-letter-pair span{font:700 22px Inter;color:var(--muted,#737b8e)}
+.authored-lesson-redesigned .authored-letter>small{font-size:10px;color:var(--muted,#737b8e)}
+.authored-selected-letter{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(130px,.6fr);gap:18px;align-items:center;padding:18px;border:1px solid var(--border,#e3e6ef);border-radius:16px;background:var(--surface,#fff)}
+.authored-selected-glyph{display:grid;place-items:center;min-width:92px;min-height:105px;border-radius:14px;background:rgba(116,85,232,.09);color:#7455e8}
+.authored-selected-glyph b{font:900 48px Inter}.authored-selected-glyph span{font:700 24px Inter}
+.authored-selected-letter>div:not(.authored-selected-glyph){display:grid;gap:6px}
+.authored-selected-letter small{font-size:9px;color:var(--muted,#737b8e);font-weight:800}
+.authored-selected-letter strong,.authored-selected-letter>div>b{font-size:14px;color:var(--text,#1c2333)}
+.authored-selected-letter span{font-size:11px;color:var(--muted,#737b8e)}
+.authored-selected-letter button{display:inline-flex;align-items:center;gap:7px;justify-self:start;padding:8px 11px;border:1px solid var(--border,#e3e6ef);border-radius:9px;background:var(--surface,#fff);color:#7455e8;font-size:11px;cursor:pointer}
+@media(max-width:600px){
+ .authored-lesson-redesigned .authored-alphabet-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ .authored-lesson-redesigned .authored-letter{min-height:78px;padding:8px 3px}
+ .authored-lesson-redesigned .authored-letter-pair b{font-size:25px}
+ .authored-lesson-redesigned .authored-letter-pair span{font-size:18px}
+ .authored-selected-letter{grid-template-columns:auto minmax(0,1fr)}
+ .authored-selected-letter>div:last-child{grid-column:1/-1}
+}
