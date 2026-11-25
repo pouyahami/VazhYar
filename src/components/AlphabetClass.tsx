@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { CheckCircle2, Award, Volume2 , BookOpen, Ear, ArrowLeftRight, RotateCcw } from 'lucide-react'
+import { Award, Volume2, Ear, RotateCcw } from 'lucide-react'
 
 type Letter = { upper:string; lower:string; name:string; ipa:string; sound:string; word:string; meaning:string; tip:string }
 const letters: Letter[] = [
@@ -32,7 +32,6 @@ const letters: Letter[] = [
 ]
 export default function AlphabetClass({rtl,speak}:{rtl:boolean;speak:(text:string)=>void}) {
  const [selected,setSelected]=useState(0)
- const [mode,setMode]=useState<'letters'|'write'|'quiz'>('letters')
  const [typed,setTyped]=useState('')
  const [checked,setChecked]=useState(false)
  const [quizIndex,setQuizIndex]=useState(0)
@@ -41,7 +40,6 @@ export default function AlphabetClass({rtl,speak}:{rtl:boolean;speak:(text:strin
  const current=letters[selected]
  const quiz=letters[quizIndex]
  const options=useMemo(()=>[quiz,letters[(quizIndex+4)%26],letters[(quizIndex+11)%26],letters[(quizIndex+19)%26]].sort((a,b)=>a.upper.localeCompare(b.upper)),[quizIndex])
- const t=(fa:string,en:string)=>rtl?fa:en
  const nextQuiz=()=>{setQuizIndex(i=>(i+7)%26);setQuizAnswer('');setQuizChecked(false)}
  const [stage,setStage]=useState<'intro'|'letters'|'sounds'|'practice'|'write'|'finish'>('intro')
  const groupStart=Math.floor(selected/5)*5
