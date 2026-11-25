@@ -125,3 +125,14 @@
 .cl-a2-writing-task textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:110px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;font-size:13px;line-height:1.9}
 .cl-a2-writing-task small{font-size:10px;color:var(--muted)}
 @media(max-width:560px){.cl-a2-stepper{padding:13px}.cl-a2-stepper-list button{min-width:78px;padding:8px}.cl-a2-stepper-footer button{flex:1;justify-content:center}}
+
+
+.cl-generic-lesson{display:grid;gap:14px;margin-top:20px;padding:18px 22px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.cl-generic-lesson .cl-teaching-section{padding:22px 0}
+.cl-generic-lesson .cl-teaching-section:first-of-type{border-top:0}
+.cl-inline-hint{padding:13px 15px;border-inline-start:3px solid var(--purple);border-radius:10px;background:var(--surface2);font-size:12px;line-height:1.9;color:var(--muted)}
+.cl-generic-writing{width:100%;box-sizing:border-box;resize:vertical;min-height:130px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font:inherit;font-size:13px;line-height:2}
+.cl-generic-draft-note{font-size:10px;color:var(--muted);line-height:1.8}
+.cl-generic-check{display:flex;align-items:flex-start;gap:10px;padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--bg);font-size:12px;line-height:1.8;cursor:pointer}
+.cl-generic-check input{margin-top:4px;accent-color:var(--purple)}
+@media(max-width:760px){.cl-generic-lesson{padding:13px}.cl-generic-lesson .cl-teaching-section{padding:18px 0}}
