@@ -25,6 +25,7 @@ export default function AuthoredLesson({lesson,rtl,onBack}:Props) {
   const [recognition,setRecognition]=useState<Recognition|null>(null)
   const [hydrated,setHydrated]=useState(false)
   const [activeStage,setActiveStage]=useState("learn")
+  const [selectedAlphabetIndex,setSelectedAlphabetIndex]=useState(0)
 
   useEffect(()=>{
     try {
@@ -64,7 +65,14 @@ export default function AuthoredLesson({lesson,rtl,onBack}:Props) {
   const score=lesson.questions.reduce((sum,q,i)=>sum+(checked[i]&&answers[i]===q.answer?1:0),0)
   const checkedCount=Object.values(checked).filter(Boolean).length
   const completedChecks=checks.filter(Boolean).length
-  const stages=[
+  const stages=lesson.level==="A0"&&lesson.alphabet?[
+    {key:"learn",title:t("شروع درس","Start"),hint:t("هدف و نکته‌های ساده","Goal & simple ideas")},
+    {key:"alphabet",title:t("شناخت حروف","Letters"),hint:t("گروه‌های کوچک حروف","Small letter groups")},
+    {key:"listening",title:t("گوش دادن","Listen"),hint:t("شنیدن و تکرار","Hear & repeat")},
+    {key:"quiz",title:t("تمرین","Practice"),hint:t("یادآوری فعال","Active recall")},
+    {key:"writing",title:t("نوشتن","Write"),hint:t("تمرین دست‌ورزی","Write it yourself")},
+    {key:"mastery",title:t("جمع‌بندی","Finish"),hint:t("بررسی یادگیری","Check your learning")}
+  ]:[
     {key:"learn",title:t("یادگیری","Learn"),hint:t("آموزش و مثال‌ها","Explanation & examples")},
     ...(lesson.alphabet?[{key:"alphabet",title:t("الفبا","Alphabet"),hint:t("۲۶ حرف انگلیسی","The 26 letters")}]:[]),
     {key:"context",title:t("مکالمه","Dialogue"),hint:t("موقعیت واقعی","Real-life context")},
@@ -75,6 +83,9 @@ export default function AuthoredLesson({lesson,rtl,onBack}:Props) {
     {key:"speaking",title:t("گفتار","Speaking"),hint:t("تمرین با صدای بلند","Speak aloud")},
     {key:"mastery",title:t("پایان درس","Finish"),hint:t("خودارزیابی و مرور","Mastery & review")}
   ]
+  const alphabetGroupStart=Math.floor(selectedAlphabetIndex/5)*5
+  const visibleAlphabet=(lesson.alphabet||[]).slice(alphabetGroupStart,alphabetGroupStart+5)
+  const selectedLetter=lesson.alphabet?.[selectedAlphabetIndex]
   const activeIndex=Math.max(0,stages.findIndex(stage=>stage.key===activeStage))
   const goStage=(index:number)=>setActiveStage(stages[Math.max(0,Math.min(index,stages.length-1))].key)
 
@@ -93,11 +104,12 @@ export default function AuthoredLesson({lesson,rtl,onBack}:Props) {
 
     {lesson.alphabet&&activeStage==="alphabet"&&<section className="authored-section authored-stage-panel">
       <div className="authored-section-heading"><BookOpen/><div><small>{t("مرجع دیداری","Visual reference")}</small><h2>{t("الفبای کامل انگلیسی","The English alphabet")}</h2></div></div>
-      <p>{t("هر کارت را بررسی کن. حرف بزرگ و کوچک یک حرف هستند. برای شنیدن نام حرف و واژه نمونه روی پخش بزن.","Review each card. Uppercase and lowercase are the same letter. Press play to hear its name and sample word.")}</p>
-      <div className="authored-alphabet-grid">{lesson.alphabet.map(item=><div className="authored-letter" key={item.upper}>
-        <div className="authored-letter-pair"><b>{item.upper}</b><span>{item.lower}</span></div><strong>{item.name}</strong><small>{item.sound}</small><b dir="ltr">{item.word}</b><small>{item.meaning}</small>
-        <button onClick={()=>speak(item.name+". "+item.word)} aria-label={"Play "+item.upper}><Volume2 size={15}/></button>
-      </div>)}</div>
+      <p>{t("لازم نیست ۲۶ حرف را یک‌جا حفظ کنی. هر بار فقط یک گروه کوچک را ببین؛ روی حرف بزن تا نام، صدای نمونه و یک کلمه را جداگانه یاد بگیری.","You do not need to memorise all 26 letters at once. Study one small group at a time; select a letter to learn its name, sound and one example word.")}</p>
+      <div className="authored-alphabet-groups" dir="ltr">{Array.from({length:6},(_,i)=><button type="button" key={i} className={alphabetGroupStart===i*5?"active":""} onClick={()=>setSelectedAlphabetIndex(Math.min(i*5,25))}>{String.fromCharCode(65+i*5)}–{String.fromCharCode(65+Math.min(i*5+4,25))}</button>)}</div>
+      <div className="authored-alphabet-grid" dir="ltr">{visibleAlphabet.map(item=><button type="button" className={"authored-letter "+(selectedLetter?.upper===item.upper?"selected":"")} key={item.upper} onClick={()=>setSelectedAlphabetIndex((lesson.alphabet||[]).findIndex(x=>x.upper===item.upper))}>
+        <span className="authored-letter-pair"><b>{item.upper}</b><span>{item.lower}</span></span><small>{item.name}</small>
+      </button>)}</div>
+      {selectedLetter&&<div className="authored-selected-letter" dir="ltr"><div className="authored-selected-glyph"><b>{selectedLetter.upper}</b><span>{selectedLetter.lower}</span></div><div><small>{t("نام حرف","LETTER NAME")}</small><strong>{selectedLetter.name}</strong><small>{t("صدای رایج","COMMON SOUND")}</small><b>{selectedLetter.sound}</b></div><div><small>{t("کلمه نمونه","EXAMPLE WORD")}</small><strong>{selectedLetter.word}</strong><span>{selectedLetter.meaning}</span><button onClick={()=>speak(selectedLetter.name+". "+selectedLetter.word)}><Volume2 size={15}/>{t("شنیدن","Listen")}</button></div></div>
     </section>}
 
     {activeStage==="learn"&&<section className="authored-section">
