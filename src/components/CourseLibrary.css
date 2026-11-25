@@ -52,3 +52,55 @@
 @media(max-width:560px){.cl-a2-audio-example{align-items:stretch}.cl-a2-audio-example>.cl-example{min-width:100%}.cl-a2-audio-example>.cl-a2-audio-button{width:100%}.cl-a2-record-actions button{flex:1;justify-content:center}.cl-a2-quiz-actions>*{flex:1;justify-content:center}}
 
 .cl-a1-lesson .cl-a2-speaking-target>p{line-height:1.9}.cl-a1-lesson .cl-a2-history{padding:9px 11px;border-radius:9px;background:var(--surface);border:1px solid var(--line)}
+
+
+/* Unified lesson experience for A1, A2 and the remaining CEFR levels */
+.course-library{width:min(1320px,100%);padding:24px clamp(12px,2.4vw,32px) 60px}
+.cl-lesson-detail{max-width:1120px;padding:clamp(20px,3.4vw,40px);border-radius:22px;background:var(--surface);box-shadow:0 12px 38px rgba(28,30,60,.055)}
+.cl-lesson-top{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.cl-lesson-number{padding:7px 10px;border-radius:9px;background:var(--surface2);color:var(--purple)}
+.cl-lesson-detail>.cl-eyebrow{margin-top:24px}
+.cl-lesson-detail h1{font-size:clamp(25px,3.2vw,36px);line-height:1.45;margin:9px 0}
+.cl-lesson-lead{max-width:900px;font-size:14px;line-height:2.1;color:var(--muted)}
+.cl-detail-grid{gap:14px;margin:24px 0}
+.cl-detail-card{padding:19px;border-radius:15px;background:var(--bg)}
+.cl-detail-card>span{font-size:12px}
+.cl-detail-card p{font-size:12px;line-height:2}
+.cl-teaching-section{padding:22px 0;border-top:1px solid var(--line)}
+.cl-section-title{gap:11px}
+.cl-section-title h2{font-size:16px}
+.cl-teaching-section>p{font-size:13px;line-height:2.1;color:var(--text)}
+.cl-example{gap:10px;padding:18px;border-radius:14px}
+.cl-example small{font-size:10px}
+.cl-example b{font-size:15px;line-height:1.9}
+.cl-practice-prompt{padding:16px 18px;border-radius:12px;font-size:12px;line-height:2}
+.cl-a1-lesson,.cl-a2-lesson{gap:0;margin-top:22px;padding:0 22px 8px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.cl-a1-lesson .cl-teaching-section,.cl-a2-lesson .cl-teaching-section{padding:24px 0}
+.cl-a1-lesson .cl-teaching-section:first-child,.cl-a2-lesson .cl-teaching-section:first-child{border-top:0}
+.cl-a1-lesson .cl-section-title h2,.cl-a2-lesson .cl-section-title h2{font-size:16px}
+.cl-a1-lesson .cl-teaching-section>p,.cl-a2-lesson .cl-teaching-section>p{font-size:13px;line-height:2.1}
+.cl-a1-lesson .cl-example,.cl-a2-lesson .cl-example{margin-top:12px}
+.cl-a1-lesson .cl-a1-error{padding:16px 18px}
+.cl-a1-lesson .cl-a1-error p{font-size:13px;line-height:2}
+.cl-a1-lesson .cl-a1-options button,.cl-a2-lesson .cl-a1-options button{min-height:50px;padding:13px 15px;font-size:13px;border-radius:12px}
+.cl-a1-lesson .cl-a1-feedback,.cl-a2-lesson .cl-a1-feedback{padding:15px 17px;border-radius:12px}
+.cl-a1-lesson .cl-a1-feedback p,.cl-a2-lesson .cl-a1-feedback p{font-size:13px;line-height:2}
+.cl-a2-speaking-target{padding:18px;border-radius:14px}
+.cl-a2-speaking-target>b{font-size:16px;line-height:2}
+.cl-a2-speaking-target>p{font-size:13px;line-height:2}
+.cl-a2-record-actions button,.cl-a2-audio-button,.cl-a2-retry{min-height:44px;padding:10px 15px;border-radius:11px;font-size:12px}
+.cl-a2-transcript{padding:16px;border-radius:13px}
+.cl-a2-transcript>p{font-size:15px;line-height:2}
+.cl-a2-selfcheck li{padding:14px 16px;font-size:13px;line-height:2;border-radius:12px}
+.cl-detail-footer{margin-top:26px;padding-top:20px}
+.cl-detail-footer>span{font-size:11px}
+.cl-detail-footer button{min-height:44px;padding:11px 17px;font-size:12px;border-radius:11px}
+@media(max-width:760px){
+ .course-library{padding:15px 10px 38px}
+ .cl-lesson-detail{padding:18px 15px;border-radius:16px}
+ .cl-lesson-detail h1{font-size:24px}
+ .cl-lesson-lead{font-size:13px}
+ .cl-a1-lesson,.cl-a2-lesson{padding:0 14px 6px;margin-top:16px}
+ .cl-a1-lesson .cl-teaching-section,.cl-a2-lesson .cl-teaching-section{padding:19px 0}
+ .cl-teaching-section>p{font-size:12px}
+}
