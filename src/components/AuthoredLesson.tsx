@@ -105,7 +105,7 @@ export default function AuthoredLesson({lesson,rtl,onBack}:Props) {
     {lesson.alphabet&&activeStage==="alphabet"&&<section className="authored-section authored-stage-panel">
       <div className="authored-section-heading"><BookOpen/><div><small>{t("مرجع دیداری","Visual reference")}</small><h2>{t("الفبای کامل انگلیسی","The English alphabet")}</h2></div></div>
       <p>{t("لازم نیست ۲۶ حرف را یک‌جا حفظ کنی. هر بار فقط یک گروه کوچک را ببین؛ روی حرف بزن تا نام، صدای نمونه و یک کلمه را جداگانه یاد بگیری.","You do not need to memorise all 26 letters at once. Study one small group at a time; select a letter to learn its name, sound and one example word.")}</p>
-      <div className="authored-alphabet-groups" dir="ltr">{Array.from({length:6},(_,i)=><button type="button" key={i} className={alphabetGroupStart===i*5?"active":""} onClick={()=>setSelectedAlphabetIndex(Math.min(i*5,25))}>{String.fromCharCode(65+i*5)}–{String.fromCharCode(65+Math.min(i*5+4,25))}</button>)}</div>
+      <div className="authored-alphabet-groups" dir="ltr">{Array.from({length:6},(_,i)=><button type="button" key={i} className={alphabetGroupStart===i*5?"active":""} onClick={()=>setSelectedAlphabetIndex(Math.min(i*5,25))}>{i===5?"Z":String.fromCharCode(65+i*5)+"–"+String.fromCharCode(65+Math.min(i*5+4,25))}</button>)}</div>
       <div className="authored-alphabet-grid" dir="ltr">{visibleAlphabet.map(item=><button type="button" className={"authored-letter "+(selectedLetter?.upper===item.upper?"selected":"")} key={item.upper} onClick={()=>setSelectedAlphabetIndex((lesson.alphabet||[]).findIndex(x=>x.upper===item.upper))}>
         <span className="authored-letter-pair"><b>{item.upper}</b><span>{item.lower}</span></span><small>{item.name}</small>
       </button>)}</div>
