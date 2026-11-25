@@ -104,3 +104,24 @@
  .cl-a1-lesson .cl-teaching-section,.cl-a2-lesson .cl-teaching-section{padding:19px 0}
  .cl-teaching-section>p{font-size:12px}
 }
+
+
+.cl-a2-stepper{padding:17px 18px;margin:0 0 18px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.cl-a2-stepper-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.cl-a2-stepper-head small{font-size:10px;font-weight:900;color:var(--purple)}
+.cl-a2-stepper-head b{font-size:11px;color:var(--muted)}
+.cl-a2-stepper-list{display:flex;gap:7px;overflow-x:auto;padding-bottom:3px}
+.cl-a2-stepper-list button{display:flex;align-items:center;justify-content:center;gap:7px;flex:1 0 auto;min-width:90px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted);font:inherit;cursor:pointer}
+.cl-a2-stepper-list button span{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--surface2);font:800 10px Inter}
+.cl-a2-stepper-list button b{font-size:11px;white-space:nowrap}
+.cl-a2-stepper-list button.active{border-color:var(--purple);background:var(--surface2);color:var(--purple)}
+.cl-a2-stepper-list button.active span,.cl-a2-stepper-list button.done span{background:var(--purple);color:#fff}
+.cl-a2-stepper-footer{display:flex;justify-content:space-between;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.cl-a2-stepper-footer button{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:9px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.cl-a2-stepper-footer button:last-child{border-color:var(--purple);background:var(--purple);color:#fff}
+.cl-a2-stepper-footer button:disabled{opacity:.35;cursor:not-allowed}
+.cl-a2-writing-task{display:grid;gap:9px;margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.cl-a2-writing-task label{display:grid;gap:9px;font-size:12px;font-weight:800}
+.cl-a2-writing-task textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:110px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;font-size:13px;line-height:1.9}
+.cl-a2-writing-task small{font-size:10px;color:var(--muted)}
+@media(max-width:560px){.cl-a2-stepper{padding:13px}.cl-a2-stepper-list button{min-width:78px;padding:8px}.cl-a2-stepper-footer button{flex:1;justify-content:center}}
