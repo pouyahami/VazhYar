@@ -63,3 +63,40 @@
  .authored-lesson-redesigned .authored-section{padding:17px;border-radius:15px}
  .authored-stage-navigation button{flex:1}
 }
+
+
+/* Premium, calmer teaching canvas shared by authored A1+ lessons */
+.authored-lesson-redesigned{max-width:1160px;padding:12px clamp(12px,2vw,26px) 54px}
+.authored-lesson-redesigned .authored-back-row{margin-bottom:18px}
+.authored-lesson-redesigned .authored-back{min-height:40px;padding:9px 14px;border-radius:11px;font-size:12px}
+.authored-lesson-redesigned .authored-hero{position:relative;overflow:hidden;padding:clamp(24px,4vw,42px);border-radius:24px;background:radial-gradient(circle at 92% 10%,rgba(116,85,232,.16),transparent 32%),linear-gradient(135deg,rgba(116,85,232,.10),rgba(60,137,205,.055));box-shadow:0 12px 34px rgba(28,30,60,.045)}
+.authored-lesson-redesigned .authored-kicker{font-size:11px;letter-spacing:.05em}
+.authored-lesson-redesigned .authored-hero h1{font-size:clamp(26px,3.4vw,38px);line-height:1.5}
+.authored-lesson-redesigned .authored-hero>p{font-size:14px;line-height:2.15;color:var(--text,#1c2333)}
+.authored-lesson-redesigned .authored-progress{max-width:650px;margin-top:25px}
+.authored-lesson-redesigned .authored-stepper{padding:20px;border-radius:18px}
+.authored-lesson-redesigned .authored-step-list button{min-height:43px}
+.authored-lesson-redesigned .authored-section{padding:clamp(20px,3vw,32px);border-radius:20px;box-shadow:0 8px 28px rgba(28,30,60,.04)}
+.authored-lesson-redesigned .authored-section-heading{gap:14px}
+.authored-lesson-redesigned .authored-section-heading>svg{width:25px;height:25px}
+.authored-lesson-redesigned .authored-section-heading h2{font-size:clamp(19px,2.2vw,23px);line-height:1.6}
+.authored-lesson-redesigned .authored-section>p{font-size:14px;line-height:2.2}
+.authored-lesson-redesigned .authored-pattern,.authored-lesson-redesigned .authored-error{padding:17px 19px;border-radius:14px}
+.authored-lesson-redesigned .authored-examples>div{padding:15px 13px;border-radius:12px}
+.authored-lesson-redesigned .authored-examples strong{font-size:16px}
+.authored-lesson-redesigned .authored-dialogue{padding:18px;border-radius:15px}
+.authored-lesson-redesigned .authored-dialogue-line{padding:14px 4px}
+.authored-lesson-redesigned .authored-dialogue-line strong{font-size:15px;line-height:1.9}
+.authored-lesson-redesigned .authored-dialogue-line span{font-size:12px;line-height:1.9}
+.authored-lesson-redesigned .authored-question{padding:18px;border-radius:15px}
+.authored-lesson-redesigned .authored-question h3{font-size:15px;line-height:2}
+.authored-lesson-redesigned .authored-options button{min-height:46px;padding:12px 14px;font-size:13px}
+.authored-lesson-redesigned textarea{min-height:150px;padding:14px;border-radius:13px;font-size:14px;line-height:2}
+.authored-lesson-redesigned .authored-stage-navigation button{min-width:130px;min-height:48px;font-size:13px}
+@media(max-width:700px){
+ .authored-lesson-redesigned{padding:8px 10px 32px}
+ .authored-lesson-redesigned .authored-hero{padding:21px 18px;border-radius:17px}
+ .authored-lesson-redesigned .authored-section{padding:18px 15px;border-radius:16px}
+ .authored-lesson-redesigned .authored-section>p{font-size:13px}
+ .authored-lesson-redesigned .authored-stage-navigation button{min-width:0}
+}
