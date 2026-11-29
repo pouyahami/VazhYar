@@ -679,3 +679,24 @@ input,select,textarea{accent-color:var(--purple)}
  .content-section{padding-block:58px}
  .footer-inner{padding-block:24px}
 }
+
+/* Final shell refinement: keep learner navigation focused and avoid double menus */
+.workspace-mode .topbar{height:58px}
+.workspace-mode .topbar .brand,.workspace-mode .topbar .public-nav{display:none}
+.workspace-mode .topbar-inner{justify-content:flex-end}
+.workspace-mode .top-actions>.text-button,.workspace-mode .top-actions>.primary-button{display:none}
+.workspace-mode .site-footer{display:none}
+.workspace-mode .workspace{min-height:calc(100vh - 58px)}
+.workspace-mode .workspace-sidebar{top:58px;height:calc(100vh - 58px)}
+@media(max-width:700px){
+ .workspace-mode .topbar{height:54px}
+ .workspace-mode .topbar-inner{width:calc(100% - 28px)}
+ .workspace-mode .topbar .brand,.workspace-mode .topbar .public-nav{display:none}
+ .workspace-mode .top-actions{gap:7px}
+ .workspace-mode .top-actions>.icon-button,.workspace-mode .top-actions>.locale-button{display:inline-flex}
+ .workspace-mode .top-actions>.mobile-only{display:none}
+ .workspace-mode .workspace{min-height:calc(100vh - 54px)}
+ .workspace-mode .workspace-sidebar{top:auto;bottom:0;left:0;right:0;inset-inline:0;width:auto;max-width:100%;height:68px;min-width:0;box-sizing:border-box}
+ .workspace-mode .workspace-sidebar>a.sidebar-link{flex:1 1 0;width:auto;max-width:20%;min-width:0}
+ .workspace-mode .workspace-main{padding-bottom:38px}
+}
