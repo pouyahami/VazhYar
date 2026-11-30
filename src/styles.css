@@ -700,3 +700,110 @@ input,select,textarea{accent-color:var(--purple)}
  .workspace-mode .workspace-sidebar>a.sidebar-link{flex:1 1 0;width:auto;max-width:20%;min-width:0}
  .workspace-mode .workspace-main{padding-bottom:38px}
 }
+
+
+/* VAZHYAR MOTION & VISUAL POLISH — subtle, purposeful motion system */
+@keyframes vy-rise-in{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes vy-soft-float{0%,100%{transform:translate3d(0,0,0) rotate(-1deg)}50%{transform:translate3d(0,-11px,0) rotate(0deg)}}
+@keyframes vy-orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes vy-glow-breathe{0%,100%{opacity:.48;filter:blur(26px)}50%{opacity:.85;filter:blur(38px)}}
+@keyframes vy-gradient-flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes vy-progress-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes vy-shimmer{0%{background-position:180% 0}100%{background-position:-180% 0}}
+@keyframes vy-pulse-dot{0%,100%{box-shadow:0 0 0 0 rgba(113,88,224,.28)}50%{box-shadow:0 0 0 8px rgba(113,88,224,0)}}
+@keyframes vy-rotate-slow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.app-shell{isolation:isolate;overflow:clip}
+.app-shell:not(.workspace-mode)::before{content:"";position:fixed;z-index:-1;pointer-events:none;width:440px;height:440px;top:12vh;inset-inline-end:-250px;border-radius:50%;background:radial-gradient(circle,#9884f326 0,transparent 68%);animation:vy-glow-breathe 12s ease-in-out infinite}
+.app-shell:not(.workspace-mode)::after{content:"";position:fixed;z-index:-1;pointer-events:none;width:360px;height:360px;bottom:4vh;inset-inline-start:-220px;border-radius:50%;background:radial-gradient(circle,#74b6d51a 0,transparent 70%);animation:vy-glow-breathe 15s ease-in-out infinite reverse}
+.hero-section:after{content:"";position:absolute;z-index:-1;pointer-events:none;width:300px;height:300px;inset-inline-end:4%;top:13%;border-radius:50%;background:radial-gradient(circle,#9278f34a,transparent 68%);animation:vy-glow-breathe 8s ease-in-out infinite}
+.hero-copy h1 strong{background:linear-gradient(100deg,#5941c8,#987df1,#5941c8);background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:vy-gradient-flow 8s ease infinite}
+.hero-art .preview-card{animation:vy-soft-float 7s ease-in-out infinite}
+.hero-art .floating-pill{animation:vy-rise-in .8s both,vy-soft-float 8s ease-in-out 1s infinite}
+.hero-art .orbit-one{animation:vy-orbit 38s linear infinite}
+.hero-art .orbit-two{animation:vy-orbit 54s linear infinite reverse}
+.preview-tags span{transition:transform .25s,background .25s}
+.preview-tags span:hover{transform:translateY(-3px);background:#e9e3ff}
+.hero-ctas>*{transition:transform .22s,box-shadow .22s,background .22s}
+.hero-ctas>*:hover{transform:translateY(-3px)}
+.value-strip{position:relative;overflow:hidden}
+.value-strip:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 20%,#ffffff78 50%,transparent 80%);background-size:220% 100%;animation:vy-shimmer 9s linear infinite}
+.strip-content{position:relative;z-index:1}
+.strip-content>svg{transition:transform .3s}
+.strip-content:hover>svg{transform:translateY(-4px) rotate(-8deg)}
+.showcase-visual{position:relative;isolation:isolate}
+.showcase-visual:before,.showcase-visual:after{content:"";position:absolute;z-index:-1;border:1px solid #8c79dc35;border-radius:50%;pointer-events:none}
+.showcase-visual:before{width:390px;height:390px;top:7%;inset-inline-start:10%;animation:vy-rotate-slow 65s linear infinite}
+.showcase-visual:after{width:500px;height:500px;top:-3%;inset-inline-start:0;border-style:dashed;animation:vy-rotate-slow 90s linear infinite reverse}
+.showcase-window{animation:vy-rise-in .9s .15s both}
+.showcase-float{animation:vy-soft-float 6.5s ease-in-out infinite}
+.feature-card{position:relative;overflow:hidden}
+.feature-card:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 15% 15%,#927df21d,transparent 48%);transition:opacity .3s}
+.feature-card:hover:before{opacity:1}
+.feature-icon{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.feature-card:hover .feature-icon{transform:translateY(-4px) rotate(-5deg) scale(1.06);box-shadow:0 9px 22px #6d54d52b}
+.method-step{transition:transform .22s,box-shadow .22s,border-color .22s}
+.method-step:hover{transform:translateX(-5px);box-shadow:0 10px 24px #34235b12}
+.level-node b{transition:transform .25s,box-shadow .25s}
+.level-node:hover b{transform:translateY(-5px) scale(1.06);box-shadow:0 0 0 9px var(--bg),0 12px 26px #6046c733}
+.final-cta{background-size:180% 180%;animation:vy-gradient-flow 18s ease infinite}
+.final-cta:before{animation:vy-rotate-slow 80s linear infinite}
+.final-cta:after{animation:vy-rotate-slow 110s linear infinite reverse}
+/* Workspace surfaces reveal with a gentle cascade */
+.workspace-header{animation:vy-rise-in .55s ease both}
+.welcome-banner{position:relative;overflow:hidden;animation:vy-rise-in .65s .06s ease both}
+.welcome-banner:after{content:"";position:absolute;width:260px;height:260px;top:-150px;inset-inline-end:8%;border:1px solid #ffffff22;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05;pointer-events:none}
+.welcome-banner>*{position:relative;z-index:1}
+.stat-grid>.stat-card{animation:vy-rise-in .55s ease both}
+.stat-grid>.stat-card:nth-child(2){animation-delay:.07s}
+.stat-grid>.stat-card:nth-child(3){animation-delay:.14s}
+.stat-grid>.stat-card:nth-child(4){animation-delay:.21s}
+.workspace-grid>.panel,.workspace-grid>.content-panel{animation:vy-rise-in .55s ease both}
+.workspace-grid>.panel:nth-child(2),.workspace-grid>.content-panel:nth-child(2){animation-delay:.07s}
+.workspace-grid>.panel:nth-child(3),.workspace-grid>.content-panel:nth-child(3){animation-delay:.14s}
+.workspace-grid>.panel:nth-child(4),.workspace-grid>.content-panel:nth-child(4){animation-delay:.21s}
+.stat-card,.panel,.content-panel,.language-course-card,.cl-level-overview,.cl-lesson-card,.cl-lesson-row{transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,border-color .24s,background .24s}
+.stat-card:hover,.panel:hover,.language-course-card:hover,.cl-lesson-card:hover,.cl-lesson-row:hover{transform:translateY(-4px);box-shadow:0 15px 36px rgba(37,33,85,.10);border-color:#d7cff7}
+.panel-icon{transition:transform .28s,background .28s}
+.content-panel:hover .panel-icon{transform:rotate(-7deg) scale(1.07);background:var(--surface2)}
+.sidebar-link{position:relative;overflow:hidden}
+.sidebar-link:after{content:"";position:absolute;inset-block:9px;inset-inline-start:0;width:3px;border-radius:4px;background:#c5baff;transform:scaleY(0);transition:transform .2s}
+.sidebar-link.active:after{transform:scaleY(1)}
+.sidebar-link svg{transition:transform .22s}
+.sidebar-link:hover svg{transform:translateY(-2px)}
+/* Learning screens: make each step feel responsive and alive */
+.authored-hero,.cl-hero,.a0-hero{position:relative;overflow:hidden;animation:vy-rise-in .6s ease both}
+.authored-hero:after,.cl-hero:after,.a0-hero:after{content:"";position:absolute;inset-inline-end:-65px;top:-115px;width:230px;height:230px;border:1px solid #806bdc26;border-radius:50%;box-shadow:0 0 0 22px #806bdc08,0 0 0 48px #806bdc05;pointer-events:none}
+.authored-progress>div,.a0-progress>div,.cl-progress>div{transform-origin:left center;animation:vy-progress-fill 1.1s cubic-bezier(.2,.75,.2,1) both}
+.authored-section{animation:vy-rise-in .55s ease both}
+.authored-section:nth-of-type(2){animation-delay:.04s}
+.authored-section:nth-of-type(3){animation-delay:.08s}
+.authored-section:nth-of-type(4){animation-delay:.12s}
+.authored-letter{transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.authored-letter:hover{transform:translateY(-4px) scale(1.025);box-shadow:0 8px 18px #6046c71a}
+.authored-letter.selected{animation:vy-pulse-dot 1.8s ease-in-out infinite}
+.authored-options button,.cl-a1-options button,.cl-a2-stepper-list button{transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
+.authored-options button:hover,.cl-a1-options button:hover,.cl-a2-stepper-list button:hover{transform:translateY(-2px);border-color:var(--purple);box-shadow:0 6px 15px #5140a014}
+.authored-stage-navigation button,.cl-detail-footer button{transition:transform .2s,box-shadow .2s,filter .2s}
+.authored-stage-navigation button:hover,.cl-detail-footer button:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 8px 18px #6046c722}
+button:disabled{cursor:not-allowed}
+/* Course and skill progress visualizations */
+.course-tag.popular,.status-label{animation:vy-pulse-dot 3.5s ease-in-out infinite}
+.language-flag{display:inline-grid;place-items:center;transition:transform .25s}
+.language-course-card:hover .language-flag{transform:scale(1.16) rotate(-6deg)}
+/* Scrollbars are quieter and consistent */
+*{scrollbar-width:thin;scrollbar-color:#b9b1dd transparent}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-thumb{background:#c9c3df;border-radius:20px}
+*::-webkit-scrollbar-track{background:transparent}
+/* Motion accessibility: respect system preference and preserve a calm reading experience */
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media(max-width:700px){
+ .app-shell:not(.workspace-mode)::before{width:260px;height:260px;inset-inline-end:-190px}
+ .app-shell:not(.workspace-mode)::after{width:230px;height:230px;inset-inline-start:-170px}
+ .hero-section:after{width:190px;height:190px;top:4%}
+ .showcase-visual:before{width:260px;height:260px}
+ .showcase-visual:after{width:330px;height:330px}
+ .feature-card:hover,.stat-card:hover,.panel:hover,.language-course-card:hover{transform:none}
+}
