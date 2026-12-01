@@ -581,6 +581,17 @@ ul,ol{margin:0;padding:0;list-style:none}
 .workspace-header h1{font-size:clamp(1.4rem,2.4vw,1.9rem);letter-spacing:-.9px}
 .workspace-header p{margin-top:6px;font-size:12px;color:var(--muted)}
 .workspace-tools{display:flex;align-items:center;gap:9px}
+.period-select{min-height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:11px;background:var(--surface);font-size:12px;font-weight:600;color:var(--text)}
+
+/* Dashboards replace the marketing header: keep only theme and language controls */
+.workspace-mode .topbar{height:58px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--surface) 82%,transparent)}
+.workspace-mode .topbar-inner{max-width:none;padding-inline:20px;justify-content:flex-end}
+.workspace-mode .topbar .brand,
+.workspace-mode .topbar .public-nav,
+.workspace-mode .top-actions>.text-button,
+.workspace-mode .top-actions>.primary-button{display:none}
+.workspace-mode .site-footer{display:none}
+.workspace-mode .workspace{min-height:calc(100vh - 58px)}
 .searchbox{display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--glass);transition:border-color .25s,box-shadow .25s}
 .searchbox:focus-within{border-color:rgba(91,61,245,.45);box-shadow:0 0 0 3px rgba(91,61,245,.1)}
 .searchbox svg{width:15px;height:15px;color:var(--muted)}
@@ -633,7 +644,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .toolbar-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
 .toolbar-row h2{font-size:15px}
 .toolbar-row p{font-size:11px;color:var(--muted)}
-.toolbar-row select{min-height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:11px;background:var(--surface);font-size:12px}
+.toolbar-row select{margin-inline-start:auto;min-height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:11px;background:var(--surface);font-size:12px}
 .status-label{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:rgba(15,176,124,.12);color:var(--green);font-size:9.5px;font-weight:700}
 .toast{position:fixed;bottom:24px;inset-inline-start:24px;z-index:90;display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--glass-strong);box-shadow:var(--shadow-l);font-size:12.5px;backdrop-filter:blur(16px);animation:vy-rise .4s var(--ease) both}
 .toast button{display:grid;place-items:center;color:var(--muted)}
@@ -710,7 +721,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .cl-hero-simple .cl-hero-copy{max-width:760px}
 .cl-hero-simple h1{margin:10px 0 8px;font-size:clamp(1.35rem,2.6vw,1.9rem)}
 .cl-hero-simple .cl-hero-copy>p{max-width:68ch;font-size:12px;line-height:2;color:var(--muted)}
-.cl-quick-start{display:grid;grid-template-columns:1.5fr .5fr;gap:20px;align-items:center;margin-block:18px;padding:24px;border-radius:20px;border:1px solid rgba(91,61,245,.2);background:linear-gradient(135deg,rgba(91,61,245,.09),rgba(23,184,214,.05))}
+.cl-quick-start{display:grid;grid-template-columns:auto minmax(0,1fr) 150px;gap:20px;align-items:center;margin-block:18px;padding:24px;border-radius:20px;border:1px solid rgba(91,61,245,.2);background:linear-gradient(135deg,rgba(91,61,245,.09),rgba(23,184,214,.05))}
 .cl-quick-start-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--grad-brand);color:#fff}
 .cl-quick-start-copy>small{font:700 9px var(--font-en);letter-spacing:1.4px;color:var(--purple)}
 .cl-quick-start-copy h2{margin:8px 0 6px;font-size:1.1rem}
@@ -866,4 +877,12 @@ section[id]{scroll-margin-top:96px}
 .feature-card h3,.info-card h3{text-wrap:balance}
 @media(hover:hover){
   .feature-card,.info-card,.stat-card,.language-course-card,.learner-step-grid article{will-change:transform}
+}
+
+/* Workspace sidebar offset matches the shortened dashboard header */
+@media(min-width:701px){
+  .workspace-mode .workspace-sidebar{position:sticky;top:58px;height:calc(100vh - 58px);overflow-y:auto}
+}
+@media(max-width:700px){
+  .workspace-mode .workspace-sidebar{top:58px}
 }
