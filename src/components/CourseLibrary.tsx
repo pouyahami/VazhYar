@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ChevronDown, Clock3, GraduationCap, PenLine, Search, Sparkles, Target, X, Volume2, Mic, MicOff, RotateCcw } from 'lucide-react'
 import A0Course from './A0Course'
 import AuthoredLesson from './AuthoredLesson'
@@ -8,6 +8,8 @@ import { curriculumLevels, curriculumLessons, type Lesson } from '../data/curric
 import { a1LessonContent } from '../data/a1LessonContent'
 import { a2LessonContent } from '../data/a2LessonContent'
 import './CourseLibrary.css'
+import { recordLessonDone, useCourses } from '../lib/courses'
+import Flag from './Flag'
 type SpeechRecognitionLike = {
   lang: string
   interimResults: boolean
@@ -31,6 +33,8 @@ function wordMatchPercent(target: string, heard: string) {
 
 type Props = { rtl: boolean }
 export default function CourseLibrary({ rtl }: Props) {
+  const { activeId, activeCourse, percent, select } = useCourses()
+  const englishTotal = curriculumLessons.length
   const [activeLevel, setActiveLevel] = useState('A0')
   const [expandedUnits, setExpandedUnits] = useState<string[]>(['A0-1'])
   const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null)
@@ -69,7 +73,20 @@ export default function CourseLibrary({ rtl }: Props) {
   const checkA1Answer = (lessonId: string, answer: number, choice: number | null) => { if (choice === null) return; const previous = a1QuizHistory[lessonId]; const next = {...a1QuizHistory,[lessonId]:{choice,correct:choice===answer,attempts:(previous?.attempts || 0)+1}}; setA1QuizHistory(next); try { window.localStorage.setItem('vazhyar-a1-quiz',JSON.stringify(next)) } catch { /* local storage may be unavailable */ } setA1Checked(true) }
   const checkA2Answer = (lessonId: string, answer: number, choice: number | null) => { if (choice === null) return; const previous = a2QuizHistory[lessonId]; const next = {...a2QuizHistory,[lessonId]:{choice,correct:choice===answer,attempts:(previous?.attempts || 0)+1}}; setA2QuizHistory(next); try { window.localStorage.setItem('vazhyar-a2-quiz',JSON.stringify(next)) } catch { /* local storage may be unavailable */ } setA2Checked(true) }
 
-  if (interactiveA0) return <div className="course-library"><div className="cl-back-row"><button className="cl-back" onClick={() => setInteractiveA0(false)}><ArrowRight size={16}/>{t('بازگشت به مسیر یادگیری','Back to learning path')}</button><span className="cl-breadcrumb">A0 · {t('شروع از صفر','Start from zero')}</span></div><A0Course key={`${a0Start.unit}-${a0Start.lesson}`} rtl={rtl} initialUnitIndex={a0Start.unit} initialLessonIndex={a0Start.lesson}/></div>
+
+  useEffect(() => { if (a2Stage === 'finish' && selectedLesson) recordLessonDone('english', `a2-${selectedLesson.id}`, englishTotal) }, [a2Stage, selectedLesson])
+  useEffect(() => { if (genericStage === 'finish' && selectedLesson) recordLessonDone('english', `gen-${selectedLesson.id}`, englishTotal) }, [genericStage, selectedLesson])
+
+  if (activeId !== 'english') return <div className="course-library"><div className="cl-coming-soon">
+    <span className="cl-coming-flag"><Flag courseId={activeId} size="lg" /></span>
+    <small>{t('دوره در حال آماده‌سازی','COURSE IN PREPARATION')}</small>
+    <h2>{t(`مسیر ${activeCourse.nameFa} به‌زودی باز می‌شود`, `${activeCourse.nameEn} opens soon`)}</h2>
+    <p>{t('محتوای این دوره در حال آماده‌سازی است. تا آن زمان می‌توانی مسیر انگلیسی را ادامه بدهی؛ پیشرفتت ذخیره شده و از همان‌جا ادامه می‌دهی.','This course is being prepared. Until then you can keep going with English; your progress is saved and waiting.')}</p>
+    <div className="cl-coming-meta"><span>{t('انگلیسی','English')}</span><b>{percent('english')}%</b></div>
+    <button type="button" onClick={() => select('english')}>{t('بازگشت به دوره انگلیسی','Back to the English course')}</button>
+  </div></div>
+
+  if (interactiveA0) return <div className="course-library"><div className="cl-back-row"><button className="cl-back" onClick={() => setInteractiveA0(false)}><ArrowRight size={16}/>{t('بازگشت به مسیر یادگیری','Back to learning path')}</button><span className="cl-breadcrumb">A0 · {t('شروع از صفر','Start from zero')}</span></div><A0Course key={`${a0Start.unit}-${a0Start.lesson}`} rtl={rtl} initialUnitIndex={a0Start.unit} initialLessonIndex={a0Start.lesson} onLessonComplete={(id) => recordLessonDone('english', `a0-${id}`, englishTotal)}/></div>
 
   if (selectedLesson && (authoredSampleLessons[selectedLesson.id] || a1AuthoredLessons[selectedLesson.id])) return <AuthoredLesson lesson={authoredSampleLessons[selectedLesson.id] || a1AuthoredLessons[selectedLesson.id]} rtl={rtl} onBack={() => setSelectedLesson(null)} />
 
