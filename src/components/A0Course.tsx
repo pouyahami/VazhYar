@@ -33,7 +33,7 @@ const lessonKey = 'vazhyar-a0-progress-v1'
 type Progress = { completed: string[]; best: Record<string,number>; attempts?: Record<string,number>; lastCorrect?: Record<string,boolean> }
 type ReviewEntry = { next: number; interval: number; rating: number }
 const reviewKey = 'vazhyar-a0-review-v1'
-export default function A0Course({rtl,initialUnitIndex=0,initialLessonIndex=0}:{rtl:boolean;initialUnitIndex?:number;initialLessonIndex?:number}) {
+export default function A0Course({rtl,initialUnitIndex=0,initialLessonIndex=0,onLessonComplete}:{rtl:boolean;initialUnitIndex?:number;initialLessonIndex?:number;onLessonComplete?:(id:string)=>void}) {
  const [unitIndex,setUnitIndex]=useState(Math.min(Math.max(initialUnitIndex,0),curriculum.length-1))
  const [lessonIndex,setLessonIndex]=useState(Math.min(Math.max(initialLessonIndex,0),3))
  const [showAllUnits,setShowAllUnits]=useState(false)
@@ -65,7 +65,7 @@ export default function A0Course({rtl,initialUnitIndex=0,initialLessonIndex=0}:{
  const rateWord=(key:string,rating:number)=>{const intervals=[10*60*1000,24*60*60*1000,3*24*60*60*1000,7*24*60*60*1000];setReview(r=>({...r,[key]:{next:Date.now()+intervals[rating],interval:intervals[rating],rating}}))}
  const selectUnit=(index:number)=>{setUnitIndex(index);setShowAllUnits(index>=4);setLessonIndex(0);setTab('learn');setAnswers({});setChecked(false);setSpokenText('');setSpeakingTarget('')}
  const changeLesson=(next:number)=>{if(next<0||next>=unit.lessons.length)return;setLessonIndex(next);setTab('learn');setAnswers({});setChecked(false);setSpokenText('');setSpeakingTarget('');window.scrollTo({top:0,behavior:'smooth'})}
- const finish=()=>{if(!checked||score/lessonQuestions.length<.75)return;setProgress(p=>({...p,completed:p.completed.includes(id)?p.completed:[...p.completed,id]}))}
+ const finish=()=>{if(!checked||score/lessonQuestions.length<.75)return;setProgress(p=>({...p,completed:p.completed.includes(id)?p.completed:[...p.completed,id]}));onLessonComplete?.(id)}
  const score=lessonQuestions.filter((q,i)=>answers[i]===q.answer).length
  const lessonTitles=unit.lessons.map(x=>x[0])
  const allWords=lessonIndex===3?unit.words:unit.words.slice(lessonIndex*2,lessonIndex*2+3)
