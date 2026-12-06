@@ -1,1 +1,116 @@
-PLACEHOLDER
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+/* =========================================================
+   1. Tokens
+   ========================================================= */
+:root{
+  color-scheme:light;
+  --font-fa:'Vazirmatn',system-ui,-apple-system,sans-serif;
+  --font-num:'Space Grotesk','Inter',system-ui,sans-serif;
+  --font-en:'Inter',system-ui,sans-serif;
+
+  --bg:#f5f4fb;
+  --surface:#ffffff;
+  --surface2:#f1eefd;
+  --soft:#f8f7fe;
+  --glass:rgba(255,255,255,.62);
+  --glass-strong:rgba(255,255,255,.9);
+  --text:#12142b;
+  --ink:#080a1c;
+  --muted:#6b6f8d;
+  --line:rgba(18,20,43,.09);
+  --line-strong:rgba(18,20,43,.16);
+  --border:rgba(18,20,43,.09);
+
+  --purple:#5b3df5;
+  --purple2:#8b6cff;
+  --cyan:#17b8d6;
+  --green:#0fb07c;
+  --amber:#f2a33c;
+  --danger:#e5484d;
+
+  --grad-brand:linear-gradient(115deg,#5b3df5 0%,#8b6cff 48%,#17b8d6 100%);
+  --grad-text:linear-gradient(100deg,#5b3df5 0%,#8b6cff 45%,#17b8d6 100%);
+  --grad-ink:linear-gradient(150deg,#080a1c 0%,#181045 52%,#2b1a66 100%);
+
+  --shadow:0 24px 60px -32px rgba(20,16,64,.45);
+  --shadow-s:0 1px 2px rgba(12,14,40,.05),0 10px 24px -18px rgba(12,14,40,.35);
+  --shadow-m:0 26px 64px -34px rgba(20,16,64,.48);
+  --shadow-l:0 60px 130px -60px rgba(20,16,64,.6);
+  --glow:0 16px 40px -16px rgba(91,61,245,.55);
+
+  --vy-glass:rgba(255,255,255,.6);
+  --vy-grid:rgba(18,20,43,.045);
+  --vy-cyan:#17b8d6;
+
+  --r-xs:10px;--r-sm:14px;--r-md:20px;--r-lg:28px;--r-xl:36px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --nav-h:80px;
+}
+
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#070813;
+  --surface:#0f1124;
+  --surface2:#191c37;
+  --soft:#0b0c1c;
+  --glass:rgba(22,24,48,.6);
+  --glass-strong:rgba(15,17,36,.92);
+  --text:#f2f1fd;
+  --ink:#ffffff;
+  --muted:#a3a6c4;
+  --line:rgba(255,255,255,.09);
+  --line-strong:rgba(255,255,255,.18);
+  --border:rgba(255,255,255,.09);
+  --purple:#8b6cff;
+  --purple2:#a58fff;
+  --cyan:#3fd0e8;
+  --green:#3ddca2;
+  --vy-glass:rgba(22,24,48,.6);
+  --vy-grid:rgba(255,255,255,.05);
+  --shadow:0 30px 70px -30px #000;
+  --shadow-m:0 30px 70px -30px #000;
+  --glow:0 16px 44px -16px rgba(139,108,255,.5);
+}
+
+/* =========================================================
+   2. Base
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-fa);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-x:hidden;font-feature-settings:"ss01" on}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.6px;line-height:1.45;margin:0}
+p{margin:0}
+img,svg{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+a{color:inherit;text-decoration:none}
+ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--purple);outline-offset:3px;border-radius:8px}
+::selection{background:rgba(91,61,245,.22);color:var(--text)}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:20px;border:2px solid transparent;background-clip:content-box}
+
+.app-shell{position:relative;isolation:isolate;min-height:100vh;overflow:clip}
+.app-shell::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background-image:linear-gradient(var(--vy-grid) 1px,transparent 1px),linear-gradient(90deg,var(--vy-grid) 1px,transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000 20%,transparent 78%);
+  mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000 20%,transparent 78%);
+}
+.app-shell::after{
+  content:"";position:fixed;inset:-25% -15%;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(38% 34% at 16% 10%,rgba(91,61,245,.20),transparent 72%),
+    radial-gradient(32% 30% at 84% 2%,rgba(23,184,214,.15),transparent 72%),
+    radial-gradient(40% 38% at 62% 58%,rgba(139,108,255,.12),transparent 72%);
+  filter:blur(6px);
+  animation:vy-aurora 24s ease-in-out infinite alternate;
+}
+.workspace-mode{background:transparent}
+.workspace-mode::after{opacity:.45}
+
+.page-width{width:min(1200px,calc(100% - 48px));margin-inline:auto}
