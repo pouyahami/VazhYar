@@ -1,1 +1,29 @@
-PLACEHOLDER
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /register
+Disallow: /forgot
+Disallow: /verify
+Disallow: /profile-setup
+Disallow: /goals
+Disallow: /assessment
+Disallow: /result
+Disallow: /dashboard
+Disallow: /path
+Disallow: /practice
+Disallow: /skills
+Disallow: /review
+Disallow: /tests
+Disallow: /reports
+Disallow: /achievements
+Disallow: /profile
+Disallow: /settings
+Disallow: /admin
+Disallow: /admin-users
+Disallow: /admin-questions
+Disallow: /admin-content
+Disallow: /admin-analytics
+Disallow: /admin-courses
+Disallow: /_owner
+
+Sitemap: https://vazhyar.onrender.com/sitemap.xml
