@@ -59,6 +59,7 @@ export default function A0Course({rtl,initialUnitIndex=0,initialLessonIndex=0,on
  const lessonExplain=lessonContent.explain
  const lessonQuestions=[{prompt:lessonContent.question,options:lessonContent.options,answer:lessonContent.answer,explain:lessonContent.feedback}]
  const completed=progress.completed.includes(id)
+ const score=lessonQuestions.filter((q,i)=>answers[i]===q.answer).length
  const practicePassed=checked&&score/lessonQuestions.length>=.8&&writingDraft.trim().length>=8
  const canAccessTab=(target:string)=>target==='learn'||(target==='listen'&&(learnVisited||tab==='learn'))||(target==='practice'&&listeningDone&&spokenPracticeDone)||(target==='review'&&practicePassed)
  const totalLessons=curriculum.reduce((sum,u)=>sum+u.lessons.length,0)
@@ -74,7 +75,6 @@ export default function A0Course({rtl,initialUnitIndex=0,initialLessonIndex=0,on
  const selectUnit=(index:number)=>{setUnitIndex(index);setShowAllUnits(index>=4);setLessonIndex(0);setTab('learn');setAnswers({});setChecked(false);setSpokenText('');setSpeakingTarget('');resetEvidence()}
  const changeLesson=(next:number)=>{if(next<0||next>=unit.lessons.length)return;setLessonIndex(next);setTab('learn');setAnswers({});setChecked(false);setSpokenText('');setSpeakingTarget('');resetEvidence();window.scrollTo({top:0,behavior:'smooth'})}
  const finish=()=>{if(!practicePassed||!reviewDone)return;setProgress(p=>({...p,completed:p.completed.includes(id)?p.completed:[...p.completed,id]}));onLessonComplete?.(id)}
- const score=lessonQuestions.filter((q,i)=>answers[i]===q.answer).length
  const lessonTitles=unit.lessons.map(x=>x[0])
  const allWords=lessonIndex===3?unit.words:unit.words.slice(lessonIndex*2,lessonIndex*2+3)
  const reviewItems=curriculum.flatMap((u,ui)=>u.words.map(([en,pron,fa])=>({key:ui+'-'+en,en,pron,fa,entry:review[ui+'-'+en]}))).filter(item=>!item.entry||item.entry.next<=Date.now())
