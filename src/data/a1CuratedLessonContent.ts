@@ -30,7 +30,9 @@ export const curatedA1Lessons: Record<string, CuratedA1Extension> = {
     },
     questions: [
       { skill: "reading", prompt: "What does Reza do after he gets home?", options: ["He makes tea and reads.", "He goes to the gym.", "He watches a film."], answer: 0, feedback: "در متن آمده است که رضا در خانه چای درست می‌کند و کتاب می‌خواند." },
-      { skill: "listening", prompt: "Who sets the table?", options: ["Reza", "His wife", "His sister"], answer: 1, feedback: "در متن شنیداری گفته می‌شود: His wife sets the table." }
+      { skill: "listening", prompt: "Who sets the table?", options: ["Reza", "His wife", "His sister"], answer: 1, feedback: "در متن شنیداری گفته می‌شود: His wife sets the table." },
+      {"skill":"reading","prompt":"When does Reza finish work?","options":["At five","At six","At eight"],"answer":0,"feedback":"متن می‌گوید رضا ساعت پنج کارش را تمام می‌کند."},
+      {"skill":"listening","prompt":"What does Reza do before dinner?","options":["He feeds the cat and makes dinner.","He reads a book.","He takes the bus to work."],"answer":0,"feedback":"در فایل شنیداری، رضا ابتدا به گربه غذا می‌دهد و شام درست می‌کند."}
     ],
     production: {
       title: "ساخت جمله از واژه‌ها",
@@ -72,7 +74,9 @@ export const curatedA1Lessons: Record<string, CuratedA1Extension> = {
     },
     questions: [
       { skill: "reading", prompt: "What does Neda's father do?", options: ["He cooks dinner.", "He washes the dishes.", "He draws pictures."], answer: 1, feedback: "پدر ندا ظرف‌ها را می‌شوید: washes the dishes." },
-      { skill: "language", prompt: "Which sentence has no direct object?", options: ["Ali repairs bicycles.", "We opened the door.", "The baby sleeps."], answer: 2, feedback: "sleep در این جمله بدون مفعول مستقیم کامل است." }
+      { skill: "language", prompt: "Which sentence has no direct object?", options: ["Ali repairs bicycles.", "We opened the door.", "The baby sleeps."], answer: 2, feedback: "sleep در این جمله بدون مفعول مستقیم کامل است." },
+      {"skill":"reading","prompt":"Who draws pictures?","options":["Neda","Her father","Her little brother"],"answer":2,"feedback":"برادر کوچک ندا در اتاقش نقاشی می‌کشد."},
+      {"skill":"listening","prompt":"Who teaches English?","options":["Ali","His sister","His mother"],"answer":1,"feedback":"جمله شنیداری می‌گوید: His sister teaches English."}
     ],
     production: {
       title: "تشخیص نقش‌ها",
@@ -114,7 +118,9 @@ export const curatedA1Lessons: Record<string, CuratedA1Extension> = {
     },
     questions: [
       { skill: "reading", prompt: "Where does Amir work?", options: ["At a school", "For a transport company", "At a hospital"], answer: 1, feedback: "متن می‌گوید Amir works for a transport company." },
-      { skill: "listening", prompt: "When does Maya start work?", options: ["At seven in the morning", "At eight in the evening", "On Fridays"], answer: 0, feedback: "Maya شیفتش را ساعت هفت صبح شروع می‌کند." }
+      { skill: "listening", prompt: "When does Maya start work?", options: ["At seven in the morning", "At eight in the evening", "On Fridays"], answer: 0, feedback: "Maya شیفتش را ساعت هفت صبح شروع می‌کند." },
+      {"skill":"reading","prompt":"What does Amir enjoy?","options":["His job","Cooking dinner","Studying at school"],"answer":0,"feedback":"در پایان متن آمده است: He enjoys his job."},
+      {"skill":"listening","prompt":"Where does Maya work?","options":["At a school","At a hospital","At a bank"],"answer":1,"feedback":"مایا پرستار است و در بیمارستان کار می‌کند."}
     ],
     production: {
       title: "عادت یا واقعیت؟",
@@ -156,7 +162,9 @@ export const curatedA1Lessons: Record<string, CuratedA1Extension> = {
     },
     questions: [
       { skill: "reading", prompt: "How does Sara often go to work?", options: ["By taxi", "On foot", "By train"], answer: 1, feedback: "متن می‌گوید she often walks؛ یعنی اغلب پیاده می‌رود." },
-      { skill: "listening", prompt: "When does Tom usually train?", options: ["Monday and Friday", "Tuesday and Thursday", "Every night"], answer: 1, feedback: "او معمولاً سه‌شنبه و پنج‌شنبه تمرین می‌کند." }
+      { skill: "listening", prompt: "When does Tom usually train?", options: ["Monday and Friday", "Tuesday and Thursday", "Every night"], answer: 1, feedback: "او معمولاً سه‌شنبه و پنج‌شنبه تمرین می‌کند." },
+      {"skill":"reading","prompt":"What does Sara never do at night?","options":["Read books","Drink coffee","Visit her parents"],"answer":1,"feedback":"متن می‌گوید: She never drinks coffee at night."},
+      {"skill":"listening","prompt":"How often does Tom play football?","options":["Once a week","Twice a week","Every day"],"answer":1,"feedback":"تام هفته‌ای دو بار فوتبال بازی می‌کند."}
     ],
     production: {
       title: "نقشه عادت‌های من",
@@ -198,7 +206,9 @@ export const curatedA1Lessons: Record<string, CuratedA1Extension> = {
     },
     questions: [
       { skill: "reading", prompt: "How does Mr Rahimi go to work?", options: ["By bus", "By car", "On foot"], answer: 0, feedback: "او رانندگی نمی‌کند؛ با اتوبوس به محل کار می‌رود." },
-      { skill: "listening", prompt: "When does Lena call her parents?", options: ["Every Sunday afternoon", "Every morning", "On Saturday night"], answer: 0, feedback: "او هر یکشنبه بعدازظهر با والدینش تماس می‌گیرد." }
+      { skill: "listening", prompt: "When does Lena call her parents?", options: ["Every Sunday afternoon", "Every morning", "On Saturday night"], answer: 0, feedback: "او هر یکشنبه بعدازظهر با والدینش تماس می‌گیرد." },
+      {"skill":"reading","prompt":"Do the Rahimi family eat out on weekdays?","options":["Yes, every day","No, they don't","Only on Mondays"],"answer":1,"feedback":"متن صریحاً می‌گوید آن‌ها در روزهای کاری بیرون غذا نمی‌خورند."},
+      {"skill":"listening","prompt":"Does Lena work on Sundays?","options":["Yes, she does","No, she doesn't","Only in the morning"],"answer":1,"feedback":"جمله اول شنیداری: Lena doesn't work on Sundays."}
     ],
     production: {
       title: "منفی‌کردن عادت‌ها",
@@ -240,7 +250,9 @@ export const curatedA1Lessons: Record<string, CuratedA1Extension> = {
     },
     questions: [
       { skill: "reading", prompt: "How does Arman get to class?", options: ["He drives.", "He walks.", "He takes a taxi."], answer: 1, feedback: "در متن آمده است که او پیاده به کلاس می‌رود." },
-      { skill: "listening", prompt: "Does Arman's sister work in the bank?", options: ["Yes, she does.", "No, she doesn't.", "The text doesn't say."], answer: 1, feedback: "آرمان پاسخ می‌دهد: No, she doesn't. خواهرش در دانشگاه درس می‌خواند." }
+      { skill: "listening", prompt: "Does Arman's sister work in the bank?", options: ["Yes, she does.", "No, she doesn't.", "The text doesn't say."], answer: 1, feedback: "آرمان پاسخ می‌دهد: No, she doesn't. خواهرش در دانشگاه درس می‌خواند." },
+      {"skill":"reading","prompt":"Where does Arman live?","options":["Near the park","Near the airport","Near the school"],"answer":0,"feedback":"آرمان نزدیک پارک زندگی می‌کند."},
+      {"skill":"listening","prompt":"Where does Arman's sister study?","options":["At the bank","At school","At university"],"answer":2,"feedback":"آرمان می‌گوید خواهرش در دانشگاه درس می‌خواند."}
     ],
     production: {
       title: "مصاحبه‌گر شو",
@@ -282,7 +294,9 @@ export const curatedA1Lessons: Record<string, CuratedA1Extension> = {
     },
     questions: [
       { skill: "reading", prompt: "What time do the English classes start?", options: ["At 6:30 p.m.", "At 12:30 p.m.", "At 10:00 a.m."], answer: 0, feedback: "کلاس‌ها ساعت ۶:۳۰ عصر شروع می‌شوند." },
-      { skill: "listening", prompt: "What day is the appointment?", options: ["Thursday", "Friday", "Saturday"], answer: 1, feedback: "قرار ملاقات روز جمعه است: on Friday." }
+      { skill: "listening", prompt: "What day is the appointment?", options: ["Thursday", "Friday", "Saturday"], answer: 1, feedback: "قرار ملاقات روز جمعه است: on Friday." },
+      {"skill":"reading","prompt":"When is the final test?","options":["On September 12","On December 12","On December 2"],"answer":1,"feedback":"آزمون پایانی در ۱۲ دسامبر برگزار می‌شود."},
+      {"skill":"listening","prompt":"What time should the person arrive at the office?","options":["At 2:15","At 2:30","At 3:15"],"answer":0,"feedback":"در اعلان گفته می‌شود ساعت ۲:۱۵ به دفتر برسید."}
     ],
     production: {
       title: "برنامه هفتگی من",
@@ -324,7 +338,9 @@ export const curatedA1Lessons: Record<string, CuratedA1Extension> = {
     },
     questions: [
       { skill: "reading", prompt: "What does Mary do on Saturdays?", options: ["She works.", "She rests.", "She studies at the office."], answer: 1, feedback: "مریم شنبه‌ها استراحت می‌کند: she rests." },
-      { skill: "listening", prompt: "What does David do on Sunday?", options: ["He plays football.", "He visits his parents.", "He works until four."], answer: 1, feedback: "دیوید یکشنبه‌ها به دیدن والدینش می‌رود." }
+      { skill: "listening", prompt: "What does David do on Sunday?", options: ["He plays football.", "He visits his parents.", "He works until four."], answer: 1, feedback: "دیوید یکشنبه‌ها به دیدن والدینش می‌رود." },
+      {"skill":"reading","prompt":"Which days does Mary work?","options":["Monday to Friday","Sunday to Thursday","Only at weekends"],"answer":1,"feedback":"مریم از یکشنبه تا پنج‌شنبه کار می‌کند."},
+      {"skill":"listening","prompt":"What does David do on Saturday?","options":["He visits his parents.","He plays football.","He works until four."],"answer":1,"feedback":"دیوید شنبه‌ها با دوستانش فوتبال بازی می‌کند."}
     ],
     production: {
       title: "نوشتن برنامه منظم",
