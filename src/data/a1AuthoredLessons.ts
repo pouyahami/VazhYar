@@ -22,6 +22,7 @@ function buildLesson(lesson:typeof curriculumLessons[number]):AuthoredSampleLess
     pattern:core.pattern,
     commonError:core.commonError,
     ...authored,
+    questions:[...authored.questions,{skill:"language",prompt:core.question,options:[...core.options],answer:core.answer,feedback:core.feedback}],
     review:[previousId,nextId].filter((value):value is string=>!!value)
   }
 }
