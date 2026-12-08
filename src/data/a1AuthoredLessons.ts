@@ -12,7 +12,7 @@ function uniqueSentences(items:string[]) {
   })
 }
 
-function buildLesson(lesson:typeof curriculumLessons[number],index:number):AuthoredSampleLesson|undefined {
+function buildLesson(lesson:typeof curriculumLessons[number]):AuthoredSampleLesson|undefined {
   const content=a1LessonContent[lesson.id]
   if(!content)return
 
@@ -28,7 +28,7 @@ function buildLesson(lesson:typeof curriculumLessons[number],index:number):Autho
     {speaker:"Teacher",en:"Can you use this pattern in your own sentence?",fa:"می‌توانی این الگو را در جمله‌ای از خودت به کار ببری؟"},
     {speaker:"Learner",en:first,fa:content.translation},
     {speaker:"Teacher",en:"Can you give one more example?",fa:"می‌توانی یک مثال دیگر هم بزنی؟"},
-    {speaker:"Learner",en:second,fa:"حالا یک نمونه دیگر از همین مبحث می‌شنوی."}
+    {speaker:"Learner",en:second,fa:"معنی نمونه دوم را خودت از بافت و ساختار جمله استخراج کن."}
   ].filter(line=>line.en)
   const listeningScript=uniqueSentences([first,second]).join(" ... ")
   const a1Lessons=curriculumLessons.filter(item=>item.level==="A1")
@@ -83,5 +83,5 @@ function buildLesson(lesson:typeof curriculumLessons[number],index:number):Autho
 
 const a1Lessons=curriculumLessons.filter(lesson=>lesson.level==="A1")
 export const a1AuthoredLessons:Record<string,AuthoredSampleLesson>=Object.fromEntries(
-  a1Lessons.map((lesson,index)=>[lesson.id,buildLesson(lesson,index)]).filter((entry):entry is [string,AuthoredSampleLesson]=>!!entry[1])
+  a1Lessons.map(lesson=>[lesson.id,buildLesson(lesson)]).filter((entry):entry is [string,AuthoredSampleLesson]=>!!entry[1])
 )
