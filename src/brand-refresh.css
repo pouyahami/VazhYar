@@ -541,3 +541,48 @@
 @media(max-width:1040px){.courses-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.courses-hero{grid-template-columns:1fr;padding:22px}.courses-grid{grid-template-columns:1fr}.courses-page .course-card{min-height:0}}
 @media(max-width:760px){.workspace-sidebar .course-switcher{display:none}}
+
+/* Header sign-up CTA: clearer hierarchy and a more polished, inviting finish */
+.top-actions>a.primary-button.compact{
+  position:relative;
+  min-height:44px;
+  padding:0 17px;
+  gap:10px;
+  border-radius:14px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:-.1px;
+  background:linear-gradient(112deg,#7457ed 0%,#6650d9 48%,#4c7eea 100%);
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 7px 18px -9px rgba(91,67,215,.9),inset 0 1px 0 rgba(255,255,255,.22);
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+.top-actions>a.primary-button.compact::after{
+  content:"";
+  position:absolute;
+  inset:1px;
+  border-radius:12px;
+  background:linear-gradient(115deg,rgba(255,255,255,.13),transparent 52%);
+  pointer-events:none;
+}
+.top-actions>a.primary-button.compact svg{
+  width:16px;
+  height:16px;
+  padding:2px;
+  border-radius:6px;
+  background:rgba(255,255,255,.17);
+  transition:transform .2s ease,background .2s ease;
+}
+.top-actions>a.primary-button.compact:hover{
+  transform:translateY(-2px);
+  filter:saturate(1.12) brightness(1.04);
+  box-shadow:0 12px 24px -9px rgba(91,67,215,.75),inset 0 1px 0 rgba(255,255,255,.28);
+}
+.top-actions>a.primary-button.compact:hover svg{transform:translateX(-3px);background:rgba(255,255,255,.25)}
+.top-actions>a.primary-button.compact:active{transform:translateY(0) scale(.98)}
+.top-actions>a.primary-button.compact:focus-visible{outline:3px solid color-mix(in srgb,var(--purple) 35%,transparent);outline-offset:3px}
+@media(max-width:720px){
+ .top-actions>a.primary-button.compact{min-height:40px;padding:0 12px;gap:7px;border-radius:12px;font-size:11px}
+ .top-actions>a.primary-button.compact svg{width:15px;height:15px}
+}
+@media(prefers-reduced-motion:reduce){.top-actions>a.primary-button.compact,.top-actions>a.primary-button.compact svg{transition:none}}
