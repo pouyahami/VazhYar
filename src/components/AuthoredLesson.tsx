@@ -14,7 +14,7 @@ type Props = {lesson:AuthoredSampleLesson;rtl:boolean;onBack:()=>void;onComplete
 
 export default function AuthoredLesson({lesson,rtl,onBack,onComplete}:Props) {
   const t=(fa:string,en:string)=>rtl?fa:en
-  const storageKey="vazhyar-authored-"+lesson.id
+  const storageKey="vazhyar-authored-"+lesson.id+(lesson.level==="A1"?"-v2":"")
   const [answers,setAnswers]=useState<Record<number,number>>({})
   const [checked,setChecked]=useState<Record<number,boolean>>({})
   const [draft,setDraft]=useState("")
