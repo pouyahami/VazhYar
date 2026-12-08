@@ -89,7 +89,6 @@ export default function AuthoredLesson({lesson,rtl,onBack}:Props) {
   const visibleAlphabet=(lesson.alphabet||[]).slice(alphabetGroupStart,alphabetGroupStart+5)
   const selectedLetter=lesson.alphabet?.[selectedAlphabetIndex]
   const activeIndex=Math.max(0,stages.findIndex(stage=>stage.key===activeStage))
-  const completedChecks=checks.filter(Boolean).length
   const allLettersVisited=!!lesson.alphabet&&lesson.alphabet.every(letter=>visitedLetters[letter.upper])
   const quizPassed=checkedCount===lesson.questions.length&&lesson.questions.length>0&&score/lesson.questions.length>=0.8
   const stageComplete=(index:number)=>{
@@ -102,7 +101,7 @@ export default function AuthoredLesson({lesson,rtl,onBack}:Props) {
     if(key==="mastery")return completedChecks===lesson.mastery.length
     return true
   }
-  const canOpenStage=(index:number)=>index<=activeIndex||stageComplete(index-1)
+  const canOpenStage=(index:number)=>index<=activeIndex||stages.slice(0,index).every((_,i)=>stageComplete(i))
   const goStage=(index:number)=>{const safe=Math.max(0,Math.min(index,stages.length-1));if(canOpenStage(safe))setActiveStage(stages[safe].key)}
 
   return <div className="authored-lesson authored-lesson-redesigned" dir={rtl?"rtl":"ltr"}>
