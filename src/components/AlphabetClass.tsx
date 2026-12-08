@@ -1,5 +1,5 @@
 import { useMemo, useState, useEffect } from 'react'
-import { Award, Volume2, Ear, RotateCcw, CheckCircle2, LockKeyhole, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react'
+import { Award, Volume2, Ear, RotateCcw, CheckCircle2, LockKeyhole } from 'lucide-react'
 
 type Letter = {
   upper: string
