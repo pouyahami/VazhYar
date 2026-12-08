@@ -72,11 +72,12 @@ export default function CourseLibrary({ rtl }: Props) {
     const a0Lessons = curriculumLessons.filter(item => item.level === 'A0')
     const index = a0Lessons.findIndex(item => item.id === lesson.id)
     if (index <= 0) return true
-    const previous = a0Lessons[index - 1]
-    const parts = previous.id.split('-')
-    const legacyKey = `a0-${Math.max(0,Number(parts[1]||1)-1)}-${Math.max(0,Number(parts[2]||1)-1)}`
     const completed = new Set(progress.english?.done || [])
-    return completed.has(previous.id) || completed.has(legacyKey)
+    return a0Lessons.slice(0,index).every(previous => {
+      const parts = previous.id.split('-')
+      const legacyKey = `a0-${Math.max(0,Number(parts[1]||1)-1)}-${Math.max(0,Number(parts[2]||1)-1)}`
+      return completed.has(previous.id) || completed.has(legacyKey)
+    })
   }
   const openLesson = (lesson: Lesson) => { if (!lessonUnlocked(lesson)) return; stopA2Recognition(); setA1Choice(null); setA1Checked(false); setA2Choice(null); setA2Checked(false); setA2Stage('learn'); setA2Draft(''); setGenericStage('learn'); setGenericDraft(''); setGenericChecks([false,false,false]); setA2Transcript(''); setA2VoiceError(''); if (lesson.level === 'A0' && !authoredSampleLessons[lesson.id]) { const parts = lesson.id.split('-'); setA0Start({unit:Math.max(0,Number(parts[1]||1)-1),lesson:Math.max(0,Number(parts[2]||1)-1)}); setSelectedLesson(null); setInteractiveA0(true) } else { setSelectedLesson(lesson); setInteractiveA0(false) } window.scrollTo({top:0,behavior:'smooth'}) }
   const speakA2 = (text: string) => { if (!('speechSynthesis' in window)) { setA2VoiceError(t('پخش گفتار در این مرورگر پشتیبانی نمی‌شود.','Speech playback is not supported in this browser.')); return } window.speechSynthesis.cancel(); const utterance = new SpeechSynthesisUtterance(text); utterance.lang = 'en-US'; utterance.rate = 0.88; utterance.onerror = () => setA2VoiceError(t('پخش جمله با خطا روبه‌رو شد.','Speech playback failed.')); window.speechSynthesis.speak(utterance) }
