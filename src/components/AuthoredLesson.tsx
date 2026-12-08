@@ -14,7 +14,7 @@ type Props = {lesson:AuthoredSampleLesson;rtl:boolean;onBack:()=>void;onComplete
 
 export default function AuthoredLesson({lesson,rtl,onBack,onComplete}:Props) {
   const t=(fa:string,en:string)=>rtl?fa:en
-  const storageKey="vazhyar-authored-"+lesson.id
+  const storageKey="vazhyar-authored-"+lesson.id+(lesson.level==="A1"?"-v2":"")
   const [answers,setAnswers]=useState<Record<number,number>>({})
   const [checked,setChecked]=useState<Record<number,boolean>>({})
   const [draft,setDraft]=useState("")
@@ -105,9 +105,9 @@ export default function AuthoredLesson({lesson,rtl,onBack,onComplete}:Props) {
   const goStage=(index:number)=>{const safe=Math.max(0,Math.min(index,stages.length-1));if(canOpenStage(safe))setActiveStage(stages[safe].key)}
 
   return <div className="authored-lesson authored-lesson-redesigned" dir={rtl?"rtl":"ltr"}>
-    <div className="authored-back-row"><button className="authored-back" onClick={onBack}><ArrowRight size={17}/>{t("بازگشت به فهرست درس‌ها","Back to lessons")}</button><span>{lesson.level} · {t("درس نمونه استاندارد","Authored sample lesson")}</span></div>
+    <div className="authored-back-row"><button className="authored-back" onClick={onBack}><ArrowRight size={17}/>{t("بازگشت به فهرست درس‌ها","Back to lessons")}</button><span>{lesson.level} · {t("درس تعاملی","Interactive lesson")}</span></div>
     <header className="authored-hero">
-      <div className="authored-kicker">{lesson.level} · {t("درس کامل نمونه","Complete sample lesson")}</div>
+      <div className="authored-kicker">{lesson.level} · {t("آموزش و تمرین مرحله‌به‌مرحله","Step-by-step lesson")}</div>
       <h1>{lesson.title}</h1><p>{lesson.objective}</p>
       <div className="authored-progress"><span>{t("پرسش‌های بررسی‌شده","Questions checked")}</span><b>{checkedCount}/{lesson.questions.length}</b><div><i style={{width:(lesson.questions.length?checkedCount/lesson.questions.length*100:0)+"%"}}/></div></div>
     </header>
