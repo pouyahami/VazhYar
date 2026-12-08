@@ -78,3 +78,18 @@
 /* Ensure the custom SVG logo respects its explicit box dimensions. */
 .brand-mark{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center}
 .brand-mark svg{display:block;width:100%;height:100%;flex:0 0 100%}
+
+/* The shared header is an intentional three-part flex row. */
+.topbar{position:sticky;top:0;z-index:100}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:inline-flex;align-items:center;flex:0 0 auto}
+.public-nav{display:flex;align-items:center;justify-content:center;flex:1;min-width:0}
+.top-actions{display:flex;align-items:center;flex:0 0 auto}
+.top-actions .primary-button,.top-actions .text-button,.top-actions .locale-button,.top-actions .icon-button{display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:720px){
+ .topbar-inner{gap:8px}
+ .public-nav{display:none}
+ .top-actions{gap:6px}
+ .top-actions .text-button{display:none}
+ .top-actions .locale-button{min-width:40px;padding-inline:8px}
+}
