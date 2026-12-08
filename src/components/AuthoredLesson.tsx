@@ -10,9 +10,9 @@ type Recognition = {
   start:()=>void; stop:()=>void
 }
 type SpeechWindow = Window & {SpeechRecognition?:new()=>Recognition;webkitSpeechRecognition?:new()=>Recognition}
-type Props = {lesson:AuthoredSampleLesson;rtl:boolean;onBack:()=>void}
+type Props = {lesson:AuthoredSampleLesson;rtl:boolean;onBack:()=>void;onComplete:()=>void}
 
-export default function AuthoredLesson({lesson,rtl,onBack}:Props) {
+export default function AuthoredLesson({lesson,rtl,onBack,onComplete}:Props) {
   const t=(fa:string,en:string)=>rtl?fa:en
   const storageKey="vazhyar-authored-"+lesson.id
   const [answers,setAnswers]=useState<Record<number,number>>({})
@@ -190,7 +190,7 @@ export default function AuthoredLesson({lesson,rtl,onBack}:Props) {
       <button type="button" className="authored-stage-prev" onClick={()=>goStage(activeIndex-1)} disabled={activeIndex===0}>{t("مرحله قبل","Previous")}</button>
       {activeIndex<stages.length-1
         ? <button type="button" className="authored-stage-next" onClick={()=>goStage(activeIndex+1)} disabled={!stageComplete(activeIndex)}>{t("مرحله بعد","Continue")} <ArrowRight size={16}/></button>
-        : <button type="button" className="authored-stage-next" onClick={onBack} disabled={!stageComplete(activeIndex)}>{t("بازگشت به مسیر یادگیری","Back to learning path")} <CheckCircle2 size={16}/></button>}
+        : <button type="button" className="authored-stage-next" onClick={()=>{if(stageComplete(activeIndex)){onComplete();onBack()}}} disabled={!stageComplete(activeIndex)}>{t("ثبت تسلط و بازگشت به مسیر یادگیری","Record mastery & return to path")} <CheckCircle2 size={16}/></button>}
     </div>
   </div>
 }
