@@ -2,72 +2,79 @@ import { a1LessonContent } from "./a1LessonContent"
 import { curriculumLessons } from "./curriculum"
 import type { AuthoredSampleLesson } from "./authoredSampleLessons"
 
-function uniqueExamples(items:{en:string;fa:string}[]) {
+function uniqueSentences(items:string[]) {
   const seen=new Set<string>()
-  return items.filter(item=>{
-    const key=item.en.trim().toLowerCase()
+  return items.map(item=>item.trim()).filter(item=>{
+    const key=item.toLowerCase()
     if(!key||seen.has(key))return false
-    seen.add(key);return true
-  }).slice(0,3)
+    seen.add(key)
+    return true
+  })
 }
 
-function buildLesson(lesson:typeof curriculumLessons[number],index:number):AuthoredSampleLesson|undefined {
+function buildLesson(lesson:typeof curriculumLessons[number]):AuthoredSampleLesson|undefined {
   const content=a1LessonContent[lesson.id]
   if(!content)return
+
   const topic=lesson.title
-  const first=content.example
-  const second=lesson.example
-  const correct=content.options[content.answer]
-  const examples=uniqueExamples([
-    {en:first,fa:content.translation},
-    {en:second,fa:"نمونه‌ای از کاربرد این موضوع در یک موقعیت روزمره."},
-    ...( /[A-Za-z].*[.!?]/.test(correct) ? [{en:correct,fa:"نمونه درست برای تمرین ساختار همین درس."}] : [])
-  ])
-  const readingText=[
-    "Mina is talking about a familiar situation.",
-    first,
-    second,
-    "She reads both sentences again and notices how the language pattern helps her express the meaning clearly."
-  ].join(" ")
+  const first=content.example.trim()
+  const second=lesson.example.trim()
+  const examples=uniqueSentences([first,second]).slice(0,2).map((en,i)=>({
+    en,
+    fa:i===0?content.translation:"ابتدا معنی این جمله را خودت حدس بزن و سپس ساختار آن را با مثال اول مقایسه کن."
+  }))
+  const readingText=uniqueSentences([first,second]).join("\n\n")
   const dialogue=[
-    {speaker:"Teacher",en:"Can you give me an example?",fa:"می‌توانی یک مثال بزنی؟"},
+    {speaker:"Teacher",en:"Can you use this pattern in your own sentence?",fa:"می‌توانی این الگو را در جمله‌ای از خودت به کار ببری؟"},
     {speaker:"Learner",en:first,fa:content.translation},
-    {speaker:"Teacher",en:"Can you give me one more?",fa:"می‌توانی یک مثال دیگر هم بزنی؟"},
-    {speaker:"Learner",en:second,fa:"نمونه دوم برای نشان‌دادن همین ساختار در بافتی دیگر."}
-  ]
-  const listeningScript=dialogue.map(line=>line.speaker+": "+line.en).join(" ")
-  const questions=[
-    {skill:"language",prompt:content.question,options:[...content.options],answer:content.answer,feedback:content.feedback},
-    {skill:"reading",prompt:"What does Mina notice when she reads the two sentences again?",options:["How the language pattern expresses meaning","The colour of the sentences","The number of pages in the book"],answer:0,feedback:"متن می‌گوید Mina notices how the language pattern helps her express the meaning clearly."}
-  ]
-  const nextId=curriculumLessons.filter(item=>item.level==="A1")[Math.min(index+1,39)]?.id
-  const previousId=curriculumLessons.filter(item=>item.level==="A1")[Math.max(index-1,0)]?.id
+    {speaker:"Teacher",en:"Can you give one more example?",fa:"می‌توانی یک مثال دیگر هم بزنی؟"},
+    {speaker:"Learner",en:second,fa:"معنی نمونه دوم را خودت از بافت و ساختار جمله استخراج کن."}
+  ].filter(line=>line.en)
+  const listeningScript=uniqueSentences([first,second]).join(" ... ")
+  const a1Lessons=curriculumLessons.filter(item=>item.level==="A1")
+  const lessonIndex=a1Lessons.findIndex(item=>item.id===lesson.id)
+  const nextId=a1Lessons[lessonIndex+1]?.id
+  const previousId=a1Lessons[lessonIndex-1]?.id
+
   return {
-    id:lesson.id,level:"A1",title:topic,
-    objective:"خروجی مورد انتظار: "+lesson.detail,
+    id:lesson.id,
+    level:"A1",
+    title:topic,
+    objective:"خروجی قابل سنجش: "+lesson.detail,
     explanation:[
       ...content.explain,
-      "برای استفاده واقعی از این نکته، ابتدا فاعل و زمان یا موقعیت جمله را مشخص کن؛ سپس الگوی بالا را انتخاب و جمله را با صدای بلند بخوان. در پایان یک مثال تازه از زندگی خودت بساز."
+      "حالا الگو را در مثال‌ها پیدا کن: ابتدا نقش واژه‌ها و معنی جمله را مشخص کن، سپس بدون نگاه‌کردن به نمونه یک جمله تازه درباره زندگی خودت بساز."
     ],
-    pattern:content.pattern,commonError:content.commonError,examples,
-    situation:"در کلاس یا یک موقعیت روزمره، باید از موضوع «"+topic+"» برای رساندن یک پیام روشن استفاده کنی. ابتدا نمونه را بررسی کن و سپس همان الگو را در پاسخ خودت به کار ببر.",
+    pattern:content.pattern,
+    commonError:content.commonError,
+    examples,
+    situation:"کاربرد این مبحث در ارتباط روزمره: "+lesson.detail+" ابتدا نمونه‌ها را بخوان و سپس همان کارکرد را در یک جمله شخصی اجرا کن.",
     dialogue,
-    reading:{title:"Reading · "+topic,text:readingText},
-    listening:{title:"Listening · guided example",script:listeningScript,instruction:"گفت‌وگو را یک بار برای فهم موضوع و بار دوم برای تشخیص الگوی کلیدی گوش کن. سپس جمله آخر را با صدای بلند تکرار کن."},
-    questions,
+    reading:{
+      title:"خواندن و مقایسه مثال‌های واقعی درس · "+topic,
+      text:readingText
+    },
+    listening:{
+      title:"شنیدن و تشخیص الگوی درس · "+topic,
+      script:listeningScript,
+      instruction:"جمله‌ها با صدای مصنوعی مرورگر پخش می‌شوند، نه فایل ضبط‌شده گوینده بومی. بار اول فقط معنی کلی را دنبال کن؛ بار دوم به ترتیب واژه‌ها و الگوی «"+content.pattern+"» گوش بده و سپس جمله‌ها را با صدای بلند تکرار کن."
+    },
+    questions:[
+      {skill:"language",prompt:content.question,options:[...content.options],answer:content.answer,feedback:content.feedback}
+    ],
     production:{
-      title:"تمرین تولیدی · "+topic,
-      prompt:content.task+" سپس یک جمله دیگر بساز و آن را با الگوی کلیدی و خطای رایج مقایسه کن.",
-      scaffold:"My example: ____\nOne more sentence: ____\nKey pattern: "+content.pattern+"\nCheck: ____",
+      title:"تولید جمله مستقل · "+topic,
+      prompt:content.task+" سپس یک جمله تازه بساز و توضیح بده چرا این الگو برای منظورت مناسب است.",
+      scaffold:"My example: ____\nOne more sentence: ____\nKey pattern: "+content.pattern+"\nCheck my sentence: ____",
       model:first
     },
     speaking:{
-      prompt:"موضوع «"+topic+"» را با زبان ساده توضیح بده، الگوی کلیدی را نام ببر و یک مثال از خودت بساز. سپس نمونه زیر را با صدای بلند تکرار کن.",
-      model:"The key pattern is "+content.pattern+". For example, "+first
+      prompt:"بدون خواندن متن، درباره موضوع «"+topic+"» یک پاسخ کوتاه بده. سپس یک مثال از زندگی خودت بساز و آن را با جمله نمونه مقایسه کن.",
+      model:first
     },
     mastery:[
-      "می‌توانم مفهوم اصلی «"+topic+"» را بدون نگاه‌کردن به متن توضیح بدهم.",
-      "می‌توانم الگوی کلیدی را در یک مثال تازه به کار ببرم.",
+      "می‌توانم مفهوم اصلی «"+topic+"» را با زبان خودم توضیح بدهم.",
+      "می‌توانم الگوی کلیدی را در یک جمله تازه و درست به کار ببرم.",
       "می‌توانم خطای رایج این درس را تشخیص بدهم و اصلاح کنم."
     ],
     review:[previousId,nextId].filter((value):value is string=>!!value&&value!==lesson.id)
@@ -76,5 +83,5 @@ function buildLesson(lesson:typeof curriculumLessons[number],index:number):Autho
 
 const a1Lessons=curriculumLessons.filter(lesson=>lesson.level==="A1")
 export const a1AuthoredLessons:Record<string,AuthoredSampleLesson>=Object.fromEntries(
-  a1Lessons.map((lesson,index)=>[lesson.id,buildLesson(lesson,index)]).filter((entry):entry is [string,AuthoredSampleLesson]=>!!entry[1])
+  a1Lessons.map(lesson=>[lesson.id,buildLesson(lesson)]).filter((entry):entry is [string,AuthoredSampleLesson]=>!!entry[1])
 )
