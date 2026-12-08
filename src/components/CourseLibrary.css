@@ -136,3 +136,7 @@
 .cl-generic-check{display:flex;align-items:flex-start;gap:10px;padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--bg);font-size:12px;line-height:1.8;cursor:pointer}
 .cl-generic-check input{margin-top:4px;accent-color:var(--purple)}
 @media(max-width:760px){.cl-generic-lesson{padding:13px}.cl-generic-lesson .cl-teaching-section{padding:18px 0}}
+
+
+/* A0 lessons that depend on earlier mastery stay visible with a clear locked state. */
+.cl-lesson-row:disabled,.cl-result-row:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.45)}
