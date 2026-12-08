@@ -74,3 +74,7 @@
 @media(max-width:980px){.topbar-inner{width:min(100% - 36px,1320px)}.workspace{gap:16px}.workspace-sidebar{border-radius:20px}}
 @media(max-width:720px){.topbar-inner{min-height:70px;width:calc(100% - 28px)}.brand{gap:9px}.brand-mark{width:40px;height:40px;border-radius:14px}.top-actions{gap:6px}.top-actions .text-button{display:none}.top-actions .primary-button{padding-inline:12px}.hero-section::before{width:100%;height:320px;inset-inline-end:0;top:0}.workspace-sidebar{border-radius:18px}.workspace-header{padding-bottom:16px;margin-bottom:18px}.site-footer .footer-inner{width:calc(100% - 32px)}}
 @media(prefers-reduced-motion:reduce){.brand-mark,.primary-button,.secondary-button,.sidebar-link,.course-card{transition:none!important}}
+
+/* Ensure the custom SVG logo respects its explicit box dimensions. */
+.brand-mark{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center}
+.brand-mark svg{display:block;width:100%;height:100%;flex:0 0 100%}
