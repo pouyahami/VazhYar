@@ -10,9 +10,9 @@ type Recognition = {
   start:()=>void; stop:()=>void
 }
 type SpeechWindow = Window & {SpeechRecognition?:new()=>Recognition;webkitSpeechRecognition?:new()=>Recognition}
-type Props = {lesson:AuthoredSampleLesson;rtl:boolean;onBack:()=>void}
+type Props = {lesson:AuthoredSampleLesson;rtl:boolean;onBack:()=>void;onComplete:()=>void}
 
-export default function AuthoredLesson({lesson,rtl,onBack}:Props) {
+export default function AuthoredLesson({lesson,rtl,onBack,onComplete}:Props) {
   const t=(fa:string,en:string)=>rtl?fa:en
   const storageKey="vazhyar-authored-"+lesson.id
   const [answers,setAnswers]=useState<Record<number,number>>({})
@@ -26,19 +26,21 @@ export default function AuthoredLesson({lesson,rtl,onBack}:Props) {
   const [hydrated,setHydrated]=useState(false)
   const [activeStage,setActiveStage]=useState("learn")
   const [selectedAlphabetIndex,setSelectedAlphabetIndex]=useState(0)
+  const [visitedLetters,setVisitedLetters]=useState<Record<string,boolean>>({})
+  const [listeningPlayed,setListeningPlayed]=useState(false)
 
   useEffect(()=>{
     try {
-      const saved=JSON.parse(localStorage.getItem(storageKey)||"{}") as {draft?:string;checks?:boolean[];answers?:Record<number,number>;checked?:Record<number,boolean>}
-      setDraft(saved.draft||"");setChecks(saved.checks||[false,false,false]);setAnswers(saved.answers||{});setChecked(saved.checked||{})
+      const saved=JSON.parse(localStorage.getItem(storageKey)||"{}") as {draft?:string;checks?:boolean[];answers?:Record<number,number>;checked?:Record<number,boolean>;visitedLetters?:Record<string,boolean>;listeningPlayed?:boolean}
+      setDraft(saved.draft||"");setChecks(saved.checks||[false,false,false]);setAnswers(saved.answers||{});setChecked(saved.checked||{});setVisitedLetters(saved.visitedLetters||{});setListeningPlayed(!!saved.listeningPlayed)
     } catch {setDraft("");setChecks([false,false,false]);setAnswers({});setChecked({})}
     setHydrated(true)
   },[storageKey])
 
   useEffect(()=>{
     if(!hydrated)return
-    try {localStorage.setItem(storageKey,JSON.stringify({draft,checks,answers,checked}))} catch {/* Storage may be unavailable. */}
-  },[storageKey,draft,checks,answers,checked,hydrated])
+    try {localStorage.setItem(storageKey,JSON.stringify({draft,checks,answers,checked,visitedLetters,listeningPlayed}))} catch {/* Storage may be unavailable. */}
+  },[storageKey,draft,checks,answers,checked,visitedLetters,listeningPlayed,hydrated])
 
   useEffect(()=>()=>{try{recognition?.stop()}catch{/* Already stopped. */};if("speechSynthesis" in window)window.speechSynthesis.cancel()},[recognition])
 
@@ -87,7 +89,20 @@ export default function AuthoredLesson({lesson,rtl,onBack}:Props) {
   const visibleAlphabet=(lesson.alphabet||[]).slice(alphabetGroupStart,alphabetGroupStart+5)
   const selectedLetter=lesson.alphabet?.[selectedAlphabetIndex]
   const activeIndex=Math.max(0,stages.findIndex(stage=>stage.key===activeStage))
-  const goStage=(index:number)=>setActiveStage(stages[Math.max(0,Math.min(index,stages.length-1))].key)
+  const allLettersVisited=!!lesson.alphabet&&lesson.alphabet.every(letter=>visitedLetters[letter.upper])
+  const quizPassed=checkedCount===lesson.questions.length&&lesson.questions.length>0&&score/lesson.questions.length>=0.8
+  const stageComplete=(index:number)=>{
+    const key=stages[index]?.key
+    if(key==="learn")return true
+    if(key==="alphabet")return allLettersVisited
+    if(key==="listening")return listeningPlayed
+    if(key==="quiz")return quizPassed
+    if(key==="writing")return draft.trim().length>=8
+    if(key==="mastery")return completedChecks===lesson.mastery.length
+    return true
+  }
+  const canOpenStage=(index:number)=>index<=activeIndex||stages.slice(0,index).every((_,i)=>stageComplete(i))
+  const goStage=(index:number)=>{const safe=Math.max(0,Math.min(index,stages.length-1));if(canOpenStage(safe))setActiveStage(stages[safe].key)}
 
   return <div className="authored-lesson authored-lesson-redesigned" dir={rtl?"rtl":"ltr"}>
     <div className="authored-back-row"><button className="authored-back" onClick={onBack}><ArrowRight size={17}/>{t("بازگشت به فهرست درس‌ها","Back to lessons")}</button><span>{lesson.level} · {t("درس نمونه استاندارد","Authored sample lesson")}</span></div>
@@ -99,14 +114,14 @@ export default function AuthoredLesson({lesson,rtl,onBack}:Props) {
     <nav className="authored-stepper" aria-label={t("مراحل درس","Lesson steps")}>
       <div className="authored-stepper-top"><div><small>{t("مرحله","STEP")} {activeIndex+1} {t("از","OF")} {stages.length}</small><strong>{stages[activeIndex].title}</strong><span>{stages[activeIndex].hint}</span></div><b>{Math.round((activeIndex+1)/stages.length*100)}%</b></div>
       <div className="authored-step-track"><i style={{width:((activeIndex+1)/stages.length*100)+"%"}}/></div>
-      <div className="authored-step-list">{stages.map((stage,index)=><button type="button" key={stage.key} className={index===activeIndex?"active":index<activeIndex?"done":""} onClick={()=>goStage(index)}><span>{index<activeIndex?"✓":index+1}</span><b>{stage.title}</b></button>)}</div>
+      <div className="authored-step-list">{stages.map((stage,index)=><button type="button" key={stage.key} className={index===activeIndex?"active":index<activeIndex?"done":""} onClick={()=>goStage(index)} disabled={!canOpenStage(index)}><span>{stageComplete(index)?"✓":index+1}</span><b>{stage.title}</b></button>)}</div>
     </nav>
 
     {lesson.alphabet&&activeStage==="alphabet"&&<section className="authored-section authored-stage-panel">
       <div className="authored-section-heading"><BookOpen/><div><small>{t("مرجع دیداری","Visual reference")}</small><h2>{t("الفبای کامل انگلیسی","The English alphabet")}</h2></div></div>
       <p>{t("لازم نیست ۲۶ حرف را یک‌جا حفظ کنی. هر بار فقط یک گروه کوچک را ببین؛ روی حرف بزن تا نام، صدای نمونه و یک کلمه را جداگانه یاد بگیری.","You do not need to memorise all 26 letters at once. Study one small group at a time; select a letter to learn its name, sound and one example word.")}</p>
-      <div className="authored-alphabet-groups" dir="ltr">{Array.from({length:6},(_,i)=><button type="button" key={i} className={alphabetGroupStart===i*5?"active":""} onClick={()=>setSelectedAlphabetIndex(Math.min(i*5,25))}>{i===5?"Z":String.fromCharCode(65+i*5)+"–"+String.fromCharCode(65+Math.min(i*5+4,25))}</button>)}</div>
-      <div className="authored-alphabet-grid" dir="ltr">{visibleAlphabet.map(item=><button type="button" className={"authored-letter "+(selectedLetter?.upper===item.upper?"selected":"")} key={item.upper} onClick={()=>setSelectedAlphabetIndex((lesson.alphabet||[]).findIndex(x=>x.upper===item.upper))}>
+      <p className="authored-stage-hint">{t("حروف مشاهده‌شده: ","Letters explored: ")}{Object.values(visitedLetters).filter(Boolean).length}/26</p><div className="authored-alphabet-groups" dir="ltr">{Array.from({length:6},(_,i)=><button type="button" key={i} className={alphabetGroupStart===i*5?"active":""} onClick={()=>setSelectedAlphabetIndex(Math.min(i*5,25))}>{i===5?"Z":String.fromCharCode(65+i*5)+"–"+String.fromCharCode(65+Math.min(i*5+4,25))}</button>)}</div>
+      <div className="authored-alphabet-grid" dir="ltr">{visibleAlphabet.map(item=><button type="button" className={"authored-letter "+(selectedLetter?.upper===item.upper?"selected":"")} key={item.upper} onClick={()=>{setSelectedAlphabetIndex((lesson.alphabet||[]).findIndex(x=>x.upper===item.upper));setVisitedLetters(v=>({...v,[item.upper]:true}))}}>
         <span className="authored-letter-pair"><b>{item.upper}</b><span>{item.lower}</span></span><small>{item.name}</small>
       </button>)}</div>
       {selectedLetter&&<div className="authored-selected-letter" dir="ltr"><div className="authored-selected-glyph"><b>{selectedLetter.upper}</b><span>{selectedLetter.lower}</span></div><div><small>{t("نام حرف","LETTER NAME")}</small><strong>{selectedLetter.name}</strong><small>{t("صدای رایج","COMMON SOUND")}</small><b>{selectedLetter.sound}</b></div><div><small>{t("کلمه نمونه","EXAMPLE WORD")}</small><strong>{selectedLetter.word}</strong><span>{selectedLetter.meaning}</span><button onClick={()=>speak(selectedLetter.name+". "+selectedLetter.word)}><Volume2 size={15}/>{t("شنیدن","Listen")}</button></div></div>}
@@ -134,7 +149,7 @@ export default function AuthoredLesson({lesson,rtl,onBack}:Props) {
     {activeStage==="listening"&&<section className="authored-section">
       <div className="authored-section-heading"><Headphones/><div><small>04 · {t("درک شنیداری","Listening")}</small><h2>{lesson.listening.title}</h2></div></div>
       <p>{lesson.listening.instruction}</p><div className="authored-listening-script" dir="ltr">{lesson.listening.script}</div>
-      <div className="authored-inline-action"><button onClick={()=>speak(lesson.listening.script)}><Volume2 size={16}/>{t("پخش متن شنیداری","Play listening script")}</button><span>{t("صوت با موتور گفتار مرورگر تولید می‌شود، فایل ضبط‌شده نیست.","Audio is generated by the browser, not prerecorded.")}</span></div>
+      <div className="authored-inline-action"><button onClick={()=>{setListeningPlayed(true);speak(lesson.listening.script)}}><Volume2 size={16}/>{t("پخش متن شنیداری","Play listening script")}</button><span>{t("صوت با موتور گفتار مرورگر تولید می‌شود، فایل ضبط‌شده نیست.","Audio is generated by the browser, not prerecorded.")}</span></div>
     </section>}
 
     {activeStage==="quiz"&&<section className="authored-section">
@@ -174,8 +189,8 @@ export default function AuthoredLesson({lesson,rtl,onBack}:Props) {
     <div className="authored-stage-navigation">
       <button type="button" className="authored-stage-prev" onClick={()=>goStage(activeIndex-1)} disabled={activeIndex===0}>{t("مرحله قبل","Previous")}</button>
       {activeIndex<stages.length-1
-        ? <button type="button" className="authored-stage-next" onClick={()=>goStage(activeIndex+1)}>{t("مرحله بعد","Continue")} <ArrowRight size={16}/></button>
-        : <button type="button" className="authored-stage-next" onClick={onBack}>{t("بازگشت به مسیر یادگیری","Back to learning path")} <CheckCircle2 size={16}/></button>}
+        ? <button type="button" className="authored-stage-next" onClick={()=>goStage(activeIndex+1)} disabled={!stageComplete(activeIndex)}>{t("مرحله بعد","Continue")} <ArrowRight size={16}/></button>
+        : <button type="button" className="authored-stage-next" onClick={()=>{if(stageComplete(activeIndex)){onComplete();onBack()}}} disabled={!stageComplete(activeIndex)}>{t("ثبت تسلط و بازگشت به مسیر یادگیری","Record mastery & return to path")} <CheckCircle2 size={16}/></button>}
     </div>
   </div>
 }
