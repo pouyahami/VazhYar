@@ -88,7 +88,7 @@ export default function CourseLibrary({ rtl }: Props) {
 
   if (interactiveA0) return <div className="course-library"><div className="cl-back-row"><button className="cl-back" onClick={() => setInteractiveA0(false)}><ArrowRight size={16}/>{t('بازگشت به مسیر یادگیری','Back to learning path')}</button><span className="cl-breadcrumb">A0 · {t('شروع از صفر','Start from zero')}</span></div><A0Course key={`${a0Start.unit}-${a0Start.lesson}`} rtl={rtl} initialUnitIndex={a0Start.unit} initialLessonIndex={a0Start.lesson} onLessonComplete={(id) => recordLessonDone('english', `a0-${id}`, englishTotal)}/></div>
 
-  if (selectedLesson && (authoredSampleLessons[selectedLesson.id] || a1AuthoredLessons[selectedLesson.id])) return <AuthoredLesson lesson={authoredSampleLessons[selectedLesson.id] || a1AuthoredLessons[selectedLesson.id]} rtl={rtl} onBack={() => setSelectedLesson(null)} />
+  if (selectedLesson && (authoredSampleLessons[selectedLesson.id] || a1AuthoredLessons[selectedLesson.id])) return <AuthoredLesson lesson={authoredSampleLessons[selectedLesson.id] || a1AuthoredLessons[selectedLesson.id]} rtl={rtl} onBack={() => setSelectedLesson(null)} onComplete={() => recordLessonDone("english", selectedLesson.id, englishTotal)} />
 
   if (selectedLesson) return <div className="course-library">
     <div className="cl-back-row"><button className="cl-back" onClick={() => setSelectedLesson(null)}><ArrowRight size={16}/>{t('بازگشت به فهرست درس‌ها','Back to all lessons')}</button><span className="cl-breadcrumb">{selectedLesson.level} / {selectedLesson.unitTitle}</span></div>
