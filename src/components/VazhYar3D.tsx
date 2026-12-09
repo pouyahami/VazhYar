@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react'
+
 type VazhYar3DVariant = 'hero' | 'dashboard' | 'path' | 'assessment'
 
 type Props = {
@@ -14,7 +16,7 @@ export default function VazhYar3D({ variant = 'hero', rtl = true }: Props) {
       {variant === 'path' ? (
         <div className="vy3d-path-map">
           {['A0', 'A1', 'A2', 'B1', 'B2', 'C1'].map((level, index) => (
-            <span className="vy3d-path-node" key={level} style={{ '--node-index': index } as React.CSSProperties}>
+            <span className="vy3d-path-node" key={level} style={{ '--node-index': index } as CSSProperties}>
               {level}
             </span>
           ))}
