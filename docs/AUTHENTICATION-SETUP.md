@@ -54,6 +54,7 @@ Never put the Google Client Secret or a Supabase service-role key in Vite enviro
 - Sign in with an unknown email: the app must not silently create an account.
 - Reject an incorrect or expired code and allow a resend.
 - Sign in with Google and return to the dashboard.
+- Request a password reset, open the recovery email, set a new password, and return to the dashboard.
 - Reload a protected page while signed in: remain signed in.
 - Open a learner route in a private/incognito window: be redirected to login.
 - Sign out and verify that protected pages are no longer accessible.
