@@ -10,7 +10,7 @@ import { a2LessonContent } from '../data/a2LessonContent'
 import './CourseLibrary.css'
 import { recordLessonDone, useCourses } from '../lib/courses'
 import Flag from './Flag'
-import LearningIslands3D from './LearningIslands3D'
+import VazhYar3D from './VazhYar3D'
 type SpeechRecognitionLike = {
   lang: string
   interimResults: boolean
@@ -37,7 +37,6 @@ export default function CourseLibrary({ rtl }: Props) {
   const { activeId, activeCourse, percent, select, progress } = useCourses()
   const englishTotal = curriculumLessons.length
   const [activeLevel, setActiveLevel] = useState('A0')
-  const [pathView, setPathView] = useState<'3d' | 'classic'>('3d')
   const [expandedUnits, setExpandedUnits] = useState<string[]>(['A0-1'])
   const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null)
   const [search, setSearch] = useState('')
@@ -150,6 +149,7 @@ export default function CourseLibrary({ rtl }: Props) {
   return <div className="course-library">
     <section className="cl-hero cl-hero-simple">
       <div className="cl-hero-copy"><span className="cl-eyebrow"><BookOpen size={14}/>{t('مسیر یادگیری انگلیسی','YOUR ENGLISH LEARNING PATH')}</span><h1>{t('از کجا شروع کنیم؟','Where should you begin?')}</h1><p>{t('۶ سطح و '+totalLessons+' درس در مسیر آموزشی قرار دارد. اگر هنوز الفبا را نمی‌شناسی، از A0 شروع کن.','Choose from six levels and '+totalLessons+' lessons. If you are new to the alphabet, start with A0.')}</p></div>
+      <VazhYar3D variant="path" rtl={rtl}/>
     </section>
     <section className="cl-quick-start"><div className="cl-quick-start-icon"><GraduationCap size={27}/></div><div className="cl-quick-start-copy"><small>{t('پیشنهاد واژیار برای شروع','VAZHYAR RECOMMENDS')}</small><h2>{t('تازه‌کاری؟ از الفبا شروع کن','New to English? Start with the alphabet')}</h2><p>{t('سطح A0 برای کسی است که حتی حروف انگلیسی را نمی‌شناسد. قدم‌به‌قدم همراهت می‌آییم و لازم نیست چیزی از قبل بلد باشی.','A0 is for complete beginners—even if you do not know the English letters yet. We will guide you one step at a time.')}</p><button onClick={()=>setInteractiveA0(true)}>{t('شروع اولین درس · الفبای انگلیسی','Start lesson 1 · English alphabet')}<ArrowLeft size={16}/></button></div><div className="cl-quick-start-note"><b>A0</b><span>{t('بدون پیش‌نیاز','No prerequisites')}</span><small>{t('شروع از صفر مطلق','Absolute beginner')}</small></div></section>
     <div className="cl-toolbar"><div><h2>{t('یا سطح دیگری را انتخاب کن','Or choose another level')}</h2><p>{t('اگر قبلاً انگلیسی خوانده‌ای، سطح مناسب خودت را انتخاب کن.','If you have studied English before, choose the level that suits you.')}</p></div><label className="cl-search"><Search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder={t('جست‌وجوی نام درس...','Search lesson titles...')}/>{search&&<button onClick={()=>setSearch('')} aria-label="Clear search"><X size={15}/></button>}</label></div>
