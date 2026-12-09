@@ -1,0 +1,3 @@
+/* Safe, CSS-only 3D accents for the public landing page. */
+.vy3d-scene{z-index:0}
+.hero-art>.orbit,.hero-art>.preview-card,.hero-art>.floating-pill,.hero-art>.hero-streak{z-index:2}
