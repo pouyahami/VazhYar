@@ -17,14 +17,9 @@ export default function ThreeMascot({
   label = 'همراه هوشمند واژیار',
 }: ThreeMascotProps) {
   const mountRef = useRef<HTMLDivElement>(null)
-  const [currentMood, setCurrentMood] = useState(mood)
   const [sayText, setSayText] = useState('')
   const animFrameRef = useRef<number | null>(null)
   const mouseRef = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 })
-
-  useEffect(() => {
-    setCurrentMood(mood)
-  }, [mood])
 
   useEffect(() => {
     const container = mountRef.current
@@ -186,7 +181,6 @@ export default function ThreeMascot({
     // Animation loop
     let clock = new THREE.Clock()
     let blinkTimer = 0
-    let isBlinking = false
 
     const animate = () => {
       animFrameRef.current = requestAnimationFrame(animate)
@@ -224,13 +218,11 @@ export default function ThreeMascot({
         // Blink animation
         blinkTimer += delta
         if (blinkTimer > 3.2) {
-          isBlinking = true
           leftEye.scale.y = 0.1
           rightEye.scale.y = 0.1
           if (blinkTimer > 3.35) {
             leftEye.scale.y = 1
             rightEye.scale.y = 1
-            isBlinking = false
             blinkTimer = 0
           }
         }
@@ -269,7 +261,6 @@ export default function ThreeMascot({
     ]
     const chosen = greetings[Math.floor(Math.random() * greetings.length)]
     setSayText(chosen)
-    setCurrentMood('celebrating')
 
     // Speech audio feedback
     if ('speechSynthesis' in window) {
@@ -282,13 +273,13 @@ export default function ThreeMascot({
 
     setTimeout(() => {
       setSayText('')
-      setCurrentMood('curious')
     }, 4000)
   }
 
   return (
     <div
       className={`mascot-3d-wrapper ${className}`}
+      data-mood={sayText ? 'celebrating' : mood}
       style={{ width: size, height: size, position: 'relative' }}
       onClick={handleCompanionClick}
       title="کلیک کن تا صحبت کنیم!"
