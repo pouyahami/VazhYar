@@ -4,6 +4,8 @@ import CourseLibrary from './components/CourseLibrary'
 import CourseSwitcher from './components/CourseSwitcher'
 import CoursesPage from './components/CoursesPage'
 import { syncEnglishProgress } from './lib/courses'
+import VazhYar3D from './components/VazhYar3D'
+import './3d-safe.css'
 import { curriculumLessons } from './data/curriculum'
 import { ArrowLeft, ArrowRight, Award, BarChart3, BookOpen, Brain, Check, ChevronLeft, ClipboardList, Compass, GraduationCap, Headphones, Home, Languages, LayoutDashboard, LogIn, Menu, Moon, Settings, ShieldCheck, Sparkles, Sun, Target, Trophy, User, Users, X, Zap } from 'lucide-react'
 
@@ -100,6 +102,7 @@ function HomePage({rtl,go}:{rtl:boolean;go:(r:Route)=>void}){
     </div>
    </div>
    <div className="hero-art">
+    <VazhYar3D rtl={rtl}/>
     <div className="orbit orbit-one"/><div className="orbit orbit-two"/>
     <div className="preview-card">
      <div className="preview-icon"><GraduationCap/></div>
