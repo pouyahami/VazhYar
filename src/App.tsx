@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import type { User } from '@supabase/supabase-js'
+import type { User as SupabaseUser } from '@supabase/supabase-js'
 import { supabase } from './lib/supabase'
 import CourseLibrary from './components/CourseLibrary'
 import CourseSwitcher from './components/CourseSwitcher'
@@ -29,7 +29,7 @@ export default function App(){
  const [route,setRoute]=useState<Route>(readRoute); const [locale,setLocale]=useState<Locale>('fa'); const [theme,setTheme]=useState<Theme>(()=>(localStorage.getItem('vazhyar-theme') as Theme)||'light'); const [menu,setMenu]=useState(false); const [qIndex,setQIndex]=useState(0); const [answers,setAnswers]=useState<Record<number,number>>({}); const [notice,setNotice]=useState(''); const [ownerStatus,setOwnerStatus]=useState<'idle'|'checking'|'ok'>('idle')
  const rtl=locale==='fa'; const names=rtl?faNames:enNames
  const requiresAuth=['update-password','profile-setup','goals','assessment','result',...studentNav,'tests','reports','achievements','profile','settings'].includes(route)
- const [authUser,setAuthUser]=useState<User|null>(null); const [authReady,setAuthReady]=useState(!supabase)
+ const [authUser,setAuthUser]=useState<SupabaseUser|null>(null); const [authReady,setAuthReady]=useState(!supabase)
  useEffect(()=>{if(!supabase){setAuthReady(true);return}let active=true;void supabase.auth.getSession().then(({data})=>{if(active){setAuthUser(data.session?.user??null);setAuthReady(true)}}).catch(()=>{if(active)setAuthReady(true)});const {data:{subscription}}=supabase.auth.onAuthStateChange((event,session)=>{setAuthUser(session?.user??null);setAuthReady(true);if(event==='PASSWORD_RECOVERY'){history.replaceState({},'', '/update-password');setRoute('update-password')}});return()=>{active=false;subscription.unsubscribe()}},[])
  useEffect(()=>{if(!requiresAuth||!authReady)return;if(!authUser){const next=location.pathname+location.search;history.replaceState({},'', '/login?next='+encodeURIComponent(next));setRoute('login')}},[requiresAuth,authReady,authUser])
  useEffect(()=>{if(!adminNav.includes(route))return;const token=sessionStorage.getItem('vazhyar-owner-token');if(!token){sessionStorage.removeItem('vazhyar-owner-token');history.replaceState({},'', '/_owner');setRoute('owner-access');return}setOwnerStatus('checking');const api=(import.meta.env.VITE_ADMIN_API_URL as string|undefined)||'';if(!api){sessionStorage.removeItem('vazhyar-owner-token');history.replaceState({},'', '/_owner');setRoute('owner-access');return}fetch(api+'/auth/session',{headers:{Authorization:'Bearer '+token}}).then(r=>{if(!r.ok)throw new Error('Unauthorized');setOwnerStatus('ok')}).catch(()=>{sessionStorage.removeItem('vazhyar-owner-token');setOwnerStatus('idle');history.replaceState({},'', '/_owner');setRoute('owner-access')})},[route])
