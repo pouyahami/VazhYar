@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from 'react'
+import { useState, useRef, useCallback } from 'react'
 import { Volume2, RotateCcw, RotateCw, CheckCircle, ArrowRight, ArrowLeft, Sparkles, BookOpen, Layers } from 'lucide-react'
 import { triggerConfetti, playCelebrationSound } from '../lib/confetti'
 
