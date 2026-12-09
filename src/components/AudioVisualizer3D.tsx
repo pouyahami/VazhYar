@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Volume2, Mic, Play, Sparkles, CheckCircle } from 'lucide-react'
+import { Volume2, Mic, Sparkles, CheckCircle } from 'lucide-react'
 import { triggerConfetti } from '../lib/confetti'
 
 interface AudioVisualizer3DProps {
@@ -18,8 +18,6 @@ export default function AudioVisualizer3D({
   const [isRecording, setIsRecording] = useState(false)
   const [matchScore, setMatchScore] = useState<number | null>(null)
   const animRef = useRef<number | null>(null)
-  const audioContextRef = useRef<AudioContext | null>(null)
-  const analyserRef = useRef<AnalyserNode | null>(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
