@@ -1080,3 +1080,34 @@
  .vy3d-scene *{scroll-behavior:auto!important}
  .feature-card:hover,.info-card:hover,.course-card:hover,.content-panel:hover{transform:none}
 }
+
+
+/* Lesson workspaces: restrained depth without covering instructional content. */
+.cl-quick-start,.cl-level-overview,.cl-unit,.cl-lesson-detail,.cl-a1-lesson,.cl-a2-lesson,
+.a0-lesson,.authored-lesson-redesigned .authored-hero{
+  position:relative;isolation:isolate;transform-style:preserve-3d;
+}
+.cl-quick-start,.cl-level-overview,.cl-unit,.cl-detail-card,.cl-a1-lesson,.cl-a2-lesson{
+  transition:box-shadow .24s ease,border-color .24s ease,transform .24s ease;
+}
+.cl-unit:hover,.cl-detail-card:hover{transform:translateY(-2px) rotateX(.35deg);box-shadow:var(--shadow-m)}
+.cl-lesson-detail::before,.cl-a1-lesson::before,.cl-a2-lesson::before,.a0-lesson::before,
+.authored-lesson-redesigned .authored-hero::after{
+  content:"";position:absolute;inset-inline-end:-132px;top:-142px;width:270px;height:270px;
+  border:1px solid rgba(139,108,255,.17);border-radius:50%;
+  box-shadow:0 0 0 22px rgba(139,108,255,.025),0 0 0 48px rgba(63,208,232,.025);
+  pointer-events:none;z-index:0;
+}
+.cl-lesson-detail>*,.cl-a1-lesson>*,.cl-a2-lesson>*,.a0-lesson>*,
+.authored-lesson-redesigned .authored-hero>*{position:relative;z-index:1}
+.cl-lesson-detail,.cl-a1-lesson,.cl-a2-lesson,.a0-lesson{overflow:hidden}
+.cl-teaching-section,.a0-teach-card,.authored-step-card{transform:translateZ(2px)}
+@media(max-width:720px){
+  .cl-unit:hover,.cl-detail-card:hover{transform:none}
+  .cl-lesson-detail::before,.cl-a1-lesson::before,.cl-a2-lesson::before,.a0-lesson::before,
+  .authored-lesson-redesigned .authored-hero::after{width:190px;height:190px;inset-inline-end:-110px;top:-110px}
+}
+@media(prefers-reduced-motion:reduce){
+  .cl-quick-start,.cl-level-overview,.cl-unit,.cl-detail-card,.cl-a1-lesson,.cl-a2-lesson{transition:none}
+  .cl-unit:hover,.cl-detail-card:hover{transform:none}
+}
