@@ -1,0 +1,976 @@
+/* =========================================================
+   VAZHYAR 3D & INTERACTIVE ENHANCEMENTS SYSTEM
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. 3D Tilt & Holographic Highlights
+   --------------------------------------------------------- */
+.tilt-card-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease;
+  will-change: transform;
+}
+
+.tilt-card-3d:hover {
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-4px) scale3d(1.015, 1.015, 1.015);
+  box-shadow: 0 25px 60px -20px rgba(103, 73, 232, 0.45);
+}
+
+.holographic-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.08) 35%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  mix-blend-mode: overlay;
+  z-index: 2;
+}
+
+.tilt-card-3d:hover .holographic-glare {
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------
+   2. 3D Mascot Companion & Dialogue Bubble
+   --------------------------------------------------------- */
+.mascot-3d-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  touch-action: none;
+}
+
+.mascot-canvas-container canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  filter: drop-shadow(0 14px 28px rgba(103, 73, 232, 0.4));
+  transition: transform 0.3s ease;
+}
+
+.mascot-canvas-container:hover canvas {
+  transform: scale(1.05);
+}
+
+.mascot-speech-bubble {
+  position: absolute;
+  top: -24px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--purple);
+  padding: 10px 16px;
+  border-radius: 18px;
+  box-shadow: var(--shadow-m), 0 0 20px rgba(103, 73, 232, 0.3);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  animation: popIn 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+  z-index: 10;
+}
+
+.mascot-bubble-arrow {
+  position: absolute;
+  bottom: -6px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 12px;
+  height: 12px;
+  background: var(--surface);
+  border-right: 1px solid var(--purple);
+  border-bottom: 1px solid var(--purple);
+}
+
+.mascot-caption {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---------------------------------------------------------
+   3. 3D Vocabulary Cube
+   --------------------------------------------------------- */
+.vocab-cube-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 38px 24px;
+  background: radial-gradient(circle at 50% 20%, rgba(103, 73, 232, 0.12), transparent 70%), var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: var(--shadow-m);
+  margin: 32px 0;
+  width: 100%;
+}
+
+.vocab-cube-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  max-width: 680px;
+}
+
+.vocab-cube-title h2 {
+  font-size: 26px;
+  letter-spacing: -0.6px;
+  margin-top: 6px;
+}
+
+.vocab-cube-title p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.vocab-level-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.vocab-pill {
+  padding: 6px 14px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.vocab-pill.active {
+  background: var(--grad-brand);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: var(--glow);
+}
+
+/* The 3D Viewport */
+.cube-viewport {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  perspective: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 16px 0;
+  touch-action: none;
+}
+
+.cube-ambient-glow {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(103, 73, 232, 0.35) 0%, rgba(53, 201, 230, 0.2) 50%, transparent 75%);
+  filter: blur(28px);
+  z-index: 0;
+}
+
+.cube-3d {
+  width: 260px;
+  height: 260px;
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Cube Faces */
+.cube-face {
+  position: absolute;
+  inset: 0;
+  width: 260px;
+  height: 260px;
+  border-radius: 24px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--surface) 95%, transparent), color-mix(in srgb, var(--surface2) 85%, transparent));
+  backdrop-filter: blur(24px);
+  box-shadow: 0 16px 40px rgba(10, 8, 35, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+  backface-visibility: visible;
+  user-select: none;
+}
+
+/* 3D Box Positions (Half dimension = 130px) */
+.cube-front  { transform: translateZ(130px); }
+.cube-back   { transform: rotateY(180deg) translateZ(130px); }
+.cube-right  { transform: rotateY(90deg) translateZ(130px); }
+.cube-left   { transform: rotateY(-90deg) translateZ(130px); }
+.cube-top    { transform: rotateX(90deg) translateZ(130px); justify-content: center; align-items: center; opacity: 0.7; }
+.cube-bottom { transform: rotateX(-90deg) translateZ(130px); justify-content: center; align-items: center; opacity: 0.7; font-size: 11px; }
+
+.face-badge {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--purple);
+  color: #fff;
+}
+
+.face-indicator {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.cube-word {
+  font-size: 30px;
+  font-weight: 800;
+  color: transparent;
+  background: var(--grad-text);
+  background-clip: text;
+  -webkit-background-clip: text;
+  letter-spacing: -0.5px;
+  margin: 4px 0 0;
+}
+
+.cube-phonetic {
+  font-family: var(--font-num);
+  color: var(--muted);
+  font-size: 14px;
+  direction: ltr;
+}
+
+.cube-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--grad-brand);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 13px;
+  box-shadow: 0 8px 20px -8px rgba(103, 73, 232, 0.8);
+  transition: transform 0.2s ease;
+}
+
+.cube-audio-btn:hover {
+  transform: translateY(-2px);
+}
+
+.cube-audio-btn.secondary {
+  background: var(--surface2);
+  color: var(--purple);
+  border: 1px solid var(--purple);
+  box-shadow: none;
+}
+
+.cube-drag-tip {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.cube-persian-mean {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.cube-pos {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cyan);
+}
+
+.cube-concept-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--surface2);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.cube-sentence-en {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+  direction: ltr;
+  color: var(--text);
+}
+
+.cube-sentence-fa {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.cube-synonyms small {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.cube-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.cube-tags span {
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--surface2);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--purple);
+}
+
+.cube-mnemonic {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(242, 163, 60, 0.12);
+  border: 1px solid rgba(242, 163, 60, 0.25);
+  font-size: 12px;
+}
+
+.cube-mnemonic b {
+  color: var(--amber);
+  display: block;
+}
+
+.cube-mnemonic p {
+  color: var(--text);
+  margin-top: 2px;
+  font-size: 11px;
+}
+
+/* Cube Controls Bar */
+.cube-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 720px;
+}
+
+.cube-rotate-btns, .cube-nav-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cube-tool-btn, .cube-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.cube-tool-btn:hover, .cube-nav-btn:hover {
+  background: var(--surface2);
+  border-color: var(--purple);
+  transform: translateY(-1px);
+}
+
+.cube-nav-btn.primary {
+  background: var(--grad-brand);
+  color: #fff;
+  border-color: transparent;
+}
+
+.cube-counter {
+  font-family: var(--font-num);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 0 6px;
+}
+
+.cube-master-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface2);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 13px;
+  transition: all 0.25s ease;
+}
+
+.cube-master-btn:hover {
+  border-color: var(--green);
+  transform: translateY(-2px);
+}
+
+.cube-master-btn.is-mastered {
+  background: linear-gradient(135deg, #0fb07c, #10b981);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 10px 24px -10px rgba(16, 185, 129, 0.7);
+}
+
+/* ---------------------------------------------------------
+   4. 3D Learning Islands Map
+   --------------------------------------------------------- */
+.learning-islands-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 24px 0;
+  width: 100%;
+}
+
+.islands-hero-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-s);
+}
+
+.islands-hero-bar h2 {
+  font-size: 22px;
+  margin-top: 4px;
+}
+
+.islands-hero-bar p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.islands-view-toggle {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+}
+
+.islands-view-toggle button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: all 0.2s ease;
+}
+
+.islands-view-toggle button.active {
+  background: var(--surface);
+  color: var(--purple);
+  box-shadow: var(--shadow-s);
+}
+
+/* 3D Scene Container */
+.islands-3d-scene {
+  position: relative;
+  border-radius: 28px;
+  padding: 48px 24px;
+  background: radial-gradient(circle at 50% 10%, rgba(53, 201, 230, 0.12), transparent 60%),
+              radial-gradient(circle at 80% 80%, rgba(103, 73, 232, 0.14), transparent 70%),
+              var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-m);
+  perspective: 1400px;
+  overflow: hidden;
+}
+
+.island-sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floating-cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 99px;
+  filter: blur(12px);
+  animation: floatCloud 24s infinite linear alternate;
+}
+
+.floating-cloud.c1 { width: 220px; height: 60px; top: 12%; left: 8%; }
+.floating-cloud.c2 { width: 340px; height: 80px; top: 55%; right: 5%; animation-duration: 32s; }
+.floating-cloud.c3 { width: 160px; height: 45px; bottom: 8%; left: 35%; animation-duration: 20s; }
+
+@keyframes floatCloud {
+  0% { transform: translateX(0) translateY(0); }
+  100% { transform: translateX(45px) translateY(-15px); }
+}
+
+.islands-grid-3d {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+  transform-style: preserve-3d;
+}
+
+.island-card-3d {
+  position: relative;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.3s ease;
+  user-select: none;
+}
+
+.island-card-3d:hover {
+  transform: translateY(-10px) rotateX(4deg);
+}
+
+.island-card-3d.selected {
+  transform: translateY(-14px) scale(1.02);
+}
+
+.island-mesh {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.island-top {
+  position: relative;
+  border-radius: 22px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 45px -15px rgba(20, 16, 64, 0.25);
+  transform: translateZ(14px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.island-card-3d.selected .island-top {
+  border-color: var(--island-color, var(--purple));
+  box-shadow: 0 24px 50px -15px var(--island-color, var(--purple));
+}
+
+/* 3D Extruded Depth side */
+.island-depth-side {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -12px;
+  height: 22px;
+  border-radius: 0 0 22px 22px;
+  background: color-mix(in srgb, var(--island-color, #7054f2) 75%, #050614);
+  transform: translateZ(0);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  z-index: -1;
+}
+
+.island-symbol {
+  font-size: 32px;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.15));
+}
+
+.island-code-badge {
+  position: absolute;
+  top: 18px;
+  inset-inline-end: 18px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--island-color, var(--purple));
+  box-shadow: 0 4px 12px -2px var(--island-color, var(--purple));
+}
+
+.island-badge-completed {
+  position: absolute;
+  top: 18px;
+  inset-inline-start: 18px;
+  color: var(--green);
+}
+
+.island-badge-locked {
+  position: absolute;
+  top: 18px;
+  inset-inline-start: 18px;
+  color: var(--muted);
+}
+
+.island-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.island-subtitle {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.island-progress-ring {
+  margin-top: 4px;
+}
+
+.island-progress-bar {
+  height: 7px;
+  border-radius: 99px;
+  background: var(--surface2);
+  overflow: hidden;
+}
+
+.island-progress-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--island-color), var(--island-accent));
+}
+
+.island-progress-numbers {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Spotlight Drawer for Selected Island */
+.island-spotlight-card {
+  position: relative;
+  z-index: 2;
+  margin-top: 36px;
+  padding: 26px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-m);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: popIn 0.35s ease;
+}
+
+.spotlight-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.spotlight-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.spotlight-level-pill {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 800;
+  box-shadow: var(--shadow-s);
+}
+
+.spotlight-title-group h3 {
+  font-size: 20px;
+}
+
+.spotlight-title-group p {
+  font-size: 13px;
+  color: var(--muted);
+  max-width: 520px;
+}
+
+.spotlight-stats {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.spotlight-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.spotlight-stat b {
+  font-size: 20px;
+  font-family: var(--font-num);
+}
+
+.spotlight-stat small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.spotlight-skills b {
+  font-size: 13px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.spotlight-skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.spotlight-skill-tags span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: var(--surface2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.spotlight-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* List view fallback */
+.islands-list-view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.island-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-s);
+  transition: transform 0.2s ease;
+}
+
+.island-list-item:hover {
+  transform: translateX(-3px);
+}
+
+.list-item-code {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 2px solid;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.list-item-body h4 {
+  font-size: 16px;
+}
+
+.list-item-body p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.list-item-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.list-item-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ---------------------------------------------------------
+   5. 3D Audio Visualizer Card
+   --------------------------------------------------------- */
+.audio-visualizer-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 28px 20px;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-m);
+  width: 100%;
+}
+
+.vis-header {
+  text-align: center;
+}
+
+.vis-header h3 {
+  font-size: 18px;
+  margin-top: 4px;
+}
+
+.vis-canvas-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.vis-canvas {
+  display: block;
+  border-radius: 20px;
+}
+
+.vis-indicator-status {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cyan);
+  margin-top: 4px;
+}
+
+.vis-target-phrase {
+  text-align: center;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--surface2);
+  width: 100%;
+  max-width: 480px;
+}
+
+.vis-en {
+  font-size: 16px;
+  font-weight: 700;
+  direction: ltr;
+  color: var(--text);
+}
+
+.vis-fa {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+  display: block;
+}
+
+.vis-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.pulse-record {
+  background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+  animation: recordingPulse 1.2s infinite alternate;
+}
+
+@keyframes recordingPulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  100% { transform: scale(1.04); box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+}
+
+.vis-score-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(15, 176, 124, 0.12);
+  border: 1px solid rgba(15, 176, 124, 0.3);
+  width: 100%;
+  max-width: 520px;
+  animation: popIn 0.3s ease;
+}
+
+.score-icon {
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+.vis-score-banner b {
+  font-size: 14px;
+  color: var(--green);
+}
+
+.vis-score-banner p {
+  font-size: 12px;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+@media (max-width: 768px) {
+  .cube-viewport {
+    width: 280px;
+    height: 280px;
+  }
+  .cube-3d, .cube-face {
+    width: 220px;
+    height: 220px;
+  }
+  .cube-front  { transform: translateZ(110px); }
+  .cube-back   { transform: rotateY(180deg) translateZ(110px); }
+  .cube-right  { transform: rotateY(90deg) translateZ(110px); }
+  .cube-left   { transform: rotateY(-90deg) translateZ(110px); }
+  .cube-top    { transform: rotateX(90deg) translateZ(110px); }
+  .cube-bottom { transform: rotateX(-90deg) translateZ(110px); }
+  .cube-word   { font-size: 24px; }
+  .islands-hero-bar { padding: 18px; }
+}

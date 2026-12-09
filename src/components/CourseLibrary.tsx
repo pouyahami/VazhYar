@@ -10,6 +10,7 @@ import { a2LessonContent } from '../data/a2LessonContent'
 import './CourseLibrary.css'
 import { recordLessonDone, useCourses } from '../lib/courses'
 import Flag from './Flag'
+import LearningIslands3D from './LearningIslands3D'
 type SpeechRecognitionLike = {
   lang: string
   interimResults: boolean
@@ -36,6 +37,7 @@ export default function CourseLibrary({ rtl }: Props) {
   const { activeId, activeCourse, percent, select, progress } = useCourses()
   const englishTotal = curriculumLessons.length
   const [activeLevel, setActiveLevel] = useState('A0')
+  const [pathView, setPathView] = useState<'3d' | 'classic'>('3d')
   const [expandedUnits, setExpandedUnits] = useState<string[]>(['A0-1'])
   const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null)
   const [search, setSearch] = useState('')
