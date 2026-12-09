@@ -63,6 +63,11 @@ This project has a Nitro server layer for backend API routes. A `nitro.config.ts
 
 `vite.config.ts` already imports `nitro` from `"nitro/vite"` and registers `nitro()` as the LAST entry in the `plugins` array. Do not move it earlier — it must run after Vite's module-transform middleware, otherwise Nitro's SPA fallback intercepts Vite internal URLs (`/src/*.tsx`, `/@vite/client`, `/@react-refresh`, `/@fs/*`) and returns `index.html`, breaking the preview.
 
+### Version and deployment compatibility
+
+- Nitro v3 requires Vite `^7` or `^8`; keep the Vite and `@vitejs/plugin-react` versions compatible. This project uses Vite 8 and the matching React plugin.
+- Render serves this project as a static site from `./dist`. Keep `nitro.config.ts` `output.publicDir` set to `./dist` unless the Render service's publish path is deliberately changed too.
+
 ### API Route Conventions
 
 - Write routes in `server/routes/api/` (NEVER top-level `/api/`).
