@@ -96,6 +96,7 @@ function OwnerAccessPage({rtl}:{rtl:boolean}){
 
 function HomePage({rtl,go}:{rtl:boolean;go:(r:Route)=>void}){
  const t=(fa:string,en:string)=>rtl?fa:en
+ const [activeLevel,setActiveLevel]=useState(0)
  const marquee=[t('سطح A0 تا C1','A0 to C1'),t('شنیدن','Listening'),t('خواندن','Reading'),t('گفتن','Speaking'),t('نوشتن','Writing'),t('مرور هوشمند','Smart review'),t('واژگان کاربردی','Practical vocabulary'),t('تمرین با بازخورد','Feedback-driven practice'),t('مسیر شخصی','Personal path')]
  const skills:[string,string][]=[['Listening','76%'],['Reading','84%'],['Speaking','58%'],['Writing','67%']]
  return <main>
@@ -177,7 +178,26 @@ function HomePage({rtl,go}:{rtl:boolean;go:(r:Route)=>void}){
 
   <section className="page-width content-section">
    <SectionHeading eyebrow={t('مسیر رشد تو','YOUR JOURNEY')} title={t('از اولین کلمه تا تسلط','From your first word to confidence')} desc={t('حتی اگر هنوز الفبای انگلیسی را بلد نباشی، نقطه شروع مناسبی برای تو وجود دارد.','Even if you are starting before the English alphabet, there is a right place for you to begin.')}/>
-   <div className="level-track">{['A0','A1–A2','B1–B2','C1+'].map((v,i)=><div className="level-node" key={v} data-reveal><b>{v}</b><span>{(rtl?['شروع از صفر','پایه','متوسط','پیشرفته']:['Absolute beginner','Elementary','Intermediate','Advanced'])[i]}</span></div>)}</div>
+   <div className="level-atlas" dir={rtl?'rtl':'ltr'}>
+    <div className="level-atlas-top"><span className="level-atlas-kicker"><Sparkles size={14}/>{t('نقشه مسیر یادگیری','YOUR LEARNING ROADMAP')}</span><span className="level-atlas-count">{t('۴ ایستگاه اصلی','4 MILESTONES')}</span></div>
+    <div className="level-atlas-track" role="tablist" aria-label={t('انتخاب مرحله یادگیری','Choose a learning stage')}>
+     <div className="level-atlas-rail"><i style={{width:((activeLevel+1)/4*100)+'%'}}/></div>
+     {[
+      {code:'A0',sub:'A0',fa:'شروع از صفر',en:'Start from zero',faDesc:'آشنایی با الفبا، صداها، واژه‌های روزمره و ساخت اولین جمله‌ها؛ بدون نیاز به پیش‌زمینه.',enDesc:'Meet the alphabet, sounds, everyday words and your first simple sentences—no prior knowledge needed.',tagFa:'نقطه شروع',tagEn:'THE FIRST STEP'},
+      {code:'A1–A2',sub:'A1 / A2',fa:'ساختن پایه محکم',en:'Build your foundation',faDesc:'گسترش واژگان و دستور پایه، پرسیدن و پاسخ دادن و صحبت درباره زندگی روزمره.',enDesc:'Grow your vocabulary and core grammar, ask and answer questions, and talk about everyday life.',tagFa:'ارتقای پایه',tagEn:'FOUNDATION'},
+      {code:'B1–B2',sub:'B1 / B2',fa:'ارتباط مستقل',en:'Communicate independently',faDesc:'درک متن‌ها و گفتگوهای متنوع، بیان نظر، روایت تجربه و ارتباط با اعتمادبه‌نفس بیشتر.',enDesc:'Understand varied texts and conversations, express opinions, tell stories and communicate with confidence.',tagFa:'استقلال زبانی',tagEn:'INDEPENDENCE'},
+      {code:'C1+',sub:'C1',fa:'تسلط پیشرفته',en:'Advanced fluency',faDesc:'درک ظرافت‌های زبان، بیان دقیق و روان و استفاده مؤثر از انگلیسی در موقعیت‌های پیچیده.',enDesc:'Understand nuance, communicate precisely and use English effectively in demanding situations.',tagFa:'افق پیشرفته',tagEn:'MASTERY'}
+     ].map((item,i)=><button type="button" role="tab" aria-selected={activeLevel===i} className={'level-atlas-stop '+(activeLevel===i?'is-active':'')} key={item.code} onClick={()=>setActiveLevel(i)}>
+      <span className="level-atlas-index">0{i+1}</span><span className="level-atlas-orb"><b>{item.code}</b><i/></span><strong>{rtl?item.fa:item.en}</strong><small>{item.sub}</small>
+     </button>)}
+    </div>
+    <div className="level-atlas-detail" role="tabpanel" key={activeLevel}>
+     <div className="level-atlas-detail-mark"><span>{['01','02','03','04'][activeLevel]}</span><b>{['A0','A1–A2','B1–B2','C1+'][activeLevel]}</b></div>
+     <div className="level-atlas-detail-copy"><small>{rtl?['نقطه شروع مسیر','مرحله ساخت پایه','مرحله ارتباط مستقل','مرحله تسلط پیشرفته'][activeLevel]:['YOUR STARTING POINT','BUILD THE FOUNDATION','INDEPENDENT COMMUNICATION','ADVANCED MASTERY'][activeLevel]}</small><h3>{rtl?['شروع از صفر','ساختن پایه محکم','ارتباط مستقل','تسلط پیشرفته'][activeLevel]:['Start from zero','Build your foundation','Communicate independently','Advanced fluency'][activeLevel]}</h3><p>{rtl?['آشنایی با الفبا، صداها، واژه‌های روزمره و ساخت اولین جمله‌ها؛ بدون نیاز به پیش‌زمینه.','گسترش واژگان و دستور پایه، پرسیدن و پاسخ دادن و صحبت درباره زندگی روزمره.','درک متن‌ها و گفتگوهای متنوع، بیان نظر، روایت تجربه و ارتباط با اعتمادبه‌نفس بیشتر.','درک ظرافت‌های زبان، بیان دقیق و روان و استفاده مؤثر از انگلیسی در موقعیت‌های پیچیده.'][activeLevel]:['Meet the alphabet, sounds, everyday words and your first simple sentences—no prior knowledge needed.','Grow your vocabulary and core grammar, ask and answer questions, and talk about everyday life.','Understand varied texts and conversations, express opinions, tell stories and communicate with confidence.','Understand nuance, communicate precisely and use English effectively in demanding situations.'][activeLevel]}</p></div>
+     <div className="level-atlas-detail-action"><span><Check size={14}/>{rtl?'مسیر مرحله‌به‌مرحله':'STEP BY STEP'}</span><button type="button" onClick={()=>go('register')}>{rtl?'شروع مسیر':'Start your journey'}<ArrowLeft size={15}/></button></div>
+    </div>
+    <div className="level-atlas-foot"><span>{rtl?'برای دیدن جزئیات، هر ایستگاه را انتخاب کن':'SELECT A MILESTONE TO EXPLORE'}</span><span>{rtl?'از A0 تا C1 · مسیر پیوسته':'A0 TO C1 · ONE CONNECTED JOURNEY'}</span></div>
+   </div>
   </section>
 
   <section className="final-cta">
