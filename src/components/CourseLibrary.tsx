@@ -61,7 +61,7 @@ export default function CourseLibrary({ rtl }: Props) {
   const level = curriculumLevels.find(item => item.code === activeLevel) || curriculumLevels[0]
   const totalLessons = curriculumLessons.length
   const completedLessonKeys = new Set(progress[activeId]?.done || [])
-  const levelProgress = (code:string) => { const lessons=curriculumLessons.filter(item=>item.level===code); const done=lessons.filter(item=>completedLessonKeys.has(item.id)).length; return {done,total:lessons.length,percent:lessons.length?Math.round(done/lessons.length*100):0} }
+  const levelProgress = (code:string) => { const lessons=curriculumLessons.filter(item=>item.level===code); const done=lessons.filter(item=>{if(completedLessonKeys.has(item.id))return true;if(item.level!=='A0')return false;const parts=item.id.split('-');const legacyKey=`a0-${Math.max(0,Number(parts[1]||1)-1)}-${Math.max(0,Number(parts[2]||1)-1)}`;return completedLessonKeys.has(legacyKey)}).length; return {done,total:lessons.length,percent:lessons.length?Math.round(done/lessons.length*100):0} }
   const filtered = useMemo(() => {
     const q = search.trim().toLocaleLowerCase()
     if (!q) return null
