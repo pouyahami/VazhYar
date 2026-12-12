@@ -8,7 +8,7 @@ import { syncEnglishProgress } from './lib/courses'
 import VazhYar3D from './components/VazhYar3D'
 import './3d-safe.css'
 import { curriculumLessons } from './data/curriculum'
-import { ArrowLeft, ArrowRight, Award, BarChart3, BookOpen, Brain, Check, ChevronLeft, ClipboardList, Compass, GraduationCap, Headphones, Home, Languages, LayoutDashboard, LogIn, Menu, Moon, Settings, ShieldCheck, Sparkles, Sun, Target, Trophy, User, Users, X, Zap } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Award, BarChart3, BookOpen, Brain, Check, ChevronLeft, ClipboardList, Compass, GraduationCap, Headphones, Home, Languages, LayoutDashboard, LogIn, Menu, MessageCircle, Moon, Settings, ShieldCheck, Sparkles, Sun, Target, Trophy, User, Users, X, Zap } from 'lucide-react'
 
 type Locale = 'fa' | 'en'
 type Theme = 'light' | 'dark'
