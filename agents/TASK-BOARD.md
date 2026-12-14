@@ -1,29 +1,32 @@
 # تخته کار واژیار — Agent Task Board
 
-آخرین به‌روزرسانی: ۱۴ دسامبر ۲۰۲۶
+آخرین به‌روزرسانی: ۱۴ دسامبر ۲۰۲۶ (بعد از اضافه شدن Orchestrator + Learners + Lesson Teacher)
 
-## اولویت فوری (این هفته و هفته بعد)
+## اولویت فوری
 
 | ID | تسک | نقش مسئول | اولویت | وضعیت | خروجی مورد انتظار |
 |----|-----|-----------|--------|-------|-------------------|
-| T01 | ساخت سیستم ایجنت‌ها و مستندات | Site Manager | P0 | Done | پوشه agents/ کامل |
-| T02 | استخراج فهرست رسمی ۱۰۴ درس A0+A1 با شناسه و هدف | Curriculum Expert | P0 | Todo | docs/A0-A1-LESSON-INVENTORY-DETAILED.md |
-| T03 | بازنویسی کامل ۳ درس نمونه A1 طبق استاندارد | Curriculum Expert | P0 | Todo | محتوای کامل در src/data |
-| T04 | تقویت صفحه /method و /features | Content Writer | P1 | Todo | متن آماده + پیشنهاد meta |
-| T05 | برنامه کلمات کلیدی فارسی + انگلیسی برای زبان‌آموزان ایرانی | SEO Specialist | P1 | Todo | docs/SEO-KEYWORDS.md |
-| T06 | بررسی و پیشنهاد بهبود LTR/RTL در مسیر A0 | Product & UX + Tech | P1 | Todo | گزارش + پیشنهاد کد |
-| T07 | تقویم محتوای عمومی (۸ هفته اول) | Growth + Content | P2 | Todo | تقویم در outputs/ |
+| T01 | ساخت سیستم ایجنت‌ها (پایه) | Site Manager | P0 | Done | پوشه agents/ اولیه |
+| T01b | اضافه کردن Orchestrator + ۴ زبان‌آموز + استاد پایانی | Orchestrator / Site Manager | P0 | Done | نقش‌های جدید |
+| T02 | استخراج فهرست رسمی ۱۰۴ درس A0+A1 | Curriculum Expert | P0 | Todo | docs/A0-A1-LESSON-INVENTORY-DETAILED.md |
+| T03 | بازنویسی کامل ۳ درس نمونه A1 طبق استاندارد | Curriculum Expert | P0 | Todo | محتوای کامل |
+| T08 | تست مسیر A0 توسط زبان‌آموز مبتدی و گزارش مشکلات | Learner A0 | P0 | Todo | گزارش در outputs/ |
+| T09 | تست ۲–۳ درس A1 توسط زبان‌آموز A1 | Learner A1 | P1 | Todo | گزارش مشکلات محتوا/قالبی |
+| T04 | تقویت صفحه /method و /features | Content Writer | P1 | Todo | متن آماده + meta |
+| T05 | برنامه کلمات کلیدی فارسی + انگلیسی | SEO Specialist | P1 | Todo | docs/SEO-KEYWORDS.md |
+| T06 | بررسی LTR/RTL مسیر A0 | Product & UX + Tech | P1 | Todo | گزارش + پیشنهاد |
+| T10 | تعریف پروتکل اتصال Lesson Teacher به انتهای درس‌ها | Tech + Curriculum | P2 | Todo | پیشنهاد پیاده‌سازی |
 
 ## Backlog
 
 - یکپارچه‌سازی دو مسیر A0
-- افزودن آزمون‌های داده‌ای برای کامل بودن فیلدهای درس
-- Structured data برای صفحات عمومی
-- طراحی rubric ارزیابی تولیدی برای A1+
-- استراتژی retention (ایمیل/اعلان رایگان)
+- تست توسط Learner B1 و B2
+- Structured data
+- استراتژی retention
+- اتصال واقعی Lesson Teacher به UI درس
 
-## قوانین به‌روزرسانی
+## قوانین
 
-- وقتی تسکی شروع شد وضعیت را به In Progress تغییر بده.
-- وقتی تمام شد، لینک فایل خروجی را در ستون خروجی بنویس و وضعیت Done کن.
-- Site Manager هر چند روز یک‌بار تخته را مرتب می‌کند.
+- وقتی فقط «ادامه بده» گفته شود، Orchestrator تصمیم می‌گیرد بعدی چه باشد.
+- گزارش‌های زبان‌آموزان شبیه‌سازی‌شده اولویت بالا دارند.
+- Site Manager تخته را مرتب نگه می‌دارد.
