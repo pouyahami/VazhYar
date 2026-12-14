@@ -15,19 +15,18 @@ if (-not $pythonOk) {
     exit 1
 }
 
-$uvCommand = Get-Command uv -ErrorAction SilentlyContinue
-if (-not $uvCommand) {
+$uv = (Get-Command uv -ErrorAction SilentlyContinue).Source
+if (-not $uv) {
     Write-Host "Installing uv..." -ForegroundColor Cyan
     powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
     $uvPath = Join-Path $env:USERPROFILE ".local\bin\uv.exe"
-    if (Test-Path $uvPath) { $uvCommand = Get-Item $uvPath }
+    if (Test-Path $uvPath) { $uv = $uvPath }
 }
-if (-not $uvCommand) {
+if (-not $uv) {
     Write-Host "uv was installed or updated. Close PowerShell, reopen it in this folder, and run .\setup-windows.ps1 again." -ForegroundColor Yellow
     exit 0
 }
 
-$uv = if ($uvCommand.Source) { $uvCommand.Source } else { "uv" }
 Write-Host "Installing project dependencies..." -ForegroundColor Cyan
 & $uv sync
 if ($LASTEXITCODE -ne 0) { throw "uv sync failed. Review the error above." }
