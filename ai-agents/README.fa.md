@@ -8,7 +8,7 @@
 - زنجیره بازبینی کد: معماری، امنیت و برنامه تست
 - مدل قابل تعویض از طریق متغیر محیطی
 - خروجی‌ها فقط در پوشه محلی `outputs/` ذخیره می‌شوند
-- در این نسخه ایجنت‌ها اجازه نوشتن مستقیم در مخزن یا انتشار خودکار ندارند؛ این کار عمداً برای جلوگیری از تغییر ناخواسته سایت محدود شده است.
+- در نسخه اول ایجنت‌ها اجازه نوشتن مستقیم در مخزن یا انتشار خودکار ندارند؛ این محدودیت برای جلوگیری از تغییر ناخواسته سایت است.
 
 ## پیش‌نیاز
 
@@ -17,46 +17,34 @@
 - حساب Groq و کلید API
 - اتصال اینترنت
 
-## نصب در ویندوز
+## دریافت پروژه بدون Git
 
-PowerShell را باز کن و این دستورات را اجرا کن:
+اگر Git روی ویندوز نصب نیست، از [دانلود ZIP همین شاخه](https://github.com/pouyahami/VazhYar/archive/refs/heads/ai-agents/bootstrap.zip) استفاده کن. فایل ZIP را Extract کن و وارد پوشه `VazhYar-ai-agents-bootstrap/ai-agents` شو.
 
-```powershell
-py --version
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-```
+## نصب ساده در ویندوز
 
-PowerShell را ببند و دوباره باز کن، سپس:
+اگر Python 3.11، 3.12 یا 3.13 نصب نیست، آن را از [صفحه رسمی Python برای Windows](https://www.python.org/downloads/windows/) نصب کن و گزینه Python Launcher را فعال بگذار.
 
-```powershell
-uv --version
-uv tool install crewai
-```
-
-اگر دستور uv یا crewai شناخته نشد:
+سپس داخل پوشه `ai-agents` روی نوار آدرس File Explorer کلیک کن، `powershell` بنویس و Enter بزن. بعد این دو دستور را اجرا کن:
 
 ```powershell
-uv tool update-shell
+Set-ExecutionPolicy -Scope Process Bypass
+.\setup-windows.ps1
 ```
 
-به پوشه پروژه برو (مسیر را مطابق محل clone خودت تغییر بده):
-
-```powershell
-cd $HOME\VazhYar\ai-agents
-uv sync
-Copy-Item .env.example .env
-notepad .env
-```
+اسکریپت uv و وابستگی‌های پروژه را نصب می‌کند و فایل محلی `.env` را برای وارد کردن کلید باز می‌کند. اگر نصب uv نیاز به راه‌اندازی دوباره PowerShell داشت، پنجره را ببند، دوباره در همین پوشه باز کن و اسکریپت را تکرار کن.
 
 در فایل `.env` فقط کلید Groq خودت را وارد کن. فایل `.env` را در GitHub قرار نده و کلید را برای هیچ‌کس ارسال نکن.
 
 ## اجرای اولین درس آزمایشی
 
+بعد از ذخیره کلید در `.env`:
+
 ```powershell
 uv run vazhyar-agents --mode lesson --topic "معرفی خود و احوالپرسی" --level A0 --language Persian
 ```
 
-خروجی QA در `outputs\lesson-qa-report.md` ذخیره می‌شود.
+گزارش QA در `outputs\lesson-qa-report.md` ذخیره می‌شود.
 
 ## اجرای بازبینی فنی
 
@@ -64,11 +52,11 @@ uv run vazhyar-agents --mode lesson --topic "معرفی خود و احوالپر
 uv run vazhyar-agents --mode code-review --target "بررسی معماری ورود کاربران، Supabase و مسیر انتشار Render"
 ```
 
-خروجی در `outputs\code-review-report.md` ذخیره می‌شود.
+گزارش در `outputs\code-review-report.md` ذخیره می‌شود.
 
 ## مدل و سهمیه
 
-مدل پیش‌فرض در `.env.example` تنظیم شده است. شناسه مدل‌ها و سهمیه‌های Groq ممکن است تغییر کند؛ مدل فعال را در پنل و مستندات رسمی بررسی کن. اگر مدل پیش‌فرض در حساب تو در دسترس نبود، مقدار `GROQ_MODEL` را به شناسه فعال دیگری تغییر بده.
+مدل پیش‌فرض در `.env.example` تنظیم شده است. شناسه مدل‌ها و سهمیه‌های Groq ممکن است تغییر کند؛ مدل فعال را در پنل و مستندات رسمی بررسی کن. اگر مدل پیش‌فرض در حساب تو در دسترس نبود، مقدار `GROQ_MODEL` را در `.env` به شناسه فعال دیگری تغییر بده.
 
 ## محدودیت ایمنی نسخه اول
 
