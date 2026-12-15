@@ -114,3 +114,15 @@ ul,ol{margin:0;padding:0;list-style:none}
 .workspace-mode::after{opacity:.45}
 
 .page-width{width:min(1200px,calc(100% - 48px));margin-inline:auto}
+
+/* Ensure English content is always LTR and isolated */
+.english-text, .ltr, [lang="en"], .example-en, .reading-en {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.persian-text, [lang="fa"] {
+  direction: rtl;
+  text-align: right;
+}

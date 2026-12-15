@@ -1,6 +1,6 @@
 # تخته کار واژیار — Agent Task Board
 
-آخرین به‌روزرسانی: ۱۴ دسامبر ۲۰۲۶ (بعد از اضافه شدن Orchestrator + Learners + Lesson Teacher)
+آخرین به‌روزرسانی: ۱۵ دسامبر ۲۰۲۶ (بعد از اضافه شدن Orchestrator + Learners + Lesson Teacher)
 
 ## اولویت فوری
 
@@ -8,8 +8,8 @@
 |----|-----|-----------|--------|-------|-------------------|
 | T01 | ساخت سیستم ایجنت‌ها (پایه) | Site Manager | P0 | Done | پوشه agents/ اولیه |
 | T01b | اضافه کردن Orchestrator + ۴ زبان‌آموز + استاد پایانی | Orchestrator / Site Manager | P0 | Done | نقش‌های جدید |
-| T02 | استخراج فهرست رسمی ۱۰۴ درس A0+A1 | Curriculum Expert | P0 | Todo | docs/A0-A1-LESSON-INVENTORY-DETAILED.md |
-| T03 | بازنویسی کامل ۳ درس نمونه A1 طبق استاندارد | Curriculum Expert | P0 | Todo | محتوای کامل |
+| T02 | استخراج فهرست رسمی ۱۰۴ درس A0+A1 | Curriculum Expert | P0 | Done | docs/A0-A1-LESSON-INVENTORY-DETAILED.md |
+| T03 | بازنویسی کامل ۳ درس نمونه A1 طبق استاندارد | Curriculum Expert | P0 | Done | src/data/a1FullSampleLessons.ts |
 | T08 | تست مسیر A0 توسط زبان‌آموز مبتدی و گزارش مشکلات | Learner A0 | P0 | Todo | گزارش در outputs/ |
 | T09 | تست ۲–۳ درس A1 توسط زبان‌آموز A1 | Learner A1 | P1 | Todo | گزارش مشکلات محتوا/قالبی |
 | T04 | تقویت صفحه /method و /features | Content Writer | P1 | Todo | متن آماده + meta |
