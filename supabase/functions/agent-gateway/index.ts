@@ -16,6 +16,15 @@ const agentKeys: Record<string, string> = {
   site_manager: 'DIFY_SITE_MANAGER_API_KEY',
 }
 
+function constantTimeEqual(a: string, b: string) {
+  const left = new TextEncoder().encode(a)
+  const right = new TextEncoder().encode(b)
+  if (left.length !== right.length) return false
+  let mismatch = 0
+  for (let i = 0; i < left.length; i++) mismatch |= left[i] ^ right[i]
+  return mismatch === 0
+}
+
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
@@ -107,6 +116,9 @@ async function runTool(db: ReturnType<typeof createClient>, actor: string, body:
 }
 
 Deno.serve(async (req) => {
+  const allowedOrigin = Deno.env.get('AGENT_ALLOWED_ORIGIN') ?? 'https://vazhyar.onrender.com'
+  const origin = req.headers.get('origin') ?? ''
+  if (origin && origin !== allowedOrigin) return json({ error: 'Forbidden origin' }, 403)
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405)
 
@@ -128,7 +140,7 @@ Deno.serve(async (req) => {
   if (body.mode === 'tool') {
     const secret = Deno.env.get('DIFY_AGENT_TOOL_SECRET')
     const supplied = req.headers.get('x-vazhyar-agent-secret') ?? ''
-    if (!secret || supplied.length !== secret.length || supplied !== secret) return json({ error: 'Unauthorized' }, 401)
+    if (!secret || !constantTimeEqual(supplied, secret)) return json({ error: 'Unauthorized' }, 401)
     try {
       const result = await runTool(db, 'dify-agent', body)
       return json({ ok: true, result })
