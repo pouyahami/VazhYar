@@ -1,6 +1,6 @@
 # تخته کار واژیار — Agent Task Board
 
-آخرین به‌روزرسانی: ۱۵ دسامبر ۲۰۲۶ (بعد از اضافه شدن Orchestrator + Learners + Lesson Teacher)
+آخرین به‌روزرسانی: ۱۶ دسامبر ۲۰۲۶ (بعد از اضافه شدن Orchestrator + Learners + Lesson Teacher)
 
 ## اولویت فوری
 
@@ -12,9 +12,9 @@
 | T03 | بازنویسی کامل ۳ درس نمونه A1 طبق استاندارد | Curriculum Expert | P0 | Done | src/data/a1FullSampleLessons.ts |
 | T08 | تست مسیر A0 توسط زبان‌آموز مبتدی و گزارش مشکلات | Learner A0 | P0 | Todo | گزارش در outputs/ |
 | T09 | تست ۲–۳ درس A1 توسط زبان‌آموز A1 | Learner A1 | P1 | Todo | گزارش مشکلات محتوا/قالبی |
-| T04 | تقویت صفحه /method و /features | Content Writer | P1 | Todo | متن آماده + meta |
-| T05 | برنامه کلمات کلیدی فارسی + انگلیسی | SEO Specialist | P1 | Todo | docs/SEO-KEYWORDS.md |
-| T06 | بررسی LTR/RTL مسیر A0 | Product & UX + Tech | P1 | Todo | گزارش + پیشنهاد |
+| T04 | تقویت صفحه /method و /features | Content Writer | P1 | Done | متن آماده + meta |
+| T05 | برنامه کلمات کلیدی فارسی + انگلیسی | SEO Specialist | P1 | Done | docs/SEO-KEYWORDS.md |
+| T06 | بررسی LTR/RTL مسیر A0 | Product & UX + Tech | P1 | In progress | گزارش + پیشنهاد |
 | T10 | تعریف پروتکل اتصال Lesson Teacher به انتهای درس‌ها | Tech + Curriculum | P2 | Todo | پیشنهاد پیاده‌سازی |
 
 ## Backlog
