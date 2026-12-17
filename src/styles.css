@@ -18,3 +18,5 @@ img, svg { max-width: 100%; display: block; }
 
 /* Theme and direction helpers */
 [data-theme="dark"] { color-scheme: dark; }
+/* Force LTR for all English learning content */
+.cl-example b, .cl-a2-speaking-target b, [dir="ltr"], .english-content { direction: ltr; text-align: left; unicode-bidi: isolate; }
