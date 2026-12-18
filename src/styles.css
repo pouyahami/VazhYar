@@ -18,3 +18,11 @@ img, svg { max-width: 100%; display: block; }
 
 /* Theme and direction helpers */
 [data-theme="dark"] { color-scheme: dark; }
+
+/* Always keep English learning content left-to-right */
+.en, [lang="en"], .cl-example b, .a0-example, .dialogue-en, [dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+.fa-only { direction: rtl; }
