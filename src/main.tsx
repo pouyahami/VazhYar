@@ -4,5 +4,6 @@ import App from './App'
 import './styles.css'
 import './brand-refresh.css'
 import './learning-refresh.css'
+import './human-theme.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)
