@@ -5,5 +5,6 @@ import './styles.css'
 import './brand-refresh.css'
 import './learning-refresh.css'
 import './human-theme.css'
+import './learning-chrome.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)
