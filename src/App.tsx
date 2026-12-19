@@ -43,11 +43,11 @@ function Topbar({ rtl, theme, onToggleTheme, onToggleDir }: { rtl: boolean; them
   return (
     <header className={`topbar${location.pathname !== '/' ? ' is-scrolled' : ''}`}>
       <div className="topbar-inner" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
-        <Link to="/" className="brand" style={{ display: 'flex', alignItems: 'center' }}>
-          <div className="brand-mark" style={{ display: 'grid', placeItems: 'center', color: '#fff', fontWeight: 800 }}>و</div>
-          <div>
+        <Link to="/" className="brand">
+          <div className="brand-mark" aria-hidden="true">و</div>
+          <div className="brand-text">
             <b>واژیار</b>
-            <small>VAZHYAR</small>
+            <small>VazhYar</small>
           </div>
         </Link>
         <nav className="public-nav" style={{ display: 'flex', gap: 4 }}>
@@ -66,7 +66,7 @@ function Topbar({ rtl, theme, onToggleTheme, onToggleDir }: { rtl: boolean; them
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
           <AuthPanel rtl={rtl} />
-          <button className="primary-button" style={{ padding: '8px 16px', borderRadius: 12, background: 'var(--grad-brand)', color: '#fff', border: 0, fontWeight: 600 }} onClick={() => (window.location.hash = '#/path')}>
+          <button className="primary-button" onClick={() => (window.location.hash = '#/path')}>
             {t('شروع یادگیری', 'Start learning')}
           </button>
         </div>
@@ -86,7 +86,7 @@ function HomePage({ rtl }: { rtl: boolean }) {
         <p>{t('۲۶۴ درس ساختارمند از A0 تا C1، توضیح فارسی، تمرین فعال و مرور هوشمند. بدون تبلیغ، با تمرکز روی یادگیری واقعی.', '264 structured lessons from A0 to C1, Persian explanations, active practice and smart review. Ad-free, focused on real learning.')}</p>
         <div className="hero-ctas">
           <button className="primary-button" onClick={() => navigate('/path')}>{t('شروع مسیر A0', 'Start A0 path')}</button>
-          <button className="secondary-button" onClick={() => navigate('/courses')} style={{ background: 'var(--surface)', border: '1px solid var(--line)' }}>{t('مشاهده دوره‌ها', 'View courses')}</button>
+          <button className="secondary-button" onClick={() => navigate('/courses')}>{t('مشاهده دوره‌ها', 'View courses')}</button>
         </div>
         <div className="hero-proof">
           <div className="hero-stat"><b>264</b><span>{t('درس', 'Lessons')}</span></div>
@@ -94,8 +94,17 @@ function HomePage({ rtl }: { rtl: boolean }) {
           <div className="hero-stat"><b>A0→C1</b><span>{t('مسیر کامل', 'Full path')}</span></div>
         </div>
       </div>
-      <div className="hero-art" style={{ minHeight: 360, borderRadius: 28, background: 'var(--grad-ink)', display: 'grid', placeItems: 'center', color: '#fff', fontSize: 48, fontWeight: 800 }}>
-        و
+      <div className="hero-art">
+        <div className="hero-panel">
+          <small>A0 · PRE-A1</small>
+          <h3>{t('از الفبا شروع کن', 'Start with the alphabet')}</h3>
+          <p>{t('درس‌های کوتاه، توضیح فارسی، تمرین نوشتن و صحبت کردن.', 'Short lessons, Persian notes, writing and speaking practice.')}</p>
+          <div className="hero-panel-bar"><i style={{ width: '42%' }} /></div>
+          <div className="hero-panel-foot">
+            <span>{t('پیشرفت نمونه', 'Sample progress')}</span>
+            <b>42%</b>
+          </div>
+        </div>
       </div>
     </section>
   )
