@@ -6,6 +6,7 @@ import CourseLibrary from './components/CourseLibrary'
 import CourseSwitcher from './components/CourseSwitcher'
 import { AuthProvider } from './lib/auth'
 import { AuthPanel } from './components/AuthPanel'
+import VazhYar3D from './components/VazhYar3D'
 import './styles.css'
 
 type Theme = 'light' | 'dark'
@@ -95,16 +96,7 @@ function HomePage({ rtl }: { rtl: boolean }) {
         </div>
       </div>
       <div className="hero-art">
-        <div className="hero-panel">
-          <small>A0 · PRE-A1</small>
-          <h3>{t('از الفبا شروع کن', 'Start with the alphabet')}</h3>
-          <p>{t('درس‌های کوتاه، توضیح فارسی، تمرین نوشتن و صحبت کردن.', 'Short lessons, Persian notes, writing and speaking practice.')}</p>
-          <div className="hero-panel-bar"><i style={{ width: '42%' }} /></div>
-          <div className="hero-panel-foot">
-            <span>{t('پیشرفت نمونه', 'Sample progress')}</span>
-            <b>42%</b>
-          </div>
-        </div>
+        <VazhYar3D rtl={rtl} />
       </div>
     </section>
   )
