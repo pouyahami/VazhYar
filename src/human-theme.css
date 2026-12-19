@@ -1,0 +1,185 @@
+/* Human, educational theme — overrides AI purple defaults */
+:root {
+  --bg: #f6f4ef !important;
+  --surface: #ffffff !important;
+  --surface2: #efece4 !important;
+  --soft: #faf8f4 !important;
+  --text: #1c1b18 !important;
+  --ink: #141311 !important;
+  --muted: #6a6860 !important;
+  --line: rgba(28, 27, 24, 0.1) !important;
+  --line-strong: rgba(28, 27, 24, 0.16) !important;
+  --border: rgba(28, 27, 24, 0.1) !important;
+  --accent: #1a5c4a !important;
+  --accent2: #247a64 !important;
+  --purple: #1a5c4a !important;
+  --purple2: #247a64 !important;
+  --cyan: #2a7a6a !important;
+  --grad-brand: #1a5c4a !important;
+  --grad-text: #1a5c4a !important;
+  --grad-ink: linear-gradient(160deg, #1a1a18 0%, #24352f 100%) !important;
+  --shadow-s: 0 6px 18px -12px rgba(20, 19, 16, 0.22) !important;
+  --shadow-m: 0 18px 40px -28px rgba(20, 19, 16, 0.28) !important;
+  --shadow-l: 0 32px 64px -36px rgba(20, 19, 16, 0.32) !important;
+  --glow: none !important;
+}
+:root[data-theme="dark"] {
+  --bg: #121411 !important;
+  --surface: #1c1e1a !important;
+  --surface2: #262822 !important;
+  --soft: #181a16 !important;
+  --text: #f2f0ea !important;
+  --ink: #faf8f4 !important;
+  --muted: #a3a098 !important;
+  --line: rgba(255, 255, 255, 0.08) !important;
+  --line-strong: rgba(255, 255, 255, 0.14) !important;
+  --border: rgba(255, 255, 255, 0.08) !important;
+  --accent: #3d9b7f !important;
+  --accent2: #4fb090 !important;
+  --purple: #3d9b7f !important;
+  --purple2: #4fb090 !important;
+  --cyan: #4fb090 !important;
+  --grad-brand: #3d9b7f !important;
+  --grad-text: #4fb090 !important;
+  --grad-ink: linear-gradient(160deg, #0f100e 0%, #1a2a24 100%) !important;
+  --glow: none !important;
+}
+
+.brand-mark {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 12px !important;
+  background: var(--accent) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  display: grid !important;
+  place-items: center !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
+}
+.brand:hover .brand-mark {
+  transform: none !important;
+  box-shadow: none !important;
+  opacity: 0.92;
+}
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.brand-text b {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.3px;
+}
+.brand-text small {
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.primary-button,
+.learner-start-button,
+.course-action:not(.is-soon) {
+  background: var(--accent) !important;
+  box-shadow: var(--shadow-s) !important;
+  filter: none !important;
+}
+.primary-button:hover,
+.learner-start-button:hover,
+.course-action:not(.is-soon):hover {
+  background: var(--accent2) !important;
+  box-shadow: var(--shadow-m) !important;
+  filter: none !important;
+  transform: translateY(-1px) !important;
+}
+
+.hero-copy h1 strong {
+  display: inline !important;
+  color: var(--accent) !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+}
+
+.hero-section::before {
+  background: radial-gradient(ellipse, rgba(26, 92, 74, 0.06), transparent 70%) !important;
+  filter: blur(12px) !important;
+}
+
+.hero-art {
+  min-height: 420px !important;
+  filter: none !important;
+}
+.hero-panel {
+  width: min(100%, 360px);
+  padding: 28px 26px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-m);
+}
+.hero-panel small {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.hero-panel h3 {
+  margin: 0 0 10px;
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.hero-panel p {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.hero-panel-bar {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--surface2);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.hero-panel-bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: inherit;
+}
+.hero-panel-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hero-panel-foot span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.hero-panel-foot b {
+  font-size: 18px;
+  color: var(--accent);
+}
+
+.preview-icon,
+.hero-streak > span,
+.showcase-avatar {
+  background: var(--accent) !important;
+  box-shadow: none !important;
+}
+
+.orbit,
+.floating-pill,
+.hero-streak {
+  display: none !important;
+}
