@@ -35,3 +35,7 @@ The 264 entries are the curriculum map and lesson specifications. They should no
 Run `npm install`, then `npm run dev`.
 
 Never commit secrets, service-account files, private keys, or production credentials.
+
+## Authentication
+
+Email OTP sign-in is implemented. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (see `.env.example` and `docs/AUTHENTICATION-SETUP.md`). Without them the login button still appears but will report that Supabase is not configured.

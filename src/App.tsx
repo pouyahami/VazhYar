@@ -4,6 +4,8 @@ import { Moon, Sun, Languages } from 'lucide-react'
 import CoursesPage from './components/CoursesPage'
 import CourseLibrary from './components/CourseLibrary'
 import CourseSwitcher from './components/CourseSwitcher'
+import { AuthProvider } from './lib/auth'
+import { AuthPanel } from './components/AuthPanel'
 import './styles.css'
 
 type Theme = 'light' | 'dark'
@@ -63,6 +65,7 @@ function Topbar({ rtl, theme, onToggleTheme, onToggleDir }: { rtl: boolean; them
           <button className="text-button" onClick={onToggleTheme} title={t('تم', 'Theme')} style={{ padding: 8, borderRadius: 10, border: '1px solid var(--line)', background: 'var(--surface)' }}>
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
+          <AuthPanel rtl={rtl} />
           <button className="primary-button" style={{ padding: '8px 16px', borderRadius: 12, background: 'var(--grad-brand)', color: '#fff', border: 0, fontWeight: 600 }} onClick={() => (window.location.hash = '#/path')}>
             {t('شروع یادگیری', 'Start learning')}
           </button>
@@ -121,8 +124,10 @@ function AppInner() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <AppInner />
-    </BrowserRouter>
+    <AuthProvider>
+      <BrowserRouter>
+        <AppInner />
+      </BrowserRouter>
+    </AuthProvider>
   )
 }

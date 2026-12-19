@@ -1,6 +1,6 @@
 # TASK BOARD — VazhYar
 
-Updated: 2026-12-18
+Updated: 2026-12-19
 
 ## Done
 - [x] Functional App shell with React Router, theme toggle (light/dark), RTL/LTR UI switch
@@ -15,9 +15,9 @@ Updated: 2026-12-18
 ## Next priorities
 - [x] Unify A0 learning path (prefer interactive A0Course as primary; authored samples as supplements)
 - [ ] Expand full authored lessons for remaining A1/A2 according to LESSON-STANDARD
-- [ ] Connect Supabase auth (see supabase/schema.sql and docs/AUTHENTICATION-SETUP.md)
+- [x] Connect Supabase auth (email OTP login/register UI + AuthProvider; requires VITE_SUPABASE_* env vars)
 - [x] Improve English text direction (always LTR for English content via CSS + dir attributes)
-- [ ] Add real progress sync when auth is ready
+- [ ] Add real progress sync when auth is ready (localStorage works now; Supabase lesson_progress table ready)
 - [ ] Strengthen public pages SEO and content
 - [ ] Add more production/speaking exercises per Learner A0 feedback
 - [ ] Record real audio for early A0 lessons (replace or supplement SpeechSynthesis)
