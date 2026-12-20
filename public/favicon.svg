@@ -1,4 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="#1A5C4A"/>
-  <text x="32" y="42" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="28" font-weight="800" fill="#fff">و</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 72">
+  <rect width="96" height="72" rx="8" fill="#F0EDE4"/>
+  <path d="M7 8H42C51 8 58 13 63 21L48 31C44 25 39 22 32 22H7V8Z" fill="#315D78"/>
+  <path d="M89 8H54C45 8 38 13 33 21L48 31C52 25 57 22 64 22H89V8Z" fill="#C65338"/>
+  <path d="M7 40C23 40 34 35 48 26C62 35 73 40 89 40V55C71 55 59 49 48 42C37 49 25 55 7 55V40Z" fill="#315D78"/>
+  <path d="M89 40C73 40 62 35 48 26V42C59 49 71 55 89 55V40Z" fill="#C65338"/>
+  <path d="M29 56C29 39 37 29 48 29C59 29 67 39 67 56" stroke="#202321" stroke-width="10"/>
 </svg>
