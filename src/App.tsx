@@ -107,7 +107,7 @@ function HomePage({ rtl }: { rtl: boolean }) {
       </section>
       <section className="skills-section">
         <div className="section-heading"><div><span className="section-index">۰۲ — {t('چهار مهارت', 'FOUR SKILLS')}</span><h2>{t('زبان را از همه جهت تجربه کن', 'Experience language from every angle')}</h2></div><span className="section-note">{t('یادگیری متعادل، قدم‌به‌قدم', 'Balanced learning, step by step')}</span></div>
-        <div className="skills-grid">{skills.map((item, index) => { const Icon = item.icon; return <article className="skill-tile" key={item.title}><div className="skill-top"><span>۰{index + ۱}</span><Icon size={22} strokeWidth={1.6} /></div><h3>{item.title}</h3><p>{item.detail}</p></article> })}</div>
+        <div className="skills-grid">{skills.map((item, index) => { const Icon = item.icon; return <article className="skill-tile" key={item.title}><div className="skill-top"><span>۰{index + 1}</span><Icon size={22} strokeWidth={1.6} /></div><h3>{item.title}</h3><p>{item.detail}</p></article> })}</div>
       </section>
       <section className="path-band">
         <div><span className="section-index">{t('مسیر پیشرفت', 'YOUR PROGRESS')}</span><h2>{t('از A0 شروع کن؛', 'Start at A0;')}<br /><em>{t('تا جایی که می‌خواهی پیش برو.', 'go as far as you want.')}</em></h2></div>
