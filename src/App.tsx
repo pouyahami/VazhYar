@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route, Link, useNavigate, useLocation } from 'react-router-dom'
-import { Moon, Sun, Languages, Menu, X, ArrowUpLeft, BookOpen, Route as RouteIcon, AudioLines, PenLine, Target } from 'lucide-react'
+import { Moon, Sun, Languages, Menu, X, ArrowUpLeft, BookOpen, AudioLines, PenLine, Target } from 'lucide-react'
 import CoursesPage from './components/CoursesPage'
 import CourseLibrary from './components/CourseLibrary'
 import CourseSwitcher from './components/CourseSwitcher'
