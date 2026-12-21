@@ -1,6 +1,6 @@
 # TASK BOARD — VazhYar
 
-Updated: 2026-12-19
+Updated: 2026-12-21
 
 ## Done
 - [x] Functional App shell with React Router, theme toggle (light/dark), RTL/LTR UI switch
@@ -11,12 +11,13 @@ Updated: 2026-12-19
 - [x] Authored sample lessons for key A0 and select higher levels
 - [x] Curriculum map of 264 lessons (A0–C1)
 - [x] Agent team system for ongoing content production
-
-## Next priorities
 - [x] Unify A0 learning path (prefer interactive A0Course as primary; authored samples as supplements)
-- [ ] Expand full authored lessons for remaining A1/A2 according to LESSON-STANDARD
 - [x] Connect Supabase auth (email OTP login/register UI + AuthProvider; requires VITE_SUPABASE_* env vars)
 - [x] Improve English text direction (always LTR for English content via CSS + dir attributes)
+- [x] Added full curated content for A1 lessons a1-05-01 (There is/are) and a1-05-02 (Present Continuous)
+
+## Next priorities
+- [ ] Expand full authored lessons for remaining A1/A2 according to LESSON-STANDARD
 - [ ] Add real progress sync when auth is ready (localStorage works now; Supabase lesson_progress table ready)
 - [ ] Strengthen public pages SEO and content
 - [ ] Add more production/speaking exercises per Learner A0 feedback
@@ -26,3 +27,4 @@ Updated: 2026-12-19
 Frontend is runnable locally with `npm install && npm run dev`.
 Progress is tracked in localStorage; auth integration is the next major engineering step.
 Content generation continues via the agents system in /agents.
+Latest addition: two complete A1 lessons following LESSON-STANDARD (There is/There are + Present Continuous).
