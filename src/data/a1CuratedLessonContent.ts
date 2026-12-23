@@ -169,5 +169,170 @@ export const curatedA1Lessons: Record<string, CuratedA1Extension> = {
       "می‌توانم تفاوت don't و doesn't را به خاطر بسپارم.",
       "می‌توانم در مکالمه بگویم چه چیزهایی را دوست ندارم."
     ]
+  },
+
+  "a1-03-02": {
+    examples: [
+      { en: "Do you like tea?", fa: "چای دوست داری؟" },
+      { en: "Does she work on Mondays?", fa: "او دوشنبه‌ها کار می‌کند؟" },
+      { en: "Do they live near the park?", fa: "آن‌ها نزدیک پارک زندگی می‌کنند؟" }
+    ],
+    situation: "می‌خواهی از یک دوست درباره عادت‌هایش سؤال کنی و پاسخ کوتاه بدهی.",
+    dialogue: [
+      { speaker: "You", en: "Do you play football?", fa: "فوتبال بازی می‌کنی؟" },
+      { speaker: "Friend", en: "Yes, I do. I play every Friday.", fa: "بله. هر جمعه بازی می‌کنم." },
+      { speaker: "You", en: "Does your sister like coffee?", fa: "خواهرت قهوه دوست دارد؟" },
+      { speaker: "Friend", en: "No, she doesn't. She prefers tea.", fa: "نه. چای ترجیح می‌دهد." }
+    ],
+    reading: {
+      title: "سؤال از همکلاسی",
+      text: "Ali asks his classmate: Do you live near the school? Yes, I do. Does your brother come to school by bus? No, he doesn't. He walks."
+    },
+    listening: {
+      title: "پاسخ کوتاه",
+      script: "Do you like football? Yes, I do. Does Mina speak English? Yes, she does. Do they study on Saturdays? No, they don't.",
+      instruction: "بشنو و بگو مینا آیا انگلیسی صحبت می‌کند."
+    },
+    questions: [
+      {
+        skill: "language",
+        prompt: "کدام سؤال درست است؟",
+        options: ["Does he lives here?", "Do she live here?", "Does he live here?", "He does live here?"],
+        answer: 2,
+        feedback: "پس از Does فاعل و شکل پایه فعل می‌آید."
+      },
+      {
+        skill: "reading",
+        prompt: "برادر همکلاسی چطور به مدرسه می‌آید؟",
+        options: ["By bus", "He walks", "By car", "By train"],
+        answer: 1,
+        feedback: "He walks."
+      }
+    ],
+    production: {
+      title: "چهار سؤال",
+      prompt: "چهار سؤال بله/خیر درباره عادت‌های یک دوست بساز و برای دو تای آن‌ها پاسخ کوتاه بنویس.",
+      scaffold: "Do you ____?\nDoes he ____?\nYes, ____.\nNo, ____.",
+      model: "Do you like tea? Does your brother play football? Yes, I do. No, he doesn't."
+    },
+    speaking: {
+      prompt: "از یک دوست دو سؤال بپرس و پاسخ کوتاه بده.",
+      model: "Do you walk to work? Yes, I do. Does your sister like coffee? No, she doesn't."
+    },
+    mastery: [
+      "می‌توانم سؤال بله/خیر با Do و Does بسازم.",
+      "می‌توانم پاسخ کوتاه درست بدهم.",
+      "می‌توانم در مکالمه سؤال کنم و پاسخ بدهم."
+    ]
+  },
+
+  "a1-04-01": {
+    examples: [
+      { en: "The class starts at eight.", fa: "کلاس ساعت هشت شروع می‌شود." },
+      { en: "We have English on Mondays.", fa: "ما دوشنبه‌ها انگلیسی داریم." },
+      { en: "I usually study in the evening.", fa: "من معمولاً عصرها مطالعه می‌کنم." }
+    ],
+    situation: "می‌خواهی برنامه یک هفته خودت را با حروف اضافه زمانی توضیح دهی.",
+    dialogue: [
+      { speaker: "Teacher", en: "When do you have English?", fa: "کی انگلیسی داری؟" },
+      { speaker: "Learner", en: "On Mondays and Wednesdays.", fa: "دوشنبه‌ها و چهارشنبه‌ها." },
+      { speaker: "Teacher", en: "What time does the class start?", fa: "کلاس کی شروع می‌شود؟" },
+      { speaker: "Learner", en: "It starts at nine in the morning.", fa: "ساعت نه صبح شروع می‌شود." }
+    ],
+    reading: {
+      title: "برنامه هفتگی مینا",
+      text: "Mina has English on Mondays. The class starts at nine. She studies in the evening. On Fridays she plays football after school. She usually goes to bed at eleven at night."
+    },
+    listening: {
+      title: "زمان فعالیت‌ها",
+      script: "I start work at eight in the morning. I finish at five. On Saturdays I stay at home. I usually read in the afternoon.",
+      instruction: "بشنو و بگو متکلم کی کار شروع می‌کند."
+    },
+    questions: [
+      {
+        skill: "language",
+        prompt: "جای خالی را کامل کن: The meeting is ___ Friday.",
+        options: ["at", "in", "on", "to"],
+        answer: 2,
+        feedback: "برای روزهای هفته از on استفاده می‌کنیم."
+      },
+      {
+        skill: "reading",
+        prompt: "مینا کی می‌خوابد؟",
+        options: ["At nine", "At five", "At eleven at night", "In the morning"],
+        answer: 2,
+        feedback: "She usually goes to bed at eleven at night."
+      }
+    ],
+    production: {
+      title: "برنامه یک هفته",
+      prompt: "برنامه یک هفته خودت را با at، on و in بنویس.",
+      scaffold: "I start work ___ ____.\nI have English ___ ____.\nI study ___ the ____.\nI go to bed ___ ____.",
+      model: "I start work at nine. I have English on Mondays. I study in the evening. I go to bed at eleven."
+    },
+    speaking: {
+      prompt: "بگو کی کار شروع می‌کنی و کی انگلیسی داری.",
+      model: "I start work at eight. I have English on Mondays and Wednesdays."
+    },
+    mastery: [
+      "می‌توانم at را برای ساعت، on را برای روز و in را برای بخش‌های روز به کار ببرم.",
+      "می‌توانم برنامه هفتگی را با حروف اضافه زمانی توضیح دهم.",
+      "می‌توانم تفاوت at، in و on را به خاطر بسپارم."
+    ]
+  },
+
+  "a1-04-02": {
+    examples: [
+      { en: "First I get up, then I have breakfast.", fa: "اول بیدار می‌شوم، بعد صبحانه می‌خورم." },
+      { en: "After that I go to work.", fa: "بعد از آن به سر کار می‌روم." },
+      { en: "On Fridays I usually finish early.", fa: "جمعه‌ها معمولاً زود تمام می‌کنم." }
+    ],
+    situation: "می‌خواهی روتین هفتگی خودت را با ترتیب زمانی برای یک دوست توضیح دهی.",
+    dialogue: [
+      { speaker: "Friend", en: "What do you do on a typical day?", fa: "در یک روز معمولی چه می‌کنی؟" },
+      { speaker: "You", en: "First I get up at seven. Then I have breakfast and go to work.", fa: "اول ساعت هفت بیدار می‌شوم. بعد صبحانه می‌خورم و به سر کار می‌روم." },
+      { speaker: "Friend", en: "And after work?", fa: "و بعد از کار؟" },
+      { speaker: "You", en: "After that I usually go home and rest.", fa: "بعد از آن معمولاً به خانه می‌روم و استراحت می‌کنم." }
+    ],
+    reading: {
+      title: "یک روز معمولی",
+      text: "First I get up at six. Then I take a shower and have breakfast. After that I go to work. I finish at five. In the evening I cook dinner and watch TV."
+    },
+    listening: {
+      title: "ترتیب فعالیت‌ها",
+      script: "First I study. Then I have lunch. After that I meet my friends. In the evening I go home.",
+      instruction: "بشنو و بگو متکلم اول چه می‌کند."
+    },
+    questions: [
+      {
+        skill: "language",
+        prompt: "کدام عبارت برای مرحله بعد طبیعی است؟",
+        options: ["Because", "Then", "Although", "Unless"],
+        answer: 1,
+        feedback: "Then برای نشان‌دادن مرحله بعد مناسب است."
+      },
+      {
+        skill: "reading",
+        prompt: "متکلم کی کار تمام می‌کند؟",
+        options: ["At six", "At five", "In the evening", "After breakfast"],
+        answer: 1,
+        feedback: "I finish at five."
+      }
+    ],
+    production: {
+      title: "روتین روزانه با ترتیب",
+      prompt: "روتین یک روز خودت را با First، Then و After that بنویس.",
+      scaffold: "First I ____.\nThen I ____.\nAfter that I ____.\nIn the evening I ____.",
+      model: "First I get up at seven. Then I have breakfast. After that I go to work. In the evening I rest."
+    },
+    speaking: {
+      prompt: "روتین صبح تا عصر خودت را با ترتیب بگو.",
+      model: "First I get up, then I have breakfast, and after that I go to work."
+    },
+    mastery: [
+      "می‌توانم فعالیت‌ها را با First، Then و After that مرتب کنم.",
+      "می‌توانم روتین روزانه را به صورت متن کوتاه توضیح دهم.",
+      "می‌توانم ترتیب زمانی را روشن بیان کنم."
+    ]
   }
 }
