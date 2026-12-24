@@ -334,5 +334,170 @@ export const curatedA1Lessons: Record<string, CuratedA1Extension> = {
       "می‌توانم روتین روزانه را به صورت متن کوتاه توضیح دهم.",
       "می‌توانم ترتیب زمانی را روشن بیان کنم."
     ]
+  },
+
+  "a1-05-01": {
+    examples: [
+      { en: "There is a book on the table.", fa: "یک کتاب روی میز هست." },
+      { en: "There are three chairs in the room.", fa: "سه صندلی در اتاق هست." },
+      { en: "There isn't any milk in the fridge.", fa: "هیچ شیری در یخچال نیست." }
+    ],
+    situation: "می‌خواهی خانه یا اتاقی را توصیف کنی و بگویی چه چیزهایی وجود دارد.",
+    dialogue: [
+      { speaker: "Friend", en: "Is there a park near your house?", fa: "نزدیک خانه‌ات پارک هست؟" },
+      { speaker: "You", en: "Yes, there is. There are also two shops.", fa: "بله. دو فروشگاه هم هست." },
+      { speaker: "Friend", en: "Are there any restaurants?", fa: "رستوران هست؟" },
+      { speaker: "You", en: "No, there aren't.", fa: "نه، نیست." }
+    ],
+    reading: {
+      title: "اتاق من",
+      text: "There is a bed next to the window. There are two chairs and a table. There isn't a TV. There is a lamp on the table."
+    },
+    listening: {
+      title: "چه چیزهایی هست",
+      script: "There is a bank near the school. There are three bus stops. There isn't a hospital in this area.",
+      instruction: "بشنو و بگو نزدیک مدرسه چه چیزی هست."
+    },
+    questions: [
+      {
+        skill: "language",
+        prompt: "کدام جمله درست است؟",
+        options: ["There are a book.", "There is books.", "There is a book.", "There are book."],
+        answer: 2,
+        feedback: "There is برای مفرد، There are برای جمع."
+      },
+      {
+        skill: "reading",
+        prompt: "چند صندلی در اتاق هست؟",
+        options: ["One", "Two", "Three", "None"],
+        answer: 1,
+        feedback: "There are two chairs."
+      }
+    ],
+    production: {
+      title: "توصیف اتاق",
+      prompt: "اتاق خودت را با There is و There are توصیف کن.",
+      scaffold: "There is a ____.\nThere are ____ ____.\nThere isn't a ____.",
+      model: "There is a bed. There are two chairs. There isn't a TV."
+    },
+    speaking: {
+      prompt: "بگو در اتاقت چه چیزهایی هست.",
+      model: "There is a desk and there are three books on it."
+    },
+    mastery: [
+      "می‌توانم وجود چیزها را با There is و There are بیان کنم.",
+      "می‌توانم جمله منفی و سؤالی با There بسازم.",
+      "می‌توانم خانه یا محل را توصیف کنم."
+    ]
+  },
+
+  "a1-06-01": {
+    examples: [
+      { en: "I have a brother.", fa: "من یک برادر دارم." },
+      { en: "She has two cats.", fa: "او دو گربه دارد." },
+      { en: "We don't have a car.", fa: "ما ماشین نداریم." }
+    ],
+    situation: "می‌خواهی درباره خانواده، اشیا یا وسایلی که داری صحبت کنی.",
+    dialogue: [
+      { speaker: "Friend", en: "Do you have any brothers or sisters?", fa: "برادر یا خواهر داری؟" },
+      { speaker: "You", en: "Yes, I have one sister. She has a dog.", fa: "بله، یک خواهر دارم. او یک سگ دارد." },
+      { speaker: "Friend", en: "Do you have a car?", fa: "ماشین داری؟" },
+      { speaker: "You", en: "No, I don't.", fa: "نه، ندارم." }
+    ],
+    reading: {
+      title: "خانواده علی",
+      text: "Ali has a big family. He has two brothers and one sister. His parents have a house in the city. They don't have a car."
+    },
+    listening: {
+      title: "چه داریم",
+      script: "I have a laptop and a phone. My sister has a cat. We don't have a garden.",
+      instruction: "بشنو و بگو متکلم چه چیزهایی دارد."
+    },
+    questions: [
+      {
+        skill: "language",
+        prompt: "کدام جمله درست است؟",
+        options: ["She have a dog.", "She has a dog.", "She haves a dog.", "She having a dog."],
+        answer: 1,
+        feedback: "با he/she/it از has استفاده می‌کنیم."
+      },
+      {
+        skill: "reading",
+        prompt: "علی چند برادر دارد؟",
+        options: ["One", "Two", "Three", "None"],
+        answer: 1,
+        feedback: "He has two brothers."
+      }
+    ],
+    production: {
+      title: "چه داریم",
+      prompt: "درباره خانواده یا وسایلی که داری چهار جمله بنویس.",
+      scaffold: "I have ____.\nMy ____ has ____.\nWe don't have ____.\nDo you have ____?",
+      model: "I have a sister. My brother has a car. We don't have a garden. Do you have any pets?"
+    },
+    speaking: {
+      prompt: "بگو در خانواده‌ات چه کسی چه چیزی دارد.",
+      model: "I have one brother. He has a bike. We don't have a car."
+    },
+    mastery: [
+      "می‌توانم مالکیت را با have و has بیان کنم.",
+      "می‌توانم جمله منفی و سؤالی با have بسازم.",
+      "می‌توانم درباره خانواده و اشیا صحبت کنم."
+    ]
+  },
+
+  "a1-07-01": {
+    examples: [
+      { en: "I can swim.", fa: "من می‌توانم شنا کنم." },
+      { en: "She can't drive.", fa: "او نمی‌تواند رانندگی کند." },
+      { en: "Can you speak English?", fa: "می‌توانی انگلیسی صحبت کنی؟" }
+    ],
+    situation: "می‌خواهی درباره توانایی‌ها و چیزهایی که می‌توانی انجام دهی صحبت کنی.",
+    dialogue: [
+      { speaker: "Friend", en: "Can you play the piano?", fa: "می‌توانی پیانو بزنی؟" },
+      { speaker: "You", en: "No, I can't. But I can sing.", fa: "نه. اما می‌توانم آواز بخوانم." },
+      { speaker: "Friend", en: "Can your brother cook?", fa: "برادرت می‌تواند آشپزی کند؟" },
+      { speaker: "You", en: "Yes, he can.", fa: "بله." }
+    ],
+    reading: {
+      title: "توانایی‌های سارا",
+      text: "Sara can speak English and Persian. She can't drive, but she can ride a bike. Her brother can cook very well."
+    },
+    listening: {
+      title: "چه می‌توانی بکنی",
+      script: "I can swim and I can run. I can't play football. Can you speak French?",
+      instruction: "بشنو و بگو متکلم چه کارهایی می‌تواند انجام دهد."
+    },
+    questions: [
+      {
+        skill: "language",
+        prompt: "کدام جمله درست است؟",
+        options: ["She can to swim.", "She can swims.", "She can swim.", "She cans swim."],
+        answer: 2,
+        feedback: "پس از can شکل پایه فعل می‌آید."
+      },
+      {
+        skill: "reading",
+        prompt: "سارا چه چیزی نمی‌تواند انجام دهد؟",
+        options: ["Speak English", "Drive", "Ride a bike", "Cook"],
+        answer: 1,
+        feedback: "She can't drive."
+      }
+    ],
+    production: {
+      title: "توانایی‌های من",
+      prompt: "چهار جمله درباره چیزهایی که می‌توانی یا نمی‌توانی انجام دهی بنویس.",
+      scaffold: "I can ____.\nI can't ____.\nMy ____ can ____.\nCan you ____?",
+      model: "I can swim. I can't drive. My sister can cook. Can you speak English?"
+    },
+    speaking: {
+      prompt: "بگو دو چیز که می‌توانی بکنی و یک چیز که نمی‌توانی.",
+      model: "I can speak a little English. I can ride a bike. I can't drive."
+    },
+    mastery: [
+      "می‌توانم توانایی را با can و can't بیان کنم.",
+      "می‌توانم سؤال با Can بسازم.",
+      "می‌توانم در مکالمه درباره توانایی‌ها صحبت کنم."
+    ]
   }
 }
