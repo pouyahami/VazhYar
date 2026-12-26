@@ -334,5 +334,225 @@ export const curatedA1Lessons: Record<string, CuratedA1Extension> = {
       "می‌توانم روتین روزانه را به صورت متن کوتاه توضیح دهم.",
       "می‌توانم ترتیب زمانی را روشن بیان کنم."
     ]
+  },
+
+  "a1-05-01": {
+    examples: [
+      { en: "I am reading a book now.", fa: "من الان کتاب می‌خوانم." },
+      { en: "She is cooking dinner at the moment.", fa: "او در حال حاضر شام می‌پزد." },
+      { en: "They are playing football outside.", fa: "آن‌ها بیرون فوتبال بازی می‌کنند." }
+    ],
+    situation: "می‌خواهی بگویی چه کاری الان در حال انجام است.",
+    dialogue: [
+      { speaker: "Friend", en: "What are you doing now?", fa: "الان چه کار می‌کنی؟" },
+      { speaker: "You", en: "I am reading a book.", fa: "کتاب می‌خوانم." },
+      { speaker: "Friend", en: "Is your sister cooking?", fa: "خواهرت دارد غذا می‌پزد؟" },
+      { speaker: "You", en: "Yes, she is cooking dinner.", fa: "بله، دارد شام می‌پزد." }
+    ],
+    reading: {
+      title: "الان چه می‌کنند",
+      text: "It is seven o'clock. Mina is reading a book. Her brother is playing football outside. Their mother is cooking dinner in the kitchen."
+    },
+    listening: {
+      title: "فعالیت فعلی",
+      script: "I am studying English now. My friend is listening to music. We are not watching TV.",
+      instruction: "بشنو و بگو متکلم الان چه می‌کند."
+    },
+    questions: [
+      {
+        skill: "language",
+        prompt: "کدام جمله حال استمراری درست است؟",
+        options: ["She is cook dinner.", "She is cooking dinner.", "She cooking is dinner.", "She are cooking dinner."],
+        answer: 1,
+        feedback: "فعل be + فعل با ing. برای she از is استفاده می‌کنیم."
+      },
+      {
+        skill: "reading",
+        prompt: "مادر چه کار می‌کند؟",
+        options: ["Reading", "Playing football", "Cooking dinner", "Studying"],
+        answer: 2,
+        feedback: "Their mother is cooking dinner."
+      }
+    ],
+    production: {
+      title: "چه کار می‌کنید",
+      prompt: "سه جمله حال استمراری بنویس: یکی درباره خودت، یکی درباره یک دوست، و یکی درباره گروه.",
+      scaffold: "I am ____ now.\nMy friend is ____.\nThey are ____.",
+      model: "I am studying English now. My friend is listening to music. They are playing football."
+    },
+    speaking: {
+      prompt: "بگو الان چه کار می‌کنی و کسی در خانه چه می‌کند.",
+      model: "I am reading a book. My mother is cooking dinner."
+    },
+    mastery: [
+      "می‌توانم جمله حال استمراری با am/is/are + ing بسازم.",
+      "می‌توانم قواعد املایی افزودن ing را رعایت کنم.",
+      "می‌توانم فعالیت فعلی را بیان کنم."
+    ]
+  },
+
+  "a1-05-02": {
+    examples: [
+      { en: "I am working from home this week.", fa: "من این هفته از خانه کار می‌کنم." },
+      { en: "She is living with her parents at the moment.", fa: "او در حال حاضر با والدینش زندگی می‌کند." },
+      { en: "We are not watching TV right now.", fa: "ما الان تلویزیون نمی‌بینیم." }
+    ],
+    situation: "می‌خواهی موقعیت موقت یا کار همین لحظه را توضیح دهی.",
+    dialogue: [
+      { speaker: "Friend", en: "Are you busy this week?", fa: "این هفته سرت هستی؟" },
+      { speaker: "You", en: "Yes, I am working from home.", fa: "بله، از خانه کار می‌کنم." },
+      { speaker: "Friend", en: "Is your sister still living with your parents?", fa: "خواهرت هنوز با والدینت زندگی می‌کند؟" },
+      { speaker: "You", en: "Yes, she is living with them at the moment.", fa: "بله، در حال حاضر با آن‌ها زندگی می‌کند." }
+    ],
+    reading: {
+      title: "این هفته",
+      text: "Ali is working from home this week. His sister is living with their parents. They are not going to the office."
+    },
+    listening: {
+      title: "موقعیت موقت",
+      script: "I am staying with my friend this month. She is studying for an exam. We are not going out much.",
+      instruction: "بشنو و بگو متکلم این ماه کجا مانده است."
+    },
+    questions: [
+      {
+        skill: "language",
+        prompt: "کدام جمله برای موقعیت موقت مناسب است؟",
+        options: ["I work from home.", "I am working from home this week.", "I am work from home.", "I working from home."],
+        answer: 1,
+        feedback: "برای موقعیت موقت از حال استمراری استفاده می‌کنیم."
+      },
+      {
+        skill: "reading",
+        prompt: "علی این هفته کجا کار می‌کند؟",
+        options: ["At the office", "From home", "At school", "In the park"],
+        answer: 1,
+        feedback: "Ali is working from home this week."
+      }
+    ],
+    production: {
+      title: "موقعیت موقت",
+      prompt: "دو جمله درباره موقعیت موقت خودت یا خانواده‌ات بنویس.",
+      scaffold: "I am ____ this week.\nMy ____ is ____ at the moment.",
+      model: "I am working from home this week. My sister is living with our parents at the moment."
+    },
+    speaking: {
+      prompt: "بگو این هفته چه کار می‌کنی و چرا.",
+      model: "I am working from home this week because the office is closed."
+    },
+    mastery: [
+      "می‌توانم کارهای همین لحظه و موقعیت موقت را با حال استمراری بیان کنم.",
+      "می‌توانم تفاوت حال ساده و استمراری را درک کنم.",
+      "می‌توانم جمله منفی حال استمراری بسازم."
+    ]
+  },
+
+  "a1-06-01": {
+    examples: [
+      { en: "I usually work at the office, but today I am working from home.", fa: "من معمولاً در اداره کار می‌کنم، اما امروز از خانه کار می‌کنم." },
+      { en: "She is reading now. She usually reads in the evening.", fa: "او الان می‌خواند. او معمولاً عصرها می‌خواند." },
+      { en: "They are not playing football today. They play on Fridays.", fa: "آن‌ها امروز فوتبال بازی نمی‌کنند. آن‌ها جمعه‌ها بازی می‌کنند." }
+    ],
+    situation: "می‌خواهی تفاوت عادت همیشگی و کار فعلی را توضیح دهی.",
+    dialogue: [
+      { speaker: "Friend", en: "What are you doing now?", fa: "الان چه کار می‌کنی؟" },
+      { speaker: "You", en: "I am reading. I usually read in the evening.", fa: "می‌خوانم. معمولاً عصرها می‌خوانم." },
+      { speaker: "Friend", en: "Do you usually work from home?", fa: "معمولاً از خانه کار می‌کنی؟" },
+      { speaker: "You", en: "No, I usually work at the office, but today I am working from home.", fa: "نه، معمولاً در اداره کار می‌کنم، اما امروز از خانه کار می‌کنم." }
+    ],
+    reading: {
+      title: "امروز و همیشه",
+      text: "Sara usually walks to work. Today she is taking the bus because it is raining. She is not walking now."
+    },
+    listening: {
+      title: "انتخاب زمان",
+      script: "I usually study in the morning, but right now I am watching TV. My brother is studying at the moment.",
+      instruction: "بشنو و بگو متکلم معمولاً کی مطالعه می‌کند."
+    },
+    questions: [
+      {
+        skill: "language",
+        prompt: "کدام جمله ترکیب درست حال ساده و استمراری است؟",
+        options: ["I am usually working at the office.", "I usually work at the office, but today I am working from home.", "I work from home today.", "I am work from home usually."],
+        answer: 1,
+        feedback: "عادت با حال ساده، کار فعلی با استمراری."
+      },
+      {
+        skill: "reading",
+        prompt: "چرا سارا امروز پیاده نمی‌رود؟",
+        options: ["She is tired", "It is raining", "She is late", "The bus is free"],
+        answer: 1,
+        feedback: "Because it is raining."
+      }
+    ],
+    production: {
+      title: "مقایسه زمان‌ها",
+      prompt: "دو جمله بنویس: یکی عادت همیشگی و یکی کار فعلی امروز.",
+      scaffold: "I usually ____, but today I am ____.",
+      model: "I usually walk to work, but today I am taking the bus."
+    },
+    speaking: {
+      prompt: "بگو معمولاً چه می‌کنی و امروز چه کار می‌کنی.",
+      model: "I usually study in the morning, but right now I am watching TV."
+    },
+    mastery: [
+      "می‌توانم حال ساده و استمراری را در یک جمله ترکیب کنم.",
+      "می‌توانم بر اساس نشانه زمانی زمان مناسب را انتخاب کنم.",
+      "می‌توانم تفاوت عادت و موقعیت موقت را بیان کنم."
+    ]
+  },
+
+  "a1-06-02": {
+    examples: [
+      { en: "I know the answer.", fa: "من جواب را می‌دانم." },
+      { en: "She likes coffee.", fa: "او قهوه دوست دارد." },
+      { en: "They understand the question.", fa: "آن‌ها سؤال را می‌فهمند." }
+    ],
+    situation: "می‌خواهی از افعال حالتی به درستی استفاده کنی و آن‌ها را استمراری نکنی.",
+    dialogue: [
+      { speaker: "Teacher", en: "Do you know the answer?", fa: "جواب را می‌دانی؟" },
+      { speaker: "Learner", en: "Yes, I know it.", fa: "بله، می‌دانم." },
+      { speaker: "Teacher", en: "Are you understanding the question?", fa: "داری سؤال را می‌فهمی؟" },
+      { speaker: "Learner", en: "Yes, I understand it. (Not: I am understanding.)", fa: "بله، می‌فهمم. (نه: دارم می‌فهمم.)" }
+    ],
+    reading: {
+      title: "افعال حالتی",
+      text: "I know my neighbor. She likes music. They understand the problem. We do not need help now."
+    },
+    listening: {
+      title: "اشتباه رایج",
+      script: "I am knowing the answer. No, that is wrong. We say: I know the answer. She is liking coffee? No, she likes coffee.",
+      instruction: "بشنو و بگو جمله درست چیست."
+    },
+    questions: [
+      {
+        skill: "language",
+        prompt: "کدام جمله درست است؟",
+        options: ["I am knowing the answer.", "I know the answer.", "I am know the answer.", "I knowing the answer."],
+        answer: 1,
+        feedback: "افعال حالتی مانند know، like، understand استمراری نمی‌شوند."
+      },
+      {
+        skill: "reading",
+        prompt: "کدام فعل حالتی است؟",
+        options: ["know", "read", "play", "cook"],
+        answer: 0,
+        feedback: "know یک فعل حالتی است."
+      }
+    ],
+    production: {
+      title: "اصلاح خطا",
+      prompt: "این جمله‌های اشتباه را اصلاح کن: I am knowing. She is liking. They are understanding.",
+      scaffold: "I ____ the answer.\nShe ____ coffee.\nThey ____ the question.",
+      model: "I know the answer. She likes coffee. They understand the question."
+    },
+    speaking: {
+      prompt: "بگو چه چیزی را می‌دانی و چه چیزی را دوست داری.",
+      model: "I know the answer. I like tea."
+    },
+    mastery: [
+      "می‌توانم افعال حالتی پرکاربرد را بشناسم.",
+      "می‌توانم از استمراری‌کردن نادرست آن‌ها پرهیز کنم.",
+      "می‌توانم جمله درست با افعال حالتی بسازم."
+    ]
   }
 }
