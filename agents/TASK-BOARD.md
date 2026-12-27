@@ -17,6 +17,7 @@ Updated: 2026-12-26
 - [x] Added full curated content for A1 lessons a1-01-01 (word order), a1-02-01 (Present Simple habits), a1-03-01 (negatives with don't/doesn't)
 - [x] Added full curated content for A1 lessons a1-03-02 (questions with Do/Does), a1-04-01 (time expressions at/in/on), a1-04-02 (weekly schedule with sequence)
 - [x] Added full curated content for A1 lessons a1-05-01 (Present Continuous form), a1-05-02 (uses of Present Continuous), a1-06-01 (Simple vs Continuous), a1-06-02 (stative verbs)
+- [x] Added full curated content for A1 lessons a1-07-01 (there is / there are), a1-08-01 (can / can't)
 
 ## Next priorities
 - [ ] Expand full authored lessons for remaining A1/A2 according to LESSON-STANDARD
@@ -29,4 +30,4 @@ Updated: 2026-12-26
 Frontend is runnable locally with `npm install && npm run dev`.
 Progress is tracked in localStorage; auth integration is the next major engineering step.
 Content generation continues via the agents system in /agents.
-Latest addition: four more complete A1 lessons following LESSON-STANDARD (Present Continuous form and uses, comparison with Simple, stative verbs).
+Latest addition: two more complete A1 lessons (there is/are and can/can't) following LESSON-STANDARD. Total curated A1 lessons now 12.

@@ -94,6 +94,12 @@ function HomePage({ rtl }: { rtl: boolean }) {
           <div className="hero-stat"><b>6</b><span>{t('سطح CEFR', 'CEFR levels')}</span></div>
           <div className="hero-stat"><b>A0→C1</b><span>{t('مسیر کامل', 'Full path')}</span></div>
         </div>
+        <div style={{ marginTop: 24, display: 'flex', gap: 12, flexWrap: 'wrap', fontSize: 13, opacity: 0.85 }}>
+          <span>✓ {t('توضیح فارسی', 'Persian explanations')}</span>
+          <span>✓ {t('تمرین تعاملی', 'Interactive practice')}</span>
+          <span>✓ {t('مرور هوشمند', 'Smart review')}</span>
+          <span>✓ {t('بدون تبلیغ', 'Ad-free')}</span>
+        </div>
       </div>
       <div className="hero-art">
         <VazhYar3D rtl={rtl} />
