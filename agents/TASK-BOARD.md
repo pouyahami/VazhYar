@@ -1,6 +1,6 @@
 # TASK BOARD — VazhYar
 
-Updated: 2026-12-26
+Updated: 2026-12-28
 
 ## Done
 - [x] Functional App shell with React Router, theme toggle (light/dark), RTL/LTR UI switch
@@ -20,6 +20,7 @@ Updated: 2026-12-26
 - [x] Added full curated content for A1 lessons a1-07-01 (there is / there are), a1-08-01 (can / can't)
 
 ## Next priorities
+- [x] Expanded full authored lessons for first several A1 lessons according to LESSON-STANDARD
 - [ ] Expand full authored lessons for remaining A1/A2 according to LESSON-STANDARD
 - [ ] Add real progress sync when auth is ready (localStorage works now; Supabase lesson_progress table ready)
 - [ ] Strengthen public pages SEO and content
@@ -30,4 +31,4 @@ Updated: 2026-12-26
 Frontend is runnable locally with `npm install && npm run dev`.
 Progress is tracked in localStorage; auth integration is the next major engineering step.
 Content generation continues via the agents system in /agents.
-Latest addition: two more complete A1 lessons (there is/are and can/can't) following LESSON-STANDARD. Total curated A1 lessons now 12.
+Latest addition: two more complete A1 lessons (there is/are and can/can't) following LESSON-STANDARD. Total curated A1 lessons now 5 (a1-01-01 to a1-03-01).
