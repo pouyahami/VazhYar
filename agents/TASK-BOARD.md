@@ -1,6 +1,6 @@
 # TASK BOARD — VazhYar
 
-Updated: 2026-12-28
+Updated: 2026-12-29
 
 ## Done
 - [x] Functional App shell with React Router, theme toggle (light/dark), RTL/LTR UI switch
@@ -14,10 +14,7 @@ Updated: 2026-12-28
 - [x] Unify A0 learning path (prefer interactive A0Course as primary; authored samples as supplements)
 - [x] Connect Supabase auth (email OTP login/register UI + AuthProvider; requires VITE_SUPABASE_* env vars)
 - [x] Improve English text direction (always LTR for English content via CSS + dir attributes)
-- [x] Added full curated content for A1 lessons a1-01-01 (word order), a1-02-01 (Present Simple habits), a1-03-01 (negatives with don't/doesn't)
-- [x] Added full curated content for A1 lessons a1-03-02 (questions with Do/Does), a1-04-01 (time expressions at/in/on), a1-04-02 (weekly schedule with sequence)
-- [x] Added full curated content for A1 lessons a1-05-01 (Present Continuous form), a1-05-02 (uses of Present Continuous), a1-06-01 (Simple vs Continuous), a1-06-02 (stative verbs)
-- [x] Added full curated content for A1 lessons a1-07-01 (there is / there are), a1-08-01 (can / can't)
+- [x] Added full curated content for A1 lessons a1-01-01 to a1-04-02 (word order through weekly schedule)
 
 ## Next priorities
 - [x] Expanded full authored lessons for first several A1 lessons according to LESSON-STANDARD
@@ -31,4 +28,4 @@ Updated: 2026-12-28
 Frontend is runnable locally with `npm install && npm run dev`.
 Progress is tracked in localStorage; auth integration is the next major engineering step.
 Content generation continues via the agents system in /agents.
-Latest addition: two more complete A1 lessons (there is/are and can/can't) following LESSON-STANDARD. Total curated A1 lessons now 5 (a1-01-01 to a1-03-01).
+Latest addition: curated content for a1-03-02, a1-04-01 and a1-04-02 following LESSON-STANDARD. Total curated A1 lessons now 8.
