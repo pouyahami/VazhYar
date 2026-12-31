@@ -18,7 +18,7 @@ The learning-path page (`/path`) now contains a structured curriculum map of **2
 
 Each level includes its intended prerequisites, level outcome, unit goals, unit descriptions, lesson titles and lesson-specific learning descriptions. Opening a lesson shows its objective, the unit concept, an English example and a suggested practice activity. The existing interactive A0 learning workspace remains accessible from A0 lesson pages.
 
-The 264 entries are the curriculum map and lesson specifications. Full authored content (following LESSON-STANDARD) is expanding for A1 (12 lessons complete with examples, dialogue, reading, listening, questions, production, speaking and mastery checklist). Higher levels and full audio/assessment still require further work. Progress currently uses localStorage; Supabase sync is prepared. IELTS preparation is a separate supplementary track, not a CEFR level and not included in the 264 count.
+The 264 entries are the curriculum map and lesson specifications. Full authored content (following LESSON-STANDARD) is expanding for A1 (16 lessons complete with examples, dialogue, reading, listening, questions, production, speaking and mastery checklist). Higher levels and full audio/assessment still require further work. Progress currently uses localStorage; Supabase sync is prepared. IELTS preparation is a separate supplementary track, not a CEFR level and not included in the 264 count.
 
 ## Product principles
 
