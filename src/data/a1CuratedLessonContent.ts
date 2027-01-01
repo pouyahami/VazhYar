@@ -654,4 +654,221 @@ export const curatedA1Lessons: Record<string, CuratedA1Extension> = {
       "می‌توانم جمله‌های ساده با know، like و want بسازم."
     ]
   }
-}
+,
+  "a1-07-01": {
+    examples: [
+      { en: "They live in a beautiful old house.", fa: "آن‌ها در خانه‌ای زیبا و قدیمی زندگی می‌کنند." },
+      { en: "She has a small black cat.", fa: "او یک گربه سیاه کوچک دارد." },
+      { en: "The weather is nice today.", fa: "هوا امروز خوب است." }
+    ],
+    situation: "می‌خواهی اسم‌ها را با صفت توصیف کنی و جای درست صفت را یاد بگیری.",
+    dialogue: [
+      { speaker: "A", en: "What kind of house do they live in?", fa: "آن‌ها در چه خانه‌ای زندگی می‌کنند؟" },
+      { speaker: "B", en: "They live in a beautiful old house.", fa: "در خانه‌ای زیبا و قدیمی زندگی می‌کنند." },
+      { speaker: "A", en: "Is the cat big?", fa: "گربه بزرگ است؟" },
+      { speaker: "B", en: "No, it's a small black cat.", fa: "نه، یک گربه سیاه کوچک است." }
+    ],
+    reading: {
+      title: "خانه زیبا",
+      text: "Mina lives in a small white apartment. She has a big friendly dog. The apartment is quiet and clean. She likes the old wooden table in the kitchen."
+    },
+    listening: {
+      title: "توصیف اشیا",
+      script: "I have a new red bag. It is big and useful. My sister has a small blue phone.",
+      instruction: "بشنو و بگو کیف چه رنگی است."
+    },
+    questions: [
+      {
+        skill: "reading",
+        prompt: "آپارتمان مینا چه ویژگی‌هایی دارد؟",
+        options: ["Big and noisy", "Small, white, quiet and clean", "Old and dark", "Red and blue"],
+        answer: 1,
+        feedback: "متن می‌گوید: small white apartment ... quiet and clean."
+      },
+      {
+        skill: "language",
+        prompt: "کدام عبارت درست است؟",
+        options: ["a house beautiful", "beautiful house a", "a beautiful house", "house a beautiful"],
+        answer: 2,
+        feedback: "صفت معمولاً قبل از اسم می‌آید: a beautiful house."
+      }
+    ],
+    production: {
+      title: "توصیف با صفت",
+      prompt: "چهار عبارت یا جمله با صفت بنویس: دو تا با صفت قبل از اسم و دو تا با be + adjective.",
+      scaffold: "a ____ ____\\nThe ____ is ____.\\nShe has a ____ ____.\\nIt is ____.",
+      model: "a big red car. The weather is nice. She has a small black bag. It is useful."
+    },
+    speaking: {
+      prompt: "یک شیء یا مکان آشنا را با دو صفت توصیف کن.",
+      model: "I have a small black phone. It is new and useful."
+    },
+    mastery: [
+      "می‌توانم صفت را قبل از اسم قرار دهم.",
+      "می‌توانم با be + adjective جمله بسازم.",
+      "می‌توانم چند صفت را به ترتیب درست برای توصیف اسم به کار ببرم."
+    ]
+  },
+  "a1-07-02": {
+    examples: [
+      { en: "My cousin is friendly and has curly hair.", fa: "پسرعموی من مهربان است و موهای مجعد دارد." },
+      { en: "She is tall and has blue eyes.", fa: "او قدبلند است و چشم‌های آبی دارد." },
+      { en: "He is quiet but kind.", fa: "او ساکت اما مهربان است." }
+    ],
+    situation: "می‌خواهی ظاهر و شخصیت کسی را توصیف کنی.",
+    dialogue: [
+      { speaker: "A", en: "What does your cousin look like?", fa: "پسرعمویت چه شکلی است؟" },
+      { speaker: "B", en: "He is tall and has curly hair.", fa: "قدبلند است و موهای مجعد دارد." },
+      { speaker: "A", en: "Is he friendly?", fa: "مهربان است؟" },
+      { speaker: "B", en: "Yes, he is very friendly and kind.", fa: "بله، خیلی مهربان و خوب است." }
+    ],
+    reading: {
+      title: "دوست من",
+      text: "Ali is tall and thin. He has short black hair and brown eyes. He is quiet but very kind. Everyone likes him."
+    },
+    listening: {
+      title: "توصیف شخصیت",
+      script: "My sister is short and has long hair. She is friendly and always smiles.",
+      instruction: "بشنو و بگو خواهر چه شخصیتی دارد."
+    },
+    questions: [
+      {
+        skill: "reading",
+        prompt: "علی چه شخصیتی دارد؟",
+        options: ["Loud and angry", "Quiet but kind", "Very short", "Unfriendly"],
+        answer: 1,
+        feedback: "متن می‌گوید: quiet but very kind."
+      },
+      {
+        skill: "language",
+        prompt: "کدام جمله درست است؟",
+        options: ["She is brown eyes.", "She has brown eyes.", "She brown eyes is.", "She has eyes brown."],
+        answer: 1,
+        feedback: "برای چشم و مو از has/have استفاده می‌کنیم."
+      }
+    ],
+    production: {
+      title: "توصیف یک نفر",
+      prompt: "یک نفر (دوست، خانواده یا خودت) را از نظر ظاهر و شخصیت توصیف کن.",
+      scaffold: "____ is ____ and has ____.\\nHe/She is ____ but ____.",
+      model: "My friend is tall and has short hair. She is quiet but very kind."
+    },
+    speaking: {
+      prompt: "ظاهر و یک ویژگی شخصیتی خودت یا دوستت را بگو.",
+      model: "I am medium height and have dark hair. I am friendly."
+    },
+    mastery: [
+      "می‌توانم ظاهر کسی را با has/have توصیف کنم.",
+      "می‌توانم شخصیت را با be + adjective بیان کنم.",
+      "می‌توانم ظاهر و شخصیت را در یک توصیف کوتاه ترکیب کنم."
+    ]
+  },
+  "a1-08-01": {
+    examples: [
+      { en: "This exercise is easier than the last one.", fa: "این تمرین از تمرین قبلی آسان‌تر است." },
+      { en: "Tehran is bigger than Isfahan.", fa: "تهران از اصفهان بزرگ‌تر است." },
+      { en: "This book is more interesting than the film.", fa: "این کتاب از فیلم جالب‌تر است." }
+    ],
+    situation: "می‌خواهی دو چیز را با هم مقایسه کنی.",
+    dialogue: [
+      { speaker: "A", en: "Is this exercise difficult?", fa: "این تمرین سخت است؟" },
+      { speaker: "B", en: "No, it is easier than the last one.", fa: "نه، از قبلی آسان‌تر است." },
+      { speaker: "A", en: "Which city is bigger?", fa: "کدام شهر بزرگ‌تر است؟" },
+      { speaker: "B", en: "Tehran is bigger than Isfahan.", fa: "تهران از اصفهان بزرگ‌تر است." }
+    ],
+    reading: {
+      title: "مقایسه",
+      text: "My new phone is smaller than my old one, but it is faster. The new one is more expensive, but it is better."
+    },
+    listening: {
+      title: "آسان‌تر یا سخت‌تر",
+      script: "This lesson is easier than the previous one. The exercises are shorter and clearer.",
+      instruction: "بشنو و بگو درس جدید نسبت به قبلی چگونه است."
+    },
+    questions: [
+      {
+        skill: "reading",
+        prompt: "گوشی جدید نسبت به قدیمی چگونه است؟",
+        options: ["Bigger and slower", "Smaller and faster", "Cheaper", "Worse"],
+        answer: 1,
+        feedback: "متن می‌گوید: smaller than my old one, but it is faster."
+      },
+      {
+        skill: "language",
+        prompt: "کدام مقایسه درست است؟",
+        options: ["more easy", "easier", "easiler", "more easier"],
+        answer: 1,
+        feedback: "صفت کوتاه easy به -er تبدیل می‌شود: easier."
+      }
+    ],
+    production: {
+      title: "مقایسه‌ها",
+      prompt: "سه مقایسه بنویس: یکی با صفت کوتاه و یکی با صفت بلند.",
+      scaffold: "____ is ____er than ____.\\n____ is more ____ than ____.",
+      model: "This book is easier than the other one. Tehran is bigger than Shiraz. This film is more interesting than the book."
+    },
+    speaking: {
+      prompt: "دو شهر یا دو درس را با هم مقایسه کن.",
+      model: "This exercise is easier than the last one."
+    },
+    mastery: [
+      "می‌توانم صفت‌های کوتاه را با -er مقایسه کنم.",
+      "می‌توانم صفت‌های بلند را با more + adjective مقایسه کنم.",
+      "می‌توانم از than در مقایسه استفاده کنم."
+    ]
+  },
+  "a1-08-02": {
+    examples: [
+      { en: "Mount Damavand is the highest mountain in Iran.", fa: "دماوند بلندترین کوه ایران است." },
+      { en: "This is the most interesting book I have.", fa: "این جالب‌ترین کتابی است که دارم." },
+      { en: "She is the best student in the class.", fa: "او بهترین دانش‌آموز کلاس است." }
+    ],
+    situation: "می‌خواهی بگویی چیزی بهترین، بلندترین یا جالب‌ترین است.",
+    dialogue: [
+      { speaker: "A", en: "What is the highest mountain in Iran?", fa: "بلندترین کوه ایران کدام است؟" },
+      { speaker: "B", en: "Mount Damavand is the highest.", fa: "دماوند بلندترین است." },
+      { speaker: "A", en: "Is this the best restaurant here?", fa: "این بهترین رستوران اینجاست؟" },
+      { speaker: "B", en: "Yes, it is the best one.", fa: "بله، بهترین است." }
+    ],
+    reading: {
+      title: "بهترین‌ها",
+      text: "Damavand is the highest mountain in Iran. Tehran is the largest city. This is the most beautiful park in the town."
+    },
+    listening: {
+      title: "بهترین درس",
+      script: "This is the easiest lesson this week. It is also the most useful one for beginners.",
+      instruction: "بشنو و بگو این درس نسبت به بقیه چگونه است."
+    },
+    questions: [
+      {
+        skill: "reading",
+        prompt: "بلندترین کوه ایران کدام است؟",
+        options: ["Tehran", "Damavand", "Isfahan", "Shiraz"],
+        answer: 1,
+        feedback: "متن می‌گوید: Damavand is the highest mountain in Iran."
+      },
+      {
+        skill: "language",
+        prompt: "کدام شکل عالی درست است؟",
+        options: ["the most high", "the highest", "the highst", "most highest"],
+        answer: 1,
+        feedback: "برای high از the highest استفاده می‌کنیم."
+      }
+    ],
+    production: {
+      title: "جمله‌های عالی",
+      prompt: "سه جمله با صفت عالی بنویس.",
+      scaffold: "____ is the ____est ____.\\nThis is the most ____ ____.",
+      model: "Damavand is the highest mountain. This is the most interesting lesson. She is the best teacher."
+    },
+    speaking: {
+      prompt: "یک چیز را به عنوان بهترین یا بلندترین معرفی کن.",
+      model: "Damavand is the highest mountain in Iran."
+    },
+    mastery: [
+      "می‌توانم صفت عالی با the + -est بسازم.",
+      "می‌توانم از the most + adjective برای صفت‌های بلند استفاده کنم.",
+      "می‌توانم بهترین یا عالی‌ترین چیزی را در یک گروه معرفی کنم."
+    ]
+  }
+\n}

@@ -15,7 +15,7 @@ Updated: 2026-12-31
 - [x] Connect Supabase auth (email OTP login/register UI + AuthProvider; requires VITE_SUPABASE_* env vars)
 - [x] Improve English text direction (always LTR for English content via CSS + dir attributes)
 - [x] Added full curated content for A1 lessons a1-01-01 to a1-04-02 (word order through weekly schedule)
-- [x] Expanded full authored lessons for A1 up to a1-08-02 (comparatives and superlatives)
+- [x] Expanded full authored lessons for A1 up to a1-08-02 (adjectives, comparatives, superlatives) — now 16 curated lessons
 
 ## Next priorities
 - [ ] Expand full authored lessons for remaining A1 (a1-09-01 onward) and A2 according to LESSON-STANDARD
